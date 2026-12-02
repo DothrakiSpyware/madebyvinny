@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────────────────────
+#  MEDIA — things you like, with a rating and a note.
+#
+#  Each list below is one tab on the Media page.
+#  Only `title` is needed. Everything else is optional:
+#    by:     artist / author / director
+#    rating: 0–5 (halves like 4.5 are fine)
+#    date:   when you finished it, any format (11-30-2026)
+#    note:   whatever you want to say about it
+#    link:   a URL (Spotify, Letterboxd, Goodreads…)
+#
+#  The entries below are EXAMPLES — replace them with your own.
+# ─────────────────────────────────────────────────────────────
+
+albums:
+  - title: Example Album
+    by: Example Artist
+    rating: 4.5
+    note: Replace me with a real album. Write as much or as little as you want.
+
+music:
+  - title: Example Song
+    by: Example Artist
+    rating: 4
+
+art:
+  - title: Example Painting
+    by: Example Painter
+    note: Pieces by other people that I love.
+
+books:
+  - title: Example Book
+    by: Example Author
+    rating: 5
+    date: 11-30-2026
+    note: Notes can use **bold** and *italics*.
+
+movies:
+  - title: Example Movie
+    by: Example Director
+    rating: 3.5
+
+tv: []

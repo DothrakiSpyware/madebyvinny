@@ -1,0 +1,100 @@
+---
+// Ratings + notes list for the Media hobby.
+const { items, showType = false } = Astro.props;
+const stars = (r) => {
+  const full = Math.floor(r);
+  const half = r - full >= 0.5;
+  return '★'.repeat(full) + (half ? '½' : '');
+};
+---
+
+{
+  items.length ? (
+    <ul class="media">
+      {items.map((it, i) => (
+        <li class="item reveal" style={`--d:${(i % 4) * 60}ms`}>
+          <div class="main">
+            {showType && <span class="type">{it.subName}</span>}
+            <h3>
+              {it.link ? <a href={it.link}>{it.title}</a> : it.title}
+            </h3>
+            {it.by && <p class="by">{it.by}</p>}
+            {it.noteHtml && <p class="note" set:html={it.noteHtml} />}
+          </div>
+          <div class="side">
+            {it.rating != null && (
+              <span class="rating" aria-label={`${it.rating} out of 5`}>
+                {stars(it.rating)}
+                <small>{it.rating}/5</small>
+              </span>
+            )}
+            {it.dateLabel && <span class="date">{it.dateLabel}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <div class="empty reveal">Nothing here yet.</div>
+  )
+}
+
+<style>
+  .media {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+  .item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 {
+    font-size: 1.6rem;
+    margin: 0;
+  }
+  h3 a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .by {
+    margin: 0.1rem 0 0;
+    color: var(--ink-soft);
+  }
+  .note {
+    margin: 0.6rem 0 0;
+    max-width: 65ch;
+  }
+  .type {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .side {
+    text-align: right;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .rating {
+    color: var(--accent);
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+  }
+  .rating small {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+  .date {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+</style>

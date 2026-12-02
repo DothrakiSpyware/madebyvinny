@@ -1,0 +1,63 @@
+---
+// One file builds every hobby page:
+//   /outdoors/                 → all stacks in Outdoors
+//   /outdoors/kayaking/        → just the Kayaking tab
+//   /outdoors/kayaking/<stack> → a single stack
+//   /soccer/<stack>            → stack in a hobby without tabs
+//   /media/, /media/books/     → ratings lists
+import Base from '../layouts/Base.astro';
+import SubNav from '../components/SubNav.astro';
+import StackGrid from '../components/StackGrid.astro';
+import StackView from '../components/StackView.astro';
+import MediaList from '../components/MediaList.astro';
+import { categories } from '../data/site.js';
+import { getAllStacks } from '../lib/gallery.js';
+import { getMedia } from '../lib/media.js';
+
+export async function getStaticPaths() {
+  const stacks = await getAllStacks();
+  const media = getMedia();
+  const paths = [];
+
+  for (const cat of categories) {
+    if (cat.type === 'media') {
+      const tag = (s) => (media[s.slug] || []).map((x) => ({ ...x, subName: s.name }));
+      const all = cat.subs.flatMap(tag);
+      paths.push({ params: { path: cat.slug }, props: { view: 'media', cat, items: all } });
+      for (const s of cat.subs)
+        paths.push({ params: { path: `${cat.slug}/${s.slug}` }, props: { view: 'media', cat, sub: s, items: tag(s) } });
+      continue;
+    }
+    const inCat = stacks.filter((s) => s.category === cat.slug);
+    paths.push({ params: { path: cat.slug }, props: { view: 'list', cat, stacks: inCat } });
+    for (const s of cat.subs)
+      paths.push({ params: { path: `${cat.slug}/${s.slug}` }, props: { view: 'list', cat, sub: s, stacks: inCat.filter((x) => x.sub === s.slug) } });
+    for (const st of inCat)
+      paths.push({ params: { path: [cat.slug, st.sub, st.slug].filter(Boolean).join('/') }, props: { view: 'stack', cat, stack: st } });
+  }
+  return paths;
+}
+
+const { view, cat, sub, stacks, stack, items } = Astro.props;
+const title = view === 'stack' ? stack.title : sub ? `${sub.name} · ${cat.name}` : cat.name;
+---
+
+<Base title={title} accent={cat.accent} description={cat.blurb}>
+  {
+    view === 'stack' ? (
+      <StackView stack={stack} />
+    ) : (
+      <div class="wrap">
+        <header class="page-head">
+          <p class="eyebrow reveal">Hobbies</p>
+          <h1 class="reveal" style="--d:80ms">
+            {sub ? sub.name : cat.name}
+          </h1>
+          <p class="reveal" style="--d:160ms">{sub ? `Part of ${cat.name}.` : cat.blurb}</p>
+        </header>
+        <SubNav category={cat} current={sub?.slug} />
+        {view === 'media' ? <MediaList items={items} showType={!sub} /> : <StackGrid stacks={stacks} />}
+      </div>
+    )
+  }
+</Base>

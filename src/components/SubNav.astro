@@ -1,0 +1,52 @@
+---
+// The sub-tabs under a hobby (e.g. Outdoors → Hiking / Kayaking / ...)
+const { category, current } = Astro.props;
+---
+
+{
+  category.subs.length > 0 && (
+    <nav class="subnav" aria-label={`${category.name} sections`}>
+      <a href={`/${category.slug}/`} class:list={{ on: !current }}>
+        All
+      </a>
+      {category.subs.map((s) => (
+        <a href={`/${category.slug}/${s.slug}/`} class:list={{ on: current === s.slug }}>
+          {s.name}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .subnav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 10;
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 0.75rem 0;
+    margin-bottom: 2rem;
+    background: var(--bg);
+    scrollbar-width: none;
+  }
+  .subnav a {
+    flex: none;
+    text-decoration: none;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.2s;
+  }
+  .subnav a:hover {
+    border-color: var(--ink);
+  }
+  .subnav a.on {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+</style>
