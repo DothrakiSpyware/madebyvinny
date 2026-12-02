@@ -1,41 +1,4183 @@
 {
   "albums": [
     {
-      "title": "Example Album",
-      "by": "Example Artist",
-      "rating": 4.5,
-      "note": "Replace me with a real album. Write as much or as little as you want."
+      "title": "HEELMATIC",
+      "by": "Westside Gunn",
+      "rating": 7.2,
+      "date": "2026-11-13",
+      "status": "In progress",
+      "note": "First listen was in CO walking around city, have listened through again but not straight so wanting to rate",
+      "tracks": [
+        {
+          "name": "GRANT HEEL",
+          "tag": "interlude"
+        },
+        {
+          "name": "BLOWDYSSUES",
+          "rating": 6.9,
+          "note": "DONT CALL ME · Really calm intro song, great set up for album"
+        },
+        {
+          "name": "ZILL",
+          "rating": 7.2,
+          "note": "Immiedetely into harder beat, good short hard west side"
+        },
+        {
+          "name": "KOKE SLAM",
+          "rating": 7.4,
+          "note": "Think just a little better than Zilla"
+        },
+        {
+          "name": "SOCK A KNEE"
+        },
+        {
+          "name": "DON PISTOLA"
+        },
+        {
+          "name": "MARTIN 4SESE"
+        },
+        {
+          "name": "TOMMY HEELFIGER"
+        },
+        {
+          "name": "HURT + HEEL"
+        },
+        {
+          "name": "PRICE CHOPPERS"
+        },
+        {
+          "name": "EGYPTIAN CADILLAC"
+        },
+        {
+          "name": "BOTTOM BUNK LEGENDS"
+        },
+        {
+          "name": "BAVETTES"
+        },
+        {
+          "name": "GIANT LEATHER"
+        },
+        {
+          "name": "THE BASTARD PAC"
+        },
+        {
+          "name": "UPSTATE FARMS"
+        }
+      ]
+    },
+    {
+      "title": "Kill Your Idols",
+      "by": "bleood",
+      "rating": 4.2,
+      "date": "2026-10-30",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "aw02 angel cry",
+          "rating": 4.3
+        },
+        {
+          "name": "bite yoh neck",
+          "rating": 4.0
+        },
+        {
+          "name": "flying dutchman"
+        },
+        {
+          "name": "LEAD NEVER FOLLOW"
+        },
+        {
+          "name": "she loves me i hate her"
+        },
+        {
+          "name": "stupid b#@_h ruined by mood"
+        },
+        {
+          "name": "im the king dracula"
+        },
+        {
+          "name": "im a rascal surfer in a ocean of bleood"
+        },
+        {
+          "name": "yu broke me down i bulit myself up"
+        },
+        {
+          "name": "super nova"
+        },
+        {
+          "name": "peeley"
+        },
+        {
+          "name": "NO NEW FRENS"
+        },
+        {
+          "name": "diablo may weep"
+        },
+        {
+          "name": "2k tip"
+        },
+        {
+          "name": "shiro"
+        },
+        {
+          "name": "KAT LAZER EYE CHAIN"
+        },
+        {
+          "name": "last"
+        }
+      ]
+    },
+    {
+      "title": "50 ballerinas",
+      "by": "jigitz",
+      "rating": 5.5,
+      "date": "2026-10-29",
+      "note": "Recommended by Jake.",
+      "tracks": [
+        {
+          "name": "what i feel",
+          "rating": 5.3,
+          "note": "Decent intro"
+        },
+        {
+          "name": "car crash",
+          "rating": 7.3
+        },
+        {
+          "name": "magic",
+          "rating": 4.6
+        },
+        {
+          "name": "seeing stars",
+          "rating": 5.3
+        },
+        {
+          "name": "someone else",
+          "rating": 4.0
+        },
+        {
+          "name": "bodies",
+          "rating": 6.0
+        },
+        {
+          "name": "you're my nature",
+          "rating": 5.3
+        },
+        {
+          "name": "trackstar",
+          "rating": 6.2
+        },
+        {
+          "name": "50 ballerinas",
+          "rating": 6.5
+        },
+        {
+          "name": "can't be nothing but what i am",
+          "rating": 5.5,
+          "note": "Good song at parts but don't like the crossword crossing of genres on this song"
+        },
+        {
+          "name": "thumbs",
+          "rating": 5.0
+        },
+        {
+          "name": "overtime",
+          "rating": 5.2
+        },
+        {
+          "name": "makeup sex"
+        }
+      ]
+    },
+    {
+      "title": "Heavy Is The Crown",
+      "by": "Anderson .Paak & Cordae",
+      "rating": 6.5,
+      "date": "2026-10-29",
+      "tracks": [
+        {
+          "name": "58th Floor",
+          "rating": 6.6,
+          "note": "Feels like a embrace of the corny slow/story rap setup to the album. Going to rate based on enjoyment not on song level"
+        },
+        {
+          "name": "Airbender",
+          "rating": 7.4,
+          "note": "Almost too short for these strings/synths"
+        },
+        {
+          "name": "I'm On",
+          "rating": 6.8
+        },
+        {
+          "name": "A Good Day",
+          "rating": 6.4,
+          "note": "Listened to single"
+        },
+        {
+          "name": "You're Mine",
+          "rating": 6.2
+        },
+        {
+          "name": "Days Go By",
+          "rating": 6.5,
+          "note": "Calm vibes, guess all album so far but feel it here"
+        },
+        {
+          "name": "Crown",
+          "rating": 6.3,
+          "note": "May need to re-visit"
+        },
+        {
+          "name": "Days Like this",
+          "rating": 6.7
+        },
+        {
+          "name": "Karma Tax",
+          "rating": 5.8
+        },
+        {
+          "name": "Helpers",
+          "rating": 6.3
+        },
+        {
+          "name": "Godfather II",
+          "rating": 6.6
+        }
+      ]
+    },
+    {
+      "title": "THE 11TH HOUR",
+      "by": "Johnny Venus",
+      "rating": 6.9,
+      "date": "2026-10-09",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "ON & ON & ON",
+          "rating": 7.0
+        },
+        {
+          "name": "PORSCHE 911",
+          "rating": 6.8
+        },
+        {
+          "name": "RUNWAY KILLER"
+        },
+        {
+          "name": "SARAHTONIN"
+        },
+        {
+          "name": "AMERICAN DREAM"
+        },
+        {
+          "name": "SO BEAUTIFUL"
+        },
+        {
+          "name": "I WANT YOU BACK"
+        },
+        {
+          "name": "FENG SHUI"
+        },
+        {
+          "name": "SWALLOWED PRIDE"
+        },
+        {
+          "name": "NIGHTMARES"
+        },
+        {
+          "name": "CAN YOU PRAY FOR ME"
+        }
+      ]
+    },
+    {
+      "title": "STRIKING",
+      "by": "Overkast",
+      "rating": 6.9,
+      "date": "2026-10-09",
+      "tracks": [
+        {
+          "name": "Intro",
+          "tag": "intro"
+        },
+        {
+          "name": "WINDO",
+          "rating": 7.6,
+          "note": "Jazzy vibey intro"
+        },
+        {
+          "name": "STATIC",
+          "rating": 7.2
+        },
+        {
+          "name": "PANE",
+          "rating": 6.6
+        },
+        {
+          "name": "WASHEDOUT",
+          "rating": 6.2
+        },
+        {
+          "name": "HOME",
+          "rating": 6.5
+        },
+        {
+          "name": "ACTRANSIT/LEMME AT EM",
+          "rating": 6.2
+        },
+        {
+          "name": "KNOCK",
+          "rating": 7.2
+        },
+        {
+          "name": "Heroes & Villians",
+          "rating": 7.3
+        },
+        {
+          "name": "Wata",
+          "rating": 7.0
+        },
+        {
+          "name": "Hopecore!",
+          "rating": 6.8
+        },
+        {
+          "name": "PHREE (Swing)",
+          "rating": 6.9
+        }
+      ]
+    },
+    {
+      "title": "Bloccstar",
+      "by": "Ceebo",
+      "date": "2026-10-02",
+      "status": "Up next",
+      "tracks": [
+        {
+          "name": "Something Wicked This Way Comes",
+          "tag": "intro"
+        },
+        {
+          "name": "Parable Of A Skinnyman"
+        },
+        {
+          "name": "Owner"
+        },
+        {
+          "name": "Jangolove"
+        },
+        {
+          "name": "Revolut"
+        },
+        {
+          "name": "Coupe Decale"
+        },
+        {
+          "name": "Shallow"
+        },
+        {
+          "name": "McBeth's Soliloquy"
+        },
+        {
+          "name": "These Days"
+        },
+        {
+          "name": "Gets Like That"
+        },
+        {
+          "name": "H.I.T.H"
+        },
+        {
+          "name": "Bloccstar (BITW)"
+        }
+      ]
+    },
+    {
+      "title": "ii",
+      "by": "Denzel Curry & Kenny Beats",
+      "rating": 8.8,
+      "date": "2026-08-21",
+      "tracks": [
+        {
+          "name": "GONE FISHING",
+          "rating": 8.6
+        },
+        {
+          "name": "EVIL GRIN",
+          "rating": 9.2
+        },
+        {
+          "name": "CANDLELIGHT",
+          "rating": 8.2
+        },
+        {
+          "name": "PRODUCT",
+          "rating": 8.6
+        },
+        {
+          "name": "UPS",
+          "rating": 8.9
+        },
+        {
+          "name": "BENJAMIN",
+          "rating": 8.7
+        },
+        {
+          "name": "COLD NIGHT IN HELL",
+          "rating": 9.1
+        },
+        {
+          "name": "CORWN",
+          "rating": 8.9
+        },
+        {
+          "name": "DIFFERENCE",
+          "rating": 9.0
+        }
+      ]
+    },
+    {
+      "title": "Music, Fashion, Film",
+      "by": "Charli xcx",
+      "rating": 7.3,
+      "date": "2026-07-24",
+      "tracks": [
+        {
+          "name": "Rock Music",
+          "rating": 7.8
+        },
+        {
+          "name": "SS26",
+          "rating": 8.0
+        },
+        {
+          "name": "Card Declined",
+          "rating": 6.9
+        },
+        {
+          "name": "Camera",
+          "rating": 7.1
+        },
+        {
+          "name": "2007",
+          "rating": 7.4
+        },
+        {
+          "name": "I'm Afraid",
+          "rating": 6.6
+        },
+        {
+          "name": "Yeah",
+          "rating": 7.2
+        },
+        {
+          "name": "Wink Wink",
+          "rating": 7.0
+        },
+        {
+          "name": "Persona",
+          "rating": 7.3
+        },
+        {
+          "name": "Magic Metal Montana"
+        },
+        {
+          "name": "No One Lasts Forever featuring David Cronenberg"
+        }
+      ]
+    },
+    {
+      "title": "3D Country",
+      "by": "Geese",
+      "rating": 7.2,
+      "date": "2026-07-23",
+      "note": "Guitar solo low key made me decrease rating",
+      "tracks": [
+        {
+          "name": "3D Country",
+          "rating": 7.5
+        },
+        {
+          "name": "Cowboy Nudes",
+          "rating": 7.2
+        },
+        {
+          "name": "I See Myself"
+        },
+        {
+          "name": "Undoer"
+        },
+        {
+          "name": "Crusades"
+        },
+        {
+          "name": "Gravity Blues"
+        },
+        {
+          "name": "Mysterious Love"
+        },
+        {
+          "name": "Domoto"
+        },
+        {
+          "name": "Tomorrow's Crusades"
+        },
+        {
+          "name": "St. Elmo"
+        }
+      ]
+    },
+    {
+      "title": "Oh Yeah?",
+      "by": "Steve Lacy",
+      "rating": 7.5,
+      "date": "2026-07-18",
+      "tracks": [
+        {
+          "name": "oh yeah?",
+          "rating": 7.4,
+          "note": "Cool electronic melodic opener, feels folky lyrics and vocal but electric r&b"
+        },
+        {
+          "name": "is it cool?",
+          "rating": 8.1
+        },
+        {
+          "name": "the feeling",
+          "rating": 7.3
+        },
+        {
+          "name": "pure colour",
+          "rating": 6.7
+        },
+        {
+          "name": "show you me",
+          "rating": 7.1
+        },
+        {
+          "name": "doom",
+          "rating": 6.8,
+          "note": "Last section brought the rating down a bit. I liked the part but could have been executed better"
+        },
+        {
+          "name": "nothing",
+          "rating": 7.3,
+          "note": "Like his soft singing over acoustics"
+        },
+        {
+          "name": "lovesexdrugbomb",
+          "rating": 8.4
+        },
+        {
+          "name": "nice shoes / in your world",
+          "rating": 8.5,
+          "note": "Gives me frank vibes at the end"
+        },
+        {
+          "name": "bebe",
+          "rating": 7.0
+        }
+      ]
+    },
+    {
+      "title": "The Real Me",
+      "by": "Future",
+      "rating": 5.8,
+      "date": "2026-07-10",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "Fukk A Interview",
+          "rating": 5.7
+        },
+        {
+          "name": "One Two",
+          "rating": 5.8
+        },
+        {
+          "name": "No Misery",
+          "rating": 5.5
+        },
+        {
+          "name": "California Girls",
+          "rating": 5.4
+        },
+        {
+          "name": "Tank Top Pluto",
+          "rating": 6.0
+        },
+        {
+          "name": "Weight Up",
+          "rating": 6.0
+        },
+        {
+          "name": "Konnichiwa",
+          "rating": 6.2,
+          "note": "Bad song but kinda fun"
+        },
+        {
+          "name": "Trench Coat",
+          "rating": 5.5
+        },
+        {
+          "name": "Snow in Skyami",
+          "rating": 5.8
+        },
+        {
+          "name": "Build a Bitch",
+          "rating": 6.0
+        },
+        {
+          "name": "Radio",
+          "rating": 5.4
+        },
+        {
+          "name": "2018",
+          "rating": 6.5
+        },
+        {
+          "name": "Money Over Everything",
+          "rating": 5.6
+        },
+        {
+          "name": "Off the Hinge"
+        },
+        {
+          "name": "If I Could"
+        },
+        {
+          "name": "Big Moment"
+        },
+        {
+          "name": "Cast a Spell"
+        },
+        {
+          "name": "Kick"
+        },
+        {
+          "name": "Hollywood"
+        },
+        {
+          "name": "Feeling I Give"
+        },
+        {
+          "name": "Alice"
+        },
+        {
+          "name": "Eye To Eye"
+        }
+      ]
+    },
+    {
+      "title": "you seem pretty sad for a girl so in love",
+      "by": "Olivia Rodrigo",
+      "rating": 7.8,
+      "date": "2026-06-12",
+      "tracks": [
+        {
+          "name": "drop dead",
+          "rating": 7.4,
+          "note": "Very solid opener"
+        },
+        {
+          "name": "stupid song",
+          "rating": 9.0,
+          "note": "Love the run on chorus"
+        },
+        {
+          "name": "honeybee",
+          "rating": 8.0,
+          "note": "So soft, soft-serve strawberry ice cream"
+        },
+        {
+          "name": "maggots for brains",
+          "rating": 7.6,
+          "note": "Fun beat, didn't love the beginning but grew by the end"
+        },
+        {
+          "name": "u + me = <3",
+          "rating": 7.2,
+          "note": "Felt more generic rock/pop compared to others on album but not a bad song may re-evaluate"
+        },
+        {
+          "name": "my way",
+          "rating": 7.5,
+          "note": "Like the synths vocals didn't wow me"
+        },
+        {
+          "name": "purple",
+          "rating": 7.0,
+          "note": "Like the slow beat/vibe but not my favorite version on that"
+        },
+        {
+          "name": "the cure",
+          "rating": 8.7,
+          "note": "Such a good vocal performance only over a acoustic guitar and light synths. Had to upgrade rating after listening to end of song, strong ending."
+        },
+        {
+          "name": "begged",
+          "rating": 8.0,
+          "note": "Great slow Olivia"
+        },
+        {
+          "name": "what's wrong with me",
+          "rating": 8.5,
+          "note": "Loved the joint vocals"
+        },
+        {
+          "name": "less",
+          "rating": 8.2,
+          "note": "Soft beautiful crying song"
+        },
+        {
+          "name": "expectations",
+          "rating": 6.8,
+          "note": "Most sour like vibe don't love beginning of chorus"
+        },
+        {
+          "name": "cigarette smoke",
+          "rating": 8.0,
+          "note": "Great singing over acoustics"
+        }
+      ]
+    },
+    {
+      "title": "Cry Baby",
+      "by": "Vince Staples",
+      "rating": 7.8,
+      "date": "2026-06-05",
+      "tracks": [
+        {
+          "name": "Balckberry Marmalade",
+          "rating": 7.6,
+          "note": "Already listened to single"
+        },
+        {
+          "name": "Go! Go! Gorilla",
+          "rating": 7.5
+        },
+        {
+          "name": "White Flag",
+          "rating": 8.7,
+          "note": "Already listened to single"
+        },
+        {
+          "name": "The Running Man",
+          "rating": 7.3
+        },
+        {
+          "name": "TV Guide",
+          "rating": 7.1
+        },
+        {
+          "name": "The Big Bad Wolf",
+          "rating": 7.4
+        },
+        {
+          "name": "Only In America",
+          "rating": 8.1
+        },
+        {
+          "name": "Do You Know The Devil",
+          "rating": 8.3
+        },
+        {
+          "name": "Cotton",
+          "rating": 8.4,
+          "note": "Already listened to single"
+        },
+        {
+          "name": "7 In The Morning",
+          "rating": 7.6
+        }
+      ]
+    },
+    {
+      "title": "You Only Die 1nce (Deluxe)",
+      "by": "Freddie Gibbs",
+      "rating": 7.2,
+      "date": "2026-06-05",
+      "status": "In progress",
+      "note": "Just the new deluxe tracks.",
+      "tracks": [
+        {
+          "name": "Outside",
+          "rating": 6.2,
+          "note": "Calm melodic intro"
+        },
+        {
+          "name": "Pain From Paradise - Interlude",
+          "tag": "interlude"
+        },
+        {
+          "name": "Axxtion",
+          "rating": 8.3,
+          "note": "Already Listened"
+        },
+        {
+          "name": "Ruthless Remix"
+        },
+        {
+          "name": "Immigrants"
+        },
+        {
+          "name": "Summertime Homicide"
+        },
+        {
+          "name": "Torture"
+        },
+        {
+          "name": "Heartbreak In Heaven"
+        },
+        {
+          "name": "Rabbit Mode"
+        },
+        {
+          "name": "Nobody",
+          "note": "Already Listened"
+        }
+      ]
+    },
+    {
+      "title": "Getting Killed",
+      "by": "Geese",
+      "rating": 6.2,
+      "date": "2026-06-04",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "Trinidad",
+          "rating": 6.0,
+          "note": "Don't hate it as much as when I originally listened to it"
+        },
+        {
+          "name": "Cobra",
+          "rating": 6.3
+        },
+        {
+          "name": "Husbands"
+        },
+        {
+          "name": "Getting Killed"
+        },
+        {
+          "name": "Islands of Men"
+        },
+        {
+          "name": "100 Horses"
+        },
+        {
+          "name": "Half Reel"
+        },
+        {
+          "name": "Ay Pays du Cocaine"
+        },
+        {
+          "name": "Bow Down"
+        },
+        {
+          "name": "Taxes"
+        },
+        {
+          "name": "Long Island City Here I Come"
+        }
+      ]
+    },
+    {
+      "title": "El Madrileño",
+      "by": "C. Tangana",
+      "rating": 6.9,
+      "date": "2026-05-27",
+      "note": "From Spain.",
+      "tracks": [
+        {
+          "name": "Demasiadas Mujeres",
+          "rating": 7.0
+        },
+        {
+          "name": "Ty Me Dejaste De Querer",
+          "rating": 6.8
+        },
+        {
+          "name": "Comerte Entera",
+          "rating": 7.2
+        },
+        {
+          "name": "Nunca Estoy",
+          "rating": 7.2
+        },
+        {
+          "name": "Parteme La Cara",
+          "rating": 6.5
+        },
+        {
+          "name": "Ingobernable",
+          "rating": 7.6
+        },
+        {
+          "name": "Nominao",
+          "rating": 6.3
+        },
+        {
+          "name": "Un Veneno - G-Mix",
+          "rating": 6.6
+        },
+        {
+          "name": "Te Olvidaste",
+          "rating": 6.5
+        },
+        {
+          "name": "Mureindo De Envidia",
+          "rating": 7.1
+        },
+        {
+          "name": "CAMBIA!",
+          "rating": 6.9
+        },
+        {
+          "name": "Cuando Olvidare",
+          "rating": 6.8
+        },
+        {
+          "name": "Los Tontos",
+          "rating": 7.3
+        },
+        {
+          "name": "Hong Kong",
+          "rating": 7.2
+        }
+      ]
+    },
+    {
+      "title": "EXPERIMENTAL RAP",
+      "by": "JPEGMAFIA",
+      "rating": 6.8,
+      "date": "2026-05-21",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "投影の芸術",
+          "tag": "intro"
+        },
+        {
+          "name": "babygirl",
+          "rating": 8.2
+        },
+        {
+          "name": "Burning Hammer",
+          "rating": 6.5
+        },
+        {
+          "name": "$ (Money)",
+          "rating": 7.1
+        },
+        {
+          "name": "Pop this Heat",
+          "rating": 7.2
+        },
+        {
+          "name": "Meet the Dealers",
+          "rating": 6.4
+        },
+        {
+          "name": "head",
+          "rating": 6.5
+        },
+        {
+          "name": "Degernerates Prayer",
+          "rating": 6.9
+        },
+        {
+          "name": "The Ghost of Emmett Till",
+          "rating": 6.6
+        },
+        {
+          "name": "Since I Met Ye",
+          "rating": 6.0,
+          "note": "I could see this changing"
+        },
+        {
+          "name": "¥ (Yen)",
+          "rating": 6.2
+        },
+        {
+          "name": "GYBB",
+          "rating": 7.0
+        },
+        {
+          "name": "TSAR BOMBA",
+          "rating": 7.2
+        },
+        {
+          "name": "Mask On",
+          "rating": 6.0
+        },
+        {
+          "name": "His Will",
+          "tag": "interlude"
+        },
+        {
+          "name": "Lights",
+          "rating": 7.0
+        },
+        {
+          "name": "New Era"
+        },
+        {
+          "name": "One Day it Will Be Over"
+        },
+        {
+          "name": "War Over Land"
+        },
+        {
+          "name": "Bridges on Fire"
+        },
+        {
+          "name": "No Strippers In Heaven"
+        },
+        {
+          "name": "內戰"
+        },
+        {
+          "name": "Chat"
+        },
+        {
+          "name": "The 1st Amendment"
+        },
+        {
+          "name": "You will always lose money chasing women, but you will never lose women chasing money"
+        }
+      ]
+    },
+    {
+      "title": "BULLDAWG",
+      "by": "Kenny Mason",
+      "rating": 7.0,
+      "date": "2026-05-14",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "BULLKILLER",
+          "rating": 6.5
+        },
+        {
+          "name": "BOUNCE WIT ME",
+          "rating": 6.1
+        },
+        {
+          "name": "DOOR SWANGIN",
+          "rating": 6.8
+        },
+        {
+          "name": "WHATUWANNASAY?!",
+          "rating": 7.9
+        },
+        {
+          "name": "CITGO",
+          "rating": 7.6
+        },
+        {
+          "name": "JUNKYARD FREESTYLE",
+          "rating": 7.5
+        },
+        {
+          "name": "BREAK TIME",
+          "rating": 6.7
+        },
+        {
+          "name": "HERE IL STAY"
+        },
+        {
+          "name": "TEST ME"
+        },
+        {
+          "name": "BE WHAT I WANT"
+        },
+        {
+          "name": "STREET CAR"
+        },
+        {
+          "name": "BLACK FIT"
+        },
+        {
+          "name": "COME TRUE"
+        },
+        {
+          "name": "FIND GOD"
+        },
+        {
+          "name": "7ELEVEN"
+        }
+      ]
+    },
+    {
+      "title": "Around The Fur",
+      "by": "Deftones",
+      "date": "2026-05-12",
+      "status": "Up next",
+      "tracks": [
+        {
+          "name": "My Own Summer (Shove It)"
+        },
+        {
+          "name": "Lhabia"
+        },
+        {
+          "name": "Mascara"
+        },
+        {
+          "name": "Around the Fur"
+        },
+        {
+          "name": "Rickets"
+        },
+        {
+          "name": "Be Quiet and Drive (Far Away)"
+        },
+        {
+          "name": "Lotion"
+        },
+        {
+          "name": "Dai the Flu"
+        },
+        {
+          "name": "Headup"
+        },
+        {
+          "name": "MX"
+        }
+      ]
+    },
+    {
+      "title": "Planet Frog",
+      "by": "Action Bronson",
+      "rating": 6.7,
+      "date": "2026-05-08",
+      "tracks": [
+        {
+          "name": "PLANET FROG",
+          "tag": "interlude",
+          "note": "24 sec interlude"
+        },
+        {
+          "name": "LEBRON HENNESSY",
+          "rating": 6.6,
+          "note": "Very calm acid trip type song"
+        },
+        {
+          "name": "OLYMPIC VINCE CARTER",
+          "rating": 6.8,
+          "note": "Groovy laid back beat"
+        },
+        {
+          "name": "VHS",
+          "rating": 6.5,
+          "note": "Fun rap but some goofy bars"
+        },
+        {
+          "name": "TRICERATOPS",
+          "rating": 7.2
+        },
+        {
+          "name": "PEPPERS",
+          "rating": 6.7
+        },
+        {
+          "name": "CONDOR",
+          "rating": 6.9
+        },
+        {
+          "name": "MANDEM",
+          "rating": 7.0
+        },
+        {
+          "name": "MY BLUE HEAVEN",
+          "rating": 6.0,
+          "note": "Fun beat tho"
+        },
+        {
+          "name": "IGUANA",
+          "rating": 6.7
+        },
+        {
+          "name": "MUTATIONS",
+          "rating": 6.4
+        },
+        {
+          "name": "CHUTNEY",
+          "rating": 6.5
+        },
+        {
+          "name": "SIMONE",
+          "rating": 7.1
+        }
+      ]
+    },
+    {
+      "title": "From The Pyre",
+      "by": "The Last Dinner Party",
+      "rating": 8.3,
+      "date": "2026-05-08",
+      "note": "Second listen.",
+      "tracks": [
+        {
+          "name": "Agnus Dei",
+          "rating": 7.8
+        },
+        {
+          "name": "Count The Ways",
+          "rating": 8.1
+        },
+        {
+          "name": "Second Best",
+          "rating": 8.0
+        },
+        {
+          "name": "This is the Killer Speaking",
+          "rating": 8.4
+        },
+        {
+          "name": "Rifle",
+          "rating": 9.0
+        },
+        {
+          "name": "Woman is a Tree",
+          "rating": 7.5
+        },
+        {
+          "name": "I Hold Your Anger",
+          "rating": 8.2
+        },
+        {
+          "name": "Sail Away",
+          "rating": 8.9
+        },
+        {
+          "name": "The Scythe",
+          "rating": 9.2
+        },
+        {
+          "name": "Inferno",
+          "rating": 8.1
+        }
+      ]
+    },
+    {
+      "title": "IT'S BEEN AWFUL",
+      "by": "Isaiah Rashad",
+      "rating": 8.6,
+      "date": "2026-05-01",
+      "note": "Re-rated on 5/14/2026.",
+      "tracks": [
+        {
+          "name": "THE NEW SUBLINE",
+          "rating": 7.5
+        },
+        {
+          "name": "M.O.M",
+          "rating": 8.2
+        },
+        {
+          "name": "SAME SH!T",
+          "rating": 8.8
+        },
+        {
+          "name": "BOY IN RED",
+          "rating": 9.9
+        },
+        {
+          "name": "SUPAFICIAL",
+          "rating": 9.4
+        },
+        {
+          "name": "SCARED 2 LOOK DOWN",
+          "rating": 8.8
+        },
+        {
+          "name": "HAPPY HOUR",
+          "rating": 9.1
+        },
+        {
+          "name": "DO I LOOK HIGH?",
+          "rating": 8.8
+        },
+        {
+          "name": "AIN'T GIVIN' UP",
+          "rating": 9.1
+        },
+        {
+          "name": "GTKY",
+          "rating": 8.4
+        },
+        {
+          "name": "CAMERAS",
+          "rating": 8.8
+        },
+        {
+          "name": "ACT NORMAL",
+          "rating": 8.2
+        },
+        {
+          "name": "10 STATES AWAY",
+          "rating": 8.4
+        },
+        {
+          "name": "NUTHIN 2 HODE",
+          "rating": 8.8
+        },
+        {
+          "name": "SUPERPWRS",
+          "rating": 8.1
+        },
+        {
+          "name": "719 FREESTYLE",
+          "rating": 7.8
+        }
+      ]
+    },
+    {
+      "title": "Aziverzum",
+      "by": "Azahriah",
+      "rating": 7.7,
+      "date": "2026-04-16",
+      "note": "From Hungary.",
+      "tracks": [
+        {
+          "name": "szniasztoK",
+          "rating": 8.5,
+          "note": "Fire beat and sounds - hungarian rap/hip/hop - over a EuroMexican type rock"
+        },
+        {
+          "name": "pOrkolt",
+          "rating": 7.8,
+          "note": "Hungarian rap over dirty guitar. Great bridge to break up beat"
+        },
+        {
+          "name": "Zeneba",
+          "rating": 8.4,
+          "note": "Jamaican type vocal - light rap but feels Caribbean"
+        },
+        {
+          "name": "kohsamui - interludE",
+          "rating": 8.0,
+          "note": "Laid back vibe - moana beginning mexico ending"
+        },
+        {
+          "name": "deLfincity",
+          "rating": 7.7,
+          "note": "Great vocals to split album vibe"
+        },
+        {
+          "name": "!AtoktinnedbennaV!",
+          "rating": 7.4,
+          "tag": "interlude",
+          "note": "Mongolian throat singing??? Good song but interlude beats"
+        },
+        {
+          "name": "burka",
+          "rating": 7.9,
+          "note": "Dune but rock, Giedi Prime music. Nomad music"
+        },
+        {
+          "name": "lefoekafE",
+          "rating": 7.5,
+          "note": "Classy chill summer vibe"
+        },
+        {
+          "name": "tenGErnyi banat",
+          "rating": 7.3,
+          "note": "Beautiful choir like"
+        },
+        {
+          "name": "django - bonus",
+          "rating": 7.4,
+          "note": "Fun beat salsa dance with alien very hype ending beat"
+        }
+      ]
+    },
+    {
+      "title": "THIS MUSIC MAY CONTAIN HOPE",
+      "by": "RAYE",
+      "rating": 7.0,
+      "date": "2026-04-06",
+      "note": "Re-rated on 5/14/2026.",
+      "tracks": [
+        {
+          "name": "Intro: Girl Under The Grey Cloud.",
+          "rating": 6.5,
+          "note": "Intro but fire poetry"
+        },
+        {
+          "name": "I Will Overcome.",
+          "rating": 7.9,
+          "note": "Epic drama"
+        },
+        {
+          "name": "Beware.. The South London Lover Boy.",
+          "rating": 7.6,
+          "note": "Very broadway"
+        },
+        {
+          "name": "The WhatsApp Shakespeare.",
+          "rating": 7.2,
+          "note": "More pop mix with broadway"
+        },
+        {
+          "name": "Winter Woman.",
+          "rating": 6.4,
+          "note": "More just pop"
+        },
+        {
+          "name": "Click Clack Symphony.",
+          "rating": 7.5,
+          "note": "Epic Hans song could be better"
+        },
+        {
+          "name": "I Know You're Hurting.",
+          "rating": 7.8,
+          "note": "Another epic"
+        },
+        {
+          "name": "Life Boat.",
+          "rating": 7.9,
+          "note": "Edm banger"
+        },
+        {
+          "name": "I Hate The Way I Look Today.",
+          "rating": 6.6,
+          "note": "Upbeat broadway"
+        },
+        {
+          "name": "Goodbye Henry.",
+          "rating": 6.5
+        },
+        {
+          "name": "Nightingale Lane.",
+          "rating": 7.4,
+          "note": "Great vocals"
+        },
+        {
+          "name": "Skin & Bones.",
+          "rating": 6.4
+        },
+        {
+          "name": "WHERE IS MY HUSBAND!",
+          "rating": 7.1
+        },
+        {
+          "name": "Fields.",
+          "rating": 6.8,
+          "note": "Melancholy or whatever that word is"
+        },
+        {
+          "name": "Joy.",
+          "rating": 6.3
+        },
+        {
+          "name": "Happier Times Ahead.",
+          "rating": 6.4
+        },
+        {
+          "name": "Fin.",
+          "note": "Credits"
+        }
+      ]
+    },
+    {
+      "title": "Strictly 4 the Scythe",
+      "by": "Denzel Curry",
+      "rating": 6.8,
+      "date": "2026-03-06",
+      "tracks": [
+        {
+          "name": "THE SCYTHE",
+          "rating": 6.8
+        },
+        {
+          "name": "LIT EFFECT",
+          "rating": 7.0
+        },
+        {
+          "name": "PHONY",
+          "rating": 6.2
+        },
+        {
+          "name": "MUTT THAT BIG",
+          "rating": 6.4
+        },
+        {
+          "name": "HOOPTY",
+          "rating": 6.9
+        },
+        {
+          "name": "YOU AINT GOTTA LIE",
+          "rating": 7.1
+        },
+        {
+          "name": "TAN",
+          "rating": 7.5
+        },
+        {
+          "name": "UP"
+        }
+      ]
+    },
+    {
+      "title": "Kiss All the Time. Disco, Occasionally",
+      "by": "Harry Styles",
+      "date": "2026-03-06",
+      "status": "Up next",
+      "tracks": [
+        {
+          "name": "Aperture"
+        },
+        {
+          "name": "American Girls"
+        },
+        {
+          "name": "Ready, Steady, Go!"
+        },
+        {
+          "name": "Art You Listening Yet?"
+        },
+        {
+          "name": "Taste Back"
+        },
+        {
+          "name": "The Waiting Game"
+        },
+        {
+          "name": "Season 2 Weight Loss"
+        },
+        {
+          "name": "Coming Up Roses"
+        },
+        {
+          "name": "Pop"
+        },
+        {
+          "name": "Dance No More"
+        },
+        {
+          "name": "Paint By Numberas"
+        },
+        {
+          "name": "Carla's Song"
+        }
+      ]
+    },
+    {
+      "title": "Wuthering Heights",
+      "by": "Charli xcx",
+      "rating": 6.4,
+      "date": "2026-02-13",
+      "note": "Re-rated on 10/14/2026.",
+      "tracks": [
+        {
+          "name": "House featuring Joun Cale",
+          "rating": 5.8
+        },
+        {
+          "name": "Wall of Sound",
+          "rating": 5.5
+        },
+        {
+          "name": "Dying for You",
+          "rating": 6.2
+        },
+        {
+          "name": "Always Everywhere",
+          "rating": 5.9
+        },
+        {
+          "name": "Chains of Love",
+          "rating": 6.6
+        },
+        {
+          "name": "Out of Myself",
+          "rating": 6.3
+        },
+        {
+          "name": "Open up",
+          "rating": 6.2
+        },
+        {
+          "name": "Seeing Things",
+          "rating": 7.1
+        },
+        {
+          "name": "Altars",
+          "rating": 7.2
+        },
+        {
+          "name": "Eyes of the World featuring Sky Ferreira",
+          "rating": 6.4
+        },
+        {
+          "name": "My Reminder",
+          "rating": 6.6
+        },
+        {
+          "name": "Funny Mouth",
+          "rating": 7.4
+        }
+      ]
+    },
+    {
+      "title": "Icon",
+      "by": "Brent Faiyaz",
+      "rating": 6.8,
+      "date": "2026-02-13",
+      "tracks": [
+        {
+          "name": "white noise.",
+          "rating": 6.3,
+          "note": "Instrumental good start to album"
+        },
+        {
+          "name": "wrong faces.",
+          "rating": 7.2,
+          "note": "Love the strings"
+        },
+        {
+          "name": "have to.",
+          "rating": 6.8
+        },
+        {
+          "name": "butterflies.",
+          "rating": 8.6
+        },
+        {
+          "name": "other side.",
+          "rating": 6.9
+        },
+        {
+          "name": "strangers.",
+          "rating": 6.4
+        },
+        {
+          "name": "world is yours.",
+          "rating": 6.4
+        },
+        {
+          "name": "four seasons.",
+          "rating": 6.8
+        },
+        {
+          "name": "pure fantasy.",
+          "rating": 6.5
+        },
+        {
+          "name": "vanilla sky.",
+          "rating": 6.4
+        }
+      ]
+    },
+    {
+      "title": "Piss In The Wind",
+      "by": "Joji",
+      "rating": 7.0,
+      "date": "2026-02-03",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "PIXELATED KISSES",
+          "rating": 8.0
+        },
+        {
+          "name": "Cigarette",
+          "rating": 7.3
+        },
+        {
+          "name": "Last of a Dying Breed",
+          "rating": 7.3
+        },
+        {
+          "name": "LOVE YOU LESS",
+          "rating": 6.5
+        },
+        {
+          "name": "If It Only Gets Better",
+          "rating": 6.5
+        },
+        {
+          "name": "Love Me Better",
+          "rating": 6.7
+        },
+        {
+          "name": "Piece of You (with Giveon)",
+          "rating": 7.3
+        },
+        {
+          "name": "Hotel California",
+          "rating": 6.8
+        },
+        {
+          "name": "Tarmac",
+          "rating": 7.1
+        },
+        {
+          "name": "Forehead Touch the Ground",
+          "rating": 6.5
+        },
+        {
+          "name": "Past Won't Leave My Bed",
+          "rating": 7.0
+        },
+        {
+          "name": "Fade to Black (with 4batz)"
+        },
+        {
+          "name": "CAN'T SEE SH*T IN THE CLUB"
+        },
+        {
+          "name": "Sojourn"
+        },
+        {
+          "name": "DYKILY"
+        },
+        {
+          "name": "Rose Colored (with Yeat)"
+        },
+        {
+          "name": "Silhouette Man"
+        },
+        {
+          "name": "Fragments (with Don Toliver)"
+        },
+        {
+          "name": "Horses to Water"
+        },
+        {
+          "name": "Strange Home"
+        },
+        {
+          "name": "Dior"
+        }
+      ]
+    },
+    {
+      "title": "OCTANE",
+      "by": "Don Toliver",
+      "rating": 7.2,
+      "date": "2026-01-30",
+      "tracks": [
+        {
+          "name": "E85",
+          "rating": 7.4,
+          "note": "Sounds like a classical DT song"
+        },
+        {
+          "name": "Body",
+          "rating": 8.0,
+          "note": "Like the beat, edm bass type"
+        },
+        {
+          "name": "Rendezvous",
+          "rating": 7.2,
+          "note": "Slower, don't hate it good singing"
+        },
+        {
+          "name": "Secondhand",
+          "rating": 7.6
+        },
+        {
+          "name": "Tiramisu",
+          "rating": 8.0
+        },
+        {
+          "name": "ATM",
+          "rating": 7.3
+        },
+        {
+          "name": "Long Way To Calabasas",
+          "rating": 7.0
+        },
+        {
+          "name": "Rosary",
+          "rating": 7.3
+        },
+        {
+          "name": "All The Signs",
+          "rating": 7.0
+        },
+        {
+          "name": "Call Back",
+          "rating": 6.7
+        },
+        {
+          "name": "Tuition",
+          "rating": 6.3
+        },
+        {
+          "name": "K9",
+          "rating": 7.0
+        },
+        {
+          "name": "Excavator",
+          "rating": 6.8
+        },
+        {
+          "name": "Gemstone",
+          "rating": 7.4
+        },
+        {
+          "name": "OPPOSITE",
+          "rating": 6.9
+        },
+        {
+          "name": "TMU",
+          "rating": 7.3
+        },
+        {
+          "name": "Pleasure's Mine",
+          "rating": 7.6
+        },
+        {
+          "name": "Sweet Home",
+          "rating": 7.4
+        }
+      ]
+    },
+    {
+      "title": "WHAT HAPPENED TO THE STREETS?",
+      "by": "21 Savage",
+      "rating": 7.0,
+      "date": "2025-12-12",
+      "tracks": [
+        {
+          "name": "WHERE YOU FROM",
+          "rating": 7.6
+        },
+        {
+          "name": "HA",
+          "rating": 6.8
+        },
+        {
+          "name": "STEPBROTHERS",
+          "rating": 6.1,
+          "note": "YOUNG NUDY"
+        },
+        {
+          "name": "CUP FULL",
+          "rating": 6.3
+        },
+        {
+          "name": "POP IT",
+          "rating": 7.0,
+          "note": "LATTO"
+        },
+        {
+          "name": "MR RECOUP",
+          "rating": 7.1,
+          "note": "DRAKE · Good beat"
+        },
+        {
+          "name": "J.O.W.Y.H (JUMP OUT)",
+          "rating": 7.1,
+          "note": "Classic 21"
+        },
+        {
+          "name": "DOG $HIT",
+          "rating": 7.3,
+          "note": "GLORILLA"
+        },
+        {
+          "name": "CODE OF HONOR",
+          "rating": 6.6,
+          "note": "G HERBO"
+        },
+        {
+          "name": "GANG OVER EVERYTHING",
+          "rating": 7.5,
+          "note": "METRO BOOMIN"
+        },
+        {
+          "name": "HALFTIME INTERLUDE",
+          "rating": 7.3
+        },
+        {
+          "name": "BIG STEPPER",
+          "rating": 7.7
+        },
+        {
+          "name": "ATLANTA TEARS",
+          "rating": 7.0,
+          "note": "LIL BABY"
+        },
+        {
+          "name": "I WISH",
+          "rating": 6.2,
+          "note": "JAWAN HARRIS"
+        }
+      ]
+    },
+    {
+      "title": "Light-Years",
+      "by": "Nas & DJ Premier",
+      "rating": 6.9,
+      "date": "2025-12-12",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "My Life Is Real",
+          "rating": 6.8
+        },
+        {
+          "name": "GiT Ready",
+          "rating": 6.7
+        },
+        {
+          "name": "NY State of Mind Pt. 3",
+          "rating": 7.3
+        },
+        {
+          "name": "Welcome To The Underground"
+        },
+        {
+          "name": "Madman"
+        },
+        {
+          "name": "Pause Tapes"
+        },
+        {
+          "name": "Writers"
+        },
+        {
+          "name": "Sons (Young Kings)"
+        },
+        {
+          "name": "It's Time"
+        },
+        {
+          "name": "Nasty Esco Nasir"
+        },
+        {
+          "name": "My Story Your Story"
+        },
+        {
+          "name": "Bouquet (To The Ladies)"
+        },
+        {
+          "name": "Junkie"
+        },
+        {
+          "name": "Shine Together"
+        },
+        {
+          "name": "3rd Childhood"
+        }
+      ]
+    },
+    {
+      "title": "The Pilot",
+      "by": "MAVI",
+      "rating": 7.4,
+      "date": "2025-11-25",
+      "tracks": [
+        {
+          "name": "Heavy Hand",
+          "rating": 7.8
+        },
+        {
+          "name": "Triple Nickel",
+          "rating": 6.8
+        },
+        {
+          "name": "Silent Film",
+          "rating": 6.3
+        },
+        {
+          "name": "G-aannis Freestyle",
+          "rating": 7.2
+        },
+        {
+          "name": "Typewriter",
+          "rating": 7.6
+        },
+        {
+          "name": "31 Days",
+          "rating": 7.8
+        },
+        {
+          "name": "Denise Murrell",
+          "rating": 8.0
+        },
+        {
+          "name": "Mender",
+          "rating": 7.5
+        },
+        {
+          "name": "Landgrab",
+          "rating": 7.7
+        },
+        {
+          "name": "PotLuck",
+          "rating": 7.2
+        }
+      ]
+    },
+    {
+      "title": "Lux",
+      "by": "Rosalía",
+      "rating": 8.5,
+      "date": "2025-11-11",
+      "tracks": [
+        {
+          "name": "Sexo, Violencia y Llantas",
+          "rating": 7.8
+        },
+        {
+          "name": "Reliquia",
+          "rating": 8.2
+        },
+        {
+          "name": "Divinize",
+          "rating": 7.4
+        },
+        {
+          "name": "Porcelana",
+          "rating": 7.6
+        },
+        {
+          "name": "Mio Cristo Piange Diamanti",
+          "rating": 8.4
+        },
+        {
+          "name": "Beghain",
+          "rating": 9.4
+        },
+        {
+          "name": "Le Perla",
+          "rating": 9.2
+        },
+        {
+          "name": "Mundo Nuevo",
+          "rating": 8.7
+        },
+        {
+          "name": "De Madruga"
+        },
+        {
+          "name": "Dios Es Un Stalker"
+        },
+        {
+          "name": "La Yugular"
+        },
+        {
+          "name": "Sauvignon Blanc",
+          "rating": 8.0
+        },
+        {
+          "name": "La RUmba Del Perdon"
+        },
+        {
+          "name": "Memoria",
+          "rating": 9.0
+        },
+        {
+          "name": "Magnolias",
+          "rating": 9.3
+        }
+      ]
+    },
+    {
+      "title": "The Boy Who Played The Harp",
+      "by": "Dave",
+      "rating": 6.3,
+      "date": "2025-10-29",
+      "note": "Not a bad album just very melodic introspective and less rapping",
+      "tracks": [
+        {
+          "name": "History",
+          "rating": 7.0
+        },
+        {
+          "name": "175 Months",
+          "rating": 7.2
+        },
+        {
+          "name": "No Weapons",
+          "rating": 6.4
+        },
+        {
+          "name": "Chapter 16",
+          "rating": 6.7
+        },
+        {
+          "name": "Raindance",
+          "rating": 7.3
+        },
+        {
+          "name": "Selfish",
+          "rating": 5.3,
+          "note": "Don't hate the song just not my current vibe"
+        },
+        {
+          "name": "My 27th Birthday",
+          "rating": 6.0
+        },
+        {
+          "name": "Marvellous",
+          "rating": 6.3
+        },
+        {
+          "name": "Fairchild",
+          "rating": 5.4
+        },
+        {
+          "name": "The Boy Who Played the Harp",
+          "rating": 5.9
+        }
+      ]
+    },
+    {
+      "title": "Archangel",
+      "by": "Kettama",
+      "rating": 6.7,
+      "date": "2025-10-10",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "Archangel",
+          "rating": 6.2
+        },
+        {
+          "name": "Split in two minds",
+          "rating": 6.1
+        },
+        {
+          "name": "Yosemite",
+          "rating": 8.1
+        },
+        {
+          "name": "Take Me",
+          "rating": 7.1
+        },
+        {
+          "name": "Fade away (It's a Feeling)",
+          "rating": 6.8
+        },
+        {
+          "name": "Man With a Second Face",
+          "rating": 6.4
+        },
+        {
+          "name": "If U Want My Heart",
+          "rating": 7.0
+        },
+        {
+          "name": "Do Not Go Gentle",
+          "rating": 7.2
+        },
+        {
+          "name": "11th of January",
+          "rating": 6.4
+        },
+        {
+          "name": "Air Maxes",
+          "rating": 6.0
+        },
+        {
+          "name": "Gotta Have It"
+        },
+        {
+          "name": "I Believe"
+        },
+        {
+          "name": "It Gets Better - Forever Mix"
+        },
+        {
+          "name": "Airmaxes - KETTAMA mix"
+        },
+        {
+          "name": "Sort It Out"
+        }
+      ]
+    },
+    {
+      "title": "Lonely At The Top",
+      "by": "Joey Bada$$",
+      "rating": 7.6,
+      "date": "2025-08-29",
+      "tracks": [
+        {
+          "name": "DARK AURA",
+          "rating": 7.8
+        },
+        {
+          "name": "SWANK WHITE",
+          "rating": 7.4
+        },
+        {
+          "name": "SUPAFLEE",
+          "rating": 8.6
+        },
+        {
+          "name": "HIGHROLLER",
+          "rating": 8.0
+        },
+        {
+          "name": "READY TO LOVE",
+          "rating": 7.0
+        },
+        {
+          "name": "BK's FINEST",
+          "rating": 7.2
+        },
+        {
+          "name": "UNDERWATER",
+          "rating": 6.8
+        },
+        {
+          "name": "3 FEET AWAY",
+          "rating": 7.4
+        },
+        {
+          "name": "SPEEDIN' THROUGH THE RAIN",
+          "rating": 7.5
+        },
+        {
+          "name": "STILL",
+          "rating": 8.0
+        },
+        {
+          "name": "LONELY AT THE TOP",
+          "rating": 7.7
+        }
+      ]
+    },
+    {
+      "title": "STAR LINE",
+      "by": "Chance the Rapper",
+      "rating": 6.1,
+      "date": "2025-08-15",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "Star Side Intro",
+          "rating": 6.3
+        },
+        {
+          "name": "Ride",
+          "rating": 5.7
+        },
+        {
+          "name": "No More Old Men",
+          "rating": 6.2
+        },
+        {
+          "name": "The Negro Problem",
+          "rating": 5.9
+        },
+        {
+          "name": "Drapetomania",
+          "rating": 6.5
+        },
+        {
+          "name": "Back To The Go"
+        },
+        {
+          "name": "The Highs & The Lows"
+        },
+        {
+          "name": "Space & Time"
+        },
+        {
+          "name": "Link Me In The Future"
+        },
+        {
+          "name": "Gun In Yo Purse"
+        },
+        {
+          "name": "Tree"
+        },
+        {
+          "name": "Burn Ya Block"
+        },
+        {
+          "name": "Letters"
+        },
+        {
+          "name": "Speed of Light"
+        },
+        {
+          "name": "Pretty"
+        },
+        {
+          "name": "Just A Drop"
+        },
+        {
+          "name": "Speed of Love"
+        }
+      ]
+    },
+    {
+      "title": "God Does Like Ugly",
+      "by": "JID",
+      "rating": 7.4,
+      "date": "2025-08-08",
+      "status": "In progress",
+      "note": "Was busy at work so didn't fully listen and listened on my own time for this new JID project",
+      "tracks": [
+        {
+          "name": "YouUgly",
+          "rating": 6.5
+        },
+        {
+          "name": "Glory",
+          "rating": 6.7
+        },
+        {
+          "name": "WRK",
+          "rating": 7.2
+        },
+        {
+          "name": "Community",
+          "rating": 7.6
+        },
+        {
+          "name": "Gz",
+          "rating": 8.0
+        },
+        {
+          "name": "VCRs",
+          "rating": 7.2
+        },
+        {
+          "name": "Sk8",
+          "rating": 8.4
+        },
+        {
+          "name": "What We On"
+        },
+        {
+          "name": "Wholeheartedly"
+        },
+        {
+          "name": "No Boo"
+        },
+        {
+          "name": "And We Vibing - Interlude"
+        },
+        {
+          "name": "On McAfee"
+        },
+        {
+          "name": "Of Blue"
+        },
+        {
+          "name": "K-Word"
+        },
+        {
+          "name": "For Keeps"
+        }
+      ]
+    },
+    {
+      "title": "A Futuristic Summa (Hosted by DJ Spinz)",
+      "by": "Metro Boomin",
+      "rating": 6.6,
+      "date": "2025-08-01",
+      "tracks": [
+        {
+          "name": "Black Migo Forever - Intro",
+          "rating": 6.0
+        },
+        {
+          "name": "I Want It All",
+          "rating": 6.2
+        },
+        {
+          "name": "They Wanna Have Fun",
+          "rating": 6.7
+        },
+        {
+          "name": "Butterflies (Right Now)",
+          "rating": 6.8,
+          "note": "More melodic singing"
+        },
+        {
+          "name": "Take Me Thru Dere",
+          "rating": 6.7,
+          "note": "More melodic singing"
+        },
+        {
+          "name": "Loose Screws",
+          "rating": 7.0
+        },
+        {
+          "name": "Stealin All The Swag",
+          "rating": 7.0
+        },
+        {
+          "name": "WTF Goin",
+          "rating": 6.2
+        },
+        {
+          "name": "Issa Party",
+          "rating": 6.3
+        },
+        {
+          "name": "Clap",
+          "rating": 6.0
+        },
+        {
+          "name": "Slide",
+          "rating": 6.2
+        },
+        {
+          "name": "My Lil Shit",
+          "rating": 6.4
+        },
+        {
+          "name": "Still Turnt (Forever B$hot)",
+          "tag": "interlude"
+        },
+        {
+          "name": "Drib BBQ",
+          "rating": 7.2
+        },
+        {
+          "name": "I Go",
+          "rating": 6.1
+        },
+        {
+          "name": "Make It Make Sense",
+          "rating": 6.0
+        },
+        {
+          "name": "I Like That",
+          "rating": 7.4
+        },
+        {
+          "name": "Birthday",
+          "rating": 7.3
+        },
+        {
+          "name": "Don't Stop Dancin",
+          "rating": 6.0
+        },
+        {
+          "name": "U Deserve",
+          "rating": 7.0
+        },
+        {
+          "name": "Overly Trimm",
+          "rating": 6.2
+        },
+        {
+          "name": "Partying & Drinking",
+          "rating": 7.1
+        },
+        {
+          "name": "Jerry Curry (Love & Basketball)"
+        },
+        {
+          "name": "I Need (Where U From)"
+        }
+      ]
+    },
+    {
+      "title": "Alfredo 2",
+      "by": "Freddie Gibbs & The Alchemist",
+      "rating": 7.3,
+      "date": "2025-07-25",
+      "tracks": [
+        {
+          "name": "1995",
+          "rating": 7.4
+        },
+        {
+          "name": "Mar-a-Lago",
+          "rating": 7.9
+        },
+        {
+          "name": "Lemon Pepper Steppers",
+          "rating": 8.3
+        },
+        {
+          "name": "Ensalada",
+          "rating": 7.8
+        },
+        {
+          "name": "Empanadas",
+          "rating": 6.5
+        },
+        {
+          "name": "Skinny Suge II",
+          "rating": 6.7
+        },
+        {
+          "name": "Feeling",
+          "rating": 6.8,
+          "note": "NICE LAID BACK"
+        },
+        {
+          "name": "I Still Love H.E.R",
+          "rating": 6.7
+        },
+        {
+          "name": "Shangri La",
+          "rating": 6.6
+        },
+        {
+          "name": "Gas Station Sushi",
+          "rating": 7.0
+        },
+        {
+          "name": "Lavish Habits",
+          "rating": 7.2
+        },
+        {
+          "name": "Gold Feet",
+          "rating": 8.0
+        },
+        {
+          "name": "Jean Claude",
+          "rating": 7.5
+        },
+        {
+          "name": "A Thousand Mountains"
+        }
+      ]
+    },
+    {
+      "title": "Don't Tap The Glass",
+      "by": "Tyler, the Creator",
+      "rating": 7.5,
+      "date": "2025-07-22",
+      "tracks": [
+        {
+          "name": "Big Poe",
+          "rating": 8.4
+        },
+        {
+          "name": "Sugar On My Tongue",
+          "rating": 7.6
+        },
+        {
+          "name": "Sucka Free",
+          "rating": 7.0
+        },
+        {
+          "name": "Mommenem",
+          "rating": 7.6
+        },
+        {
+          "name": "Stop Playing With Me",
+          "rating": 7.2
+        },
+        {
+          "name": "Ring Ring Ring",
+          "rating": 7.4
+        },
+        {
+          "name": "Don't Tape That Glass/Tweakin",
+          "rating": 7.8
+        },
+        {
+          "name": "Don't You Worry Babe",
+          "rating": 7.2
+        },
+        {
+          "name": "I'll Tkae Care Of You",
+          "rating": 7.0
+        },
+        {
+          "name": "Tell Me What It Is",
+          "rating": 7.5
+        }
+      ]
+    },
+    {
+      "title": "Let God Sort Em Out",
+      "by": "Clipse",
+      "rating": 8.1,
+      "date": "2025-07-11",
+      "tracks": [
+        {
+          "name": "The Birds Don't Sing",
+          "rating": 6.8,
+          "note": "Sadder tone, great rapping start to the album"
+        },
+        {
+          "name": "Chains and Whips",
+          "rating": 8.4,
+          "note": "Fuego darker beat rapping"
+        },
+        {
+          "name": "P.O.V",
+          "rating": 9.0
+        },
+        {
+          "name": "So Be It",
+          "rating": 9.5
+        },
+        {
+          "name": "Ace Trumpets",
+          "rating": 8.7
+        },
+        {
+          "name": "All Things Considered",
+          "rating": 6.4
+        },
+        {
+          "name": "M.T.B.T.T.F",
+          "rating": 8.8
+        },
+        {
+          "name": "E.B.I.T.D.A",
+          "rating": 8.2
+        },
+        {
+          "name": "F.I.C.O",
+          "rating": 7.8
+        },
+        {
+          "name": "Inglourious Bastards",
+          "rating": 7.7
+        },
+        {
+          "name": "So Far Ahead",
+          "rating": 7.7
+        },
+        {
+          "name": "Let God Sort Em Out/Chandeliers",
+          "rating": 8.0
+        },
+        {
+          "name": "By The Grace of God",
+          "rating": 8.0
+        }
+      ]
+    },
+    {
+      "title": "EgoTrip",
+      "by": "John Michel & Anthony James",
+      "rating": 7.4,
+      "date": "2025-05-29",
+      "tracks": [
+        {
+          "name": "Don't Save Me",
+          "rating": 7.2,
+          "note": "Great rap song with good melodic chorus"
+        },
+        {
+          "name": "Going Down",
+          "rating": 7.6
+        },
+        {
+          "name": "TAKE NO MORE",
+          "rating": 7.0,
+          "note": "High enegery rap"
+        },
+        {
+          "name": "ONEWAY",
+          "rating": 7.8,
+          "note": "Great guitar riffs, great raps and feature"
+        },
+        {
+          "name": "Egotrip",
+          "rating": 7.6
+        },
+        {
+          "name": "PREACHER!",
+          "rating": 7.6
+        },
+        {
+          "name": "THE KEYS (Interlude pt. 1)",
+          "rating": 7.8
+        },
+        {
+          "name": "Confrontation",
+          "rating": 7.7
+        },
+        {
+          "name": "NOBODY",
+          "rating": 7.0
+        },
+        {
+          "name": "Admit my Guilt (Interlude pt. 2)",
+          "rating": 6.2
+        },
+        {
+          "name": "world's end",
+          "rating": 7.5
+        },
+        {
+          "name": "Sunday Morning, Genesis.",
+          "rating": 7.4
+        }
+      ]
+    },
+    {
+      "title": "You Only Die 1nce",
+      "by": "Freddie Gibbs",
+      "rating": 6.4,
+      "date": "2024-11-04",
+      "note": "A little repetitive vibe but every song does it pretty decently",
+      "tracks": [
+        {
+          "name": "Status",
+          "rating": 6.2,
+          "note": "Calm Intro · Intro to Halloween album, sets the vibe some lowkey rapping"
+        },
+        {
+          "name": "Cosmo Freestyle",
+          "rating": 7.0,
+          "note": "Calm · Hard freestyle over a slower melodic beat"
+        },
+        {
+          "name": "Wolverine",
+          "rating": 7.5,
+          "note": "Calm · Similar to Cosmo Freestyle but better rapping"
+        },
+        {
+          "name": "Brick Fees",
+          "rating": 7.5,
+          "note": "Water/Flowing · Great rapping w/ rap chorus calm beat"
+        },
+        {
+          "name": "Rabbit Island",
+          "rating": 6.8,
+          "note": "Calm rapping · Great flow, jalen bruson"
+        },
+        {
+          "name": "It's Your Anniversary",
+          "rating": 7.0,
+          "note": "Faster Flowing · More experimental calm beat"
+        },
+        {
+          "name": "Nobody Likes You - Interlude",
+          "rating": 5.0,
+          "tag": "interlude",
+          "note": "Funny Interlude · Funny, sets up the next song well with decent beat, helps the story move along"
+        },
+        {
+          "name": "30 Girldfirends (Yeah Yeah)",
+          "rating": 6.7,
+          "note": "Faster Flowing · Great flows, melodic calm beat"
+        },
+        {
+          "name": "Steel Doors",
+          "rating": 5.8,
+          "note": "Faster flow · Good flows a little repetitive"
+        },
+        {
+          "name": "Walk It Off",
+          "rating": 6.0,
+          "note": "Singing · Light singing, wasn't a huge fan of chorus, great rapping flow tho"
+        },
+        {
+          "name": "Ruthless",
+          "rating": 5.7,
+          "note": "Calm · A little repetitive but fun after chorus rapping"
+        },
+        {
+          "name": "Origami",
+          "rating": 6.0,
+          "note": "Calm · Good songs, getting repetitive vibes at end of album"
+        },
+        {
+          "name": "On The Set",
+          "rating": 6.4,
+          "note": "Calm · Great calm flow with good bars"
+        }
+      ]
+    },
+    {
+      "title": "And Then You Pray For Me",
+      "by": "Westside Gunn",
+      "rating": 6.5,
+      "date": "2023-10-13",
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "FLYGOD DID",
+          "rating": 6.0,
+          "tag": "intro"
+        },
+        {
+          "name": "Mamas PrimeTime",
+          "rating": 6.7
+        },
+        {
+          "name": "Kostas",
+          "rating": 7.1
+        },
+        {
+          "name": "1989",
+          "rating": 6.4
+        },
+        {
+          "name": "Suicide in Selfridges"
+        },
+        {
+          "name": "KITCHEN LIGHTS"
+        },
+        {
+          "name": "FLYGOD 2x"
+        },
+        {
+          "name": "DunnHill"
+        },
+        {
+          "name": "House of GLORY"
+        },
+        {
+          "name": "JD Wrist"
+        },
+        {
+          "name": "Disgusting"
+        },
+        {
+          "name": "Chloe"
+        },
+        {
+          "name": "LL BOOL GUNN"
+        },
+        {
+          "name": "Babylon Bis"
+        },
+        {
+          "name": "Ultra GriZelda"
+        },
+        {
+          "name": "Jalen Rose"
+        },
+        {
+          "name": "Steve and Jony"
+        },
+        {
+          "name": "MR EVERYTHING"
+        },
+        {
+          "name": "Freddy Js"
+        },
+        {
+          "name": "The Revenge of Flips Legs"
+        },
+        {
+          "name": "AND THEN YOU PRAY FOR ME"
+        }
+      ]
+    },
+    {
+      "title": "Pray For Paris",
+      "by": "Westside Gunn",
+      "rating": 6.5,
+      "date": "2020-03-17",
+      "tracks": [
+        {
+          "name": "400 Million Plus Tax",
+          "rating": 6.0
+        },
+        {
+          "name": "No Vacancy",
+          "rating": 6.2
+        },
+        {
+          "name": "George Bondo",
+          "rating": 7.1
+        },
+        {
+          "name": "327",
+          "rating": 7.0
+        },
+        {
+          "name": "French Toast",
+          "rating": 6.3
+        },
+        {
+          "name": "Euro Step",
+          "rating": 6.2
+        },
+        {
+          "name": "$500 Ounces",
+          "rating": 6.8
+        },
+        {
+          "name": "Versace",
+          "rating": 6.5
+        },
+        {
+          "name": "Claiborne Kick",
+          "rating": 6.3
+        },
+        {
+          "name": "Shawn vs. Flari",
+          "rating": 6.5
+        },
+        {
+          "name": "Party wit Pop Smoke",
+          "rating": 6.0
+        },
+        {
+          "name": "LE Djioliba",
+          "rating": 6.6
+        }
+      ]
+    },
+    {
+      "title": "Blue Lips",
+      "by": "ScHoolboy Q",
+      "rating": 6.6,
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "Funny Guy",
+          "rating": 5.0,
+          "note": "Calm intro"
+        },
+        {
+          "name": "Pop",
+          "rating": 6.7,
+          "note": "Experimental dark"
+        },
+        {
+          "name": "Thank god 4 me",
+          "rating": 8.4,
+          "note": "Fun rap"
+        },
+        {
+          "name": "Blueslides",
+          "rating": 6.1,
+          "note": "Blues calm rap"
+        },
+        {
+          "name": "Yeern 101",
+          "rating": 7.0,
+          "note": "More hype"
+        },
+        {
+          "name": "Love Birds",
+          "rating": 6.4,
+          "note": "Good switch flows"
+        },
+        {
+          "name": "Movie",
+          "rating": 7.2,
+          "note": "Quick good flow"
+        },
+        {
+          "name": "Cooties",
+          "rating": 7.2,
+          "note": "Quick good flow"
+        },
+        {
+          "name": "Ohio",
+          "rating": 7.0,
+          "note": "Good switch flows, freddie Gibs feature"
+        },
+        {
+          "name": "Foux",
+          "rating": 5.7,
+          "note": "Might need to re-visit. Wasn't my favorite first listen just melodic flows.Ab soul feature"
+        },
+        {
+          "name": "First",
+          "rating": 5.7,
+          "note": "Nothing crazy"
+        },
+        {
+          "name": "Nunu"
+        },
+        {
+          "name": "Back n Love"
+        },
+        {
+          "name": "Lost Times"
+        },
+        {
+          "name": "Germany 86'"
+        },
+        {
+          "name": "Time Killers"
+        },
+        {
+          "name": "Pig Feet"
+        },
+        {
+          "name": "Smile"
+        }
+      ]
+    },
+    {
+      "title": "$ome $exy $ongs 4 U",
+      "by": "PARTYNEXTDOOR & Drake",
+      "rating": 6.1,
+      "tracks": [
+        {
+          "name": "CN TOWER",
+          "rating": 7.3,
+          "note": "Calm melodic intro"
+        },
+        {
+          "name": "MOTH BALLS",
+          "rating": 6.5,
+          "note": "Calm melodic singing/rap · Like the drake singing"
+        },
+        {
+          "name": "SOMETHING ABOUT YOU",
+          "rating": 6.3,
+          "note": "Calm rapping · Like the rapping and beat, needed something more"
+        },
+        {
+          "name": "CRYING IN CHANEL",
+          "rating": 5.2,
+          "note": "Talk rapping · Don't hate but didn't do anything, good sad calm late night song"
+        },
+        {
+          "name": "SPIDER-MAN SUPERMAN",
+          "rating": 5.8,
+          "note": "Calm talk/rap"
+        },
+        {
+          "name": "DEEPER",
+          "rating": 5.4,
+          "note": "Calm melodic rap"
+        },
+        {
+          "name": "SMALL TOWN FAME",
+          "rating": 5.3,
+          "note": "Good flow · Too repetitive not great chorus"
+        },
+        {
+          "name": "PIMMIE'S DILEMMA",
+          "rating": 4.0,
+          "tag": "interlude",
+          "note": "Singing · Interlude type"
+        },
+        {
+          "name": "BRIAN STEELE",
+          "rating": 6.9,
+          "note": "Calm rapping over trap beat · Good flow"
+        },
+        {
+          "name": "GIMME A HUG",
+          "rating": 7.2,
+          "note": "Drill rap · Orginally had higher, don't love the singing"
+        },
+        {
+          "name": "RAINING IN HOUSTON",
+          "rating": 6.7,
+          "note": "Melodic flow"
+        },
+        {
+          "name": "LASERS",
+          "rating": 6.2,
+          "note": "Melodic singing"
+        },
+        {
+          "name": "MEET YOUR PADRE",
+          "rating": 6.2,
+          "note": "Spanich melody · Like the song; got worse as it went on, don't love his voice when he starts talking spanish, weird deeper"
+        },
+        {
+          "name": "NOKIA",
+          "rating": 7.4,
+          "note": "Electronic melodic rapping"
+        },
+        {
+          "name": "DIE TRYING",
+          "rating": 6.1,
+          "note": "Indie guitar rap · Interesting vibe, stuck between liking it and not. Might be ranking this higher in future"
+        },
+        {
+          "name": "SOMEBODY LOVES ME",
+          "rating": 6.4,
+          "note": "Melodic singing"
+        },
+        {
+          "name": "CELIBACY",
+          "rating": 5.6,
+          "note": "Melodic singing"
+        },
+        {
+          "name": "OMY",
+          "rating": 5.0,
+          "note": "Melodic singing · Nothing standing out"
+        },
+        {
+          "name": "GLORIOUS",
+          "rating": 6.8
+        },
+        {
+          "name": "WHEN HE'S GONE",
+          "rating": 5.0
+        },
+        {
+          "name": "GREEDY"
+        }
+      ]
+    },
+    {
+      "title": "I AM MUSIC",
+      "by": "Playboi Carti",
+      "rating": 7.5,
+      "tracks": [
+        {
+          "name": "POP OUT",
+          "rating": 6.0,
+          "note": "Oh fuck, hard melodic · 6.2, immediate relisten · Hard start to the album"
+        },
+        {
+          "name": "CRUSH",
+          "rating": 6.3,
+          "note": "Electronic vibe · Good vibe song good melodic electro beat"
+        },
+        {
+          "name": "K POP",
+          "rating": 6.4,
+          "note": "Calm rap · First rap, sound good but only a verse"
+        },
+        {
+          "name": "EVIL JORDAN",
+          "rating": 6.5,
+          "note": "Hype beat, calmer rap · Could have been a longer song with a more hype rap sense of beginning of this style"
+        },
+        {
+          "name": "MOFO JOJO",
+          "rating": 7.2,
+          "note": "First actual rap song · Kendrick adlibs, hard beat with actual carti rapping · Kendrick"
+        },
+        {
+          "name": "PHILLY",
+          "rating": 8.7,
+          "note": "Melodic trav beat, · Good beat, good vibes from trav and cart · Trav"
+        },
+        {
+          "name": "RADAR",
+          "rating": 7.2,
+          "note": "Hard rapping · Good rapping over a electro metro beat"
+        },
+        {
+          "name": "RATHER LIE",
+          "rating": 8.9,
+          "note": "Singing Rap?! · Great great rapping/singing from carti, weekend can always sing. Fun switch flows · Weekend"
+        },
+        {
+          "name": "FINE SHIT",
+          "rating": 7.3,
+          "note": "Fun short rap"
+        },
+        {
+          "name": "BACKD00R",
+          "rating": 8.6,
+          "note": "Singing rap song · Soud sample rap · Kendrick"
+        },
+        {
+          "name": "TOXIC",
+          "rating": 8.1,
+          "note": "Future vibes english rap · Synthy beat with future doing future and good dave feat or whoever english blose · Future/DAVE?"
+        },
+        {
+          "name": "MUNYUN",
+          "rating": 7.2,
+          "note": "Hard beat rap · Good carti rapping"
+        },
+        {
+          "name": "CRANK",
+          "rating": 7.8,
+          "note": "Harder beat rap · Good carti rapping, adlibs make this harder good gym"
+        },
+        {
+          "name": "CHARGE DEM HOES A FEE",
+          "rating": 8.7,
+          "note": "Vibes and hard beat · Perfect Future feat. Trav at end is hype · Future"
+        },
+        {
+          "name": "GOOD CREDIT",
+          "rating": 9.0,
+          "note": "Hard rap · Great Kendrick Feat, hard kendrick · Kendrick"
+        },
+        {
+          "name": "I SEEEEE YOU BABY BOI",
+          "rating": 7.0,
+          "note": "Electro love rap · Good flows"
+        },
+        {
+          "name": "WAKE UP F1LTHY",
+          "rating": 8.7,
+          "note": "Trapish rap · Hard beat · Trav"
+        },
+        {
+          "name": "JUMPIN",
+          "rating": 6.8,
+          "note": "Short bumpin · Good first verse but thats its"
+        },
+        {
+          "name": "TRIM",
+          "rating": 8.9,
+          "note": "Great flows · Future"
+        },
+        {
+          "name": "COCAINE NOSE",
+          "rating": 8.5,
+          "note": "Hard beat great rap · Great carti rapping over a hard beat"
+        },
+        {
+          "name": "WE NEED ALL DA VIBES",
+          "rating": 8.8,
+          "note": "Lighter beat, good rap · Great overall song, sounds much different than album"
+        },
+        {
+          "name": "OLYPMIAN",
+          "rating": 7.0,
+          "note": "Good beat, calm raps · Lowkey vibes, good beat with good flow over it"
+        },
+        {
+          "name": "OPM BABI",
+          "rating": 6.2,
+          "note": "Trappy older beat · Not bad, could grow on me but not"
+        },
+        {
+          "name": "TWIN TRIM",
+          "rating": 7.3,
+          "note": "Short light carti rap · Trappy beat but short calm rap"
+        },
+        {
+          "name": "LIKE WEEZY",
+          "rating": 6.6,
+          "note": "Singing rap · No wayne :("
+        },
+        {
+          "name": "DIS 1 GOT IT",
+          "rating": 5.8,
+          "note": "Calm repetitive rap · Lil repetivive for not the best basic beat"
+        },
+        {
+          "name": "WALK",
+          "rating": 7.4,
+          "note": "Hype beat good rap"
+        },
+        {
+          "name": "HBA",
+          "rating": 7.7,
+          "note": "Trap beat good rap · Beater solo carti rapping"
+        },
+        {
+          "name": "OVERLY",
+          "rating": 7.4,
+          "note": "Trap beat trap rapping"
+        },
+        {
+          "name": "SOUTH ATLANTA BABY",
+          "rating": 6.9,
+          "note": "Trap beat good rap"
+        }
+      ]
+    },
+    {
+      "title": "The Auditorium Vol. 1",
+      "by": "Common & Pete Rock",
+      "status": "Up next",
+      "tracks": [
+        {
+          "name": "Dreamin"
+        },
+        {
+          "name": "Chi-Town Do It"
+        },
+        {
+          "name": "This Man"
+        },
+        {
+          "name": "We'er On Our Way"
+        },
+        {
+          "name": "Fortunate"
+        },
+        {
+          "name": "So Many People"
+        },
+        {
+          "name": "Wise Up"
+        },
+        {
+          "name": "A GOD"
+        },
+        {
+          "name": "Stellar"
+        },
+        {
+          "name": "Lonesome"
+        },
+        {
+          "name": "All Kind Of Ideas"
+        },
+        {
+          "name": "When The Sun Shines Again"
+        },
+        {
+          "name": "DEverythings So Grand"
+        },
+        {
+          "name": "Now And Then"
+        },
+        {
+          "name": "Outro"
+        }
+      ]
+    },
+    {
+      "title": "Glorious",
+      "by": "GloRilla",
+      "rating": 6.9,
+      "tracks": [
+        {
+          "name": "INTRO",
+          "rating": 7.4
+        },
+        {
+          "name": "HOLLON",
+          "rating": 6.0
+        },
+        {
+          "name": "PROCEDURE",
+          "rating": 6.4
+        },
+        {
+          "name": "TGIF",
+          "rating": 8.0
+        },
+        {
+          "name": "WATCHU KNO ABOUT ME",
+          "rating": 7.0
+        },
+        {
+          "name": "STOP PLAYING",
+          "rating": 6.8
+        },
+        {
+          "name": "DON'T DESERVE",
+          "rating": 7.4
+        },
+        {
+          "name": "RAIN DOWN ON ME",
+          "rating": 7.5
+        },
+        {
+          "name": "GLO'S PRAYER",
+          "rating": 7.6
+        },
+        {
+          "name": "HOW I LOOK",
+          "rating": 6.8
+        },
+        {
+          "name": "I AIN'T GOING",
+          "rating": 6.4
+        },
+        {
+          "name": "STEP",
+          "rating": 6.5
+        },
+        {
+          "name": "LET HER COOK",
+          "rating": 6.5
+        },
+        {
+          "name": "I LUV HER",
+          "rating": 6.1
+        },
+        {
+          "name": "QUEEN OF MEMPHIS",
+          "rating": 7.0
+        }
+      ]
+    },
+    {
+      "title": "From the Private Collection of Saba and No I.D.",
+      "by": "Saba & No I.D.",
+      "rating": 6.5,
+      "tracks": [
+        {
+          "name": "Every Painting has a Price",
+          "rating": 7.2
+        },
+        {
+          "name": "Breakdown",
+          "rating": 7.0
+        },
+        {
+          "name": "Crash",
+          "rating": 6.6
+        },
+        {
+          "name": "Woes of the World",
+          "rating": 6.0
+        },
+        {
+          "name": "Stop Playing With Me",
+          "rating": 5.0,
+          "tag": "interlude"
+        },
+        {
+          "name": "Westside Bount Pt. 4",
+          "rating": 6.7
+        },
+        {
+          "name": "head.rap",
+          "rating": 7.0
+        },
+        {
+          "name": "Acts 1.5",
+          "rating": 6.4
+        },
+        {
+          "name": "Reciprocity",
+          "rating": 5.3
+        },
+        {
+          "name": "Stomping",
+          "rating": 6.8
+        },
+        {
+          "name": "BIG PICTURE"
+        },
+        {
+          "name": "30secchop"
+        },
+        {
+          "name": "How to Impress God",
+          "rating": 7.2
+        },
+        {
+          "name": "She Called It"
+        },
+        {
+          "name": "a FEW songs"
+        }
+      ]
+    },
+    {
+      "title": "Sincerely,",
+      "by": "Kali Uchis",
+      "rating": 7.1,
+      "note": "Listened twice.",
+      "tracks": [
+        {
+          "name": "Heaven is a Home...",
+          "rating": 7.0,
+          "note": "Soft melodic, reminds me of a Billie beat but with her softer singing"
+        },
+        {
+          "name": "Sugar! Honey! Love!",
+          "rating": 6.5
+        },
+        {
+          "name": "Lose my Cool,",
+          "rating": 7.2
+        },
+        {
+          "name": "It's Just Us",
+          "rating": 6.6
+        },
+        {
+          "name": "For: You",
+          "rating": 7.0
+        },
+        {
+          "name": "Silk Lingerie,",
+          "rating": 7.4
+        },
+        {
+          "name": "Territorial",
+          "rating": 7.8
+        },
+        {
+          "name": "Fall Apart",
+          "rating": 7.6
+        },
+        {
+          "name": "All I Can Say",
+          "rating": 8.2
+        },
+        {
+          "name": "Dagges!",
+          "rating": 6.7
+        },
+        {
+          "name": "Angels All Around Me",
+          "rating": 6.8
+        },
+        {
+          "name": "Breeze!",
+          "rating": 6.5
+        },
+        {
+          "name": "Sunshine & Rain...",
+          "rating": 6.4
+        },
+        {
+          "name": "ILYSMIH",
+          "rating": 7.5
+        }
+      ]
+    },
+    {
+      "title": "Can't Get Right",
+      "by": "Lefty Gunplay & Jasonmartin",
+      "rating": 5.8,
+      "tracks": [
+        {
+          "name": "LORD FORGIVE ME",
+          "rating": 5.8
+        },
+        {
+          "name": "CAN'T GET RIGHT",
+          "rating": 7.0,
+          "note": "Fire beat"
+        },
+        {
+          "name": "SCARY MOVIE",
+          "rating": 6.0
+        },
+        {
+          "name": "GANGSTERS GET SCARED",
+          "rating": 6.4
+        },
+        {
+          "name": "HEAVENS ABOVE (MY ANGEL)",
+          "rating": 5.0
+        },
+        {
+          "name": "HOTEL PARTY",
+          "rating": 4.7
+        },
+        {
+          "name": "MENACE",
+          "rating": 6.0
+        },
+        {
+          "name": "CRACKS IN THE CEILING",
+          "rating": 5.0
+        },
+        {
+          "name": "TALES FROM THE SHU",
+          "tag": "interlude"
+        },
+        {
+          "name": "ONE23456",
+          "rating": 6.6
+        },
+        {
+          "name": "ONE DAY AT A TIME",
+          "rating": 5.4
+        },
+        {
+          "name": "GREY GOOSE FREESTLYE",
+          "rating": 5.3
+        },
+        {
+          "name": "ME MY GUN AND YOU",
+          "rating": 5.7
+        },
+        {
+          "name": "IT'S TIME",
+          "tag": "interlude"
+        },
+        {
+          "name": "THROUGH THE FIRE",
+          "rating": 6.2
+        }
+      ]
+    },
+    {
+      "title": "13 Months of Sunshine",
+      "by": "Aminé",
+      "rating": 6.8,
+      "status": "In progress",
+      "tracks": [
+        {
+          "name": "New Flowers",
+          "rating": 8.0,
+          "note": "Edm, fire beat"
+        },
+        {
+          "name": "Feels so Good",
+          "rating": 6.0,
+          "note": "Not a bad beat, don't love the song"
+        },
+        {
+          "name": "Sage Time",
+          "rating": 6.7
+        },
+        {
+          "name": "I Think It's You",
+          "rating": 6.3
+        },
+        {
+          "name": "Cool About It"
+        },
+        {
+          "name": "History",
+          "rating": 6.6
+        },
+        {
+          "name": "Vacay",
+          "rating": 7.2
+        },
+        {
+          "name": "Familiar",
+          "rating": 7.4,
+          "note": "Edm"
+        },
+        {
+          "name": "Doing The Best I Can",
+          "rating": 6.5
+        },
+        {
+          "name": "Temptations",
+          "rating": 6.0
+        },
+        {
+          "name": "Be Eaiser On Yourself"
+        },
+        {
+          "name": "Raspberry Kisses"
+        },
+        {
+          "name": "13MOS"
+        },
+        {
+          "name": "Changer"
+        },
+        {
+          "name": "Arc de Triomphe",
+          "rating": 7.2
+        },
+        {
+          "name": "Images"
+        }
+      ]
+    },
+    {
+      "title": "Ooh La La",
+      "by": "Faces",
+      "rating": 6.9,
+      "tracks": [
+        {
+          "name": "Silicone Gorwn",
+          "rating": 7.1
+        },
+        {
+          "name": "Cindy Incidentally",
+          "rating": 6.4
+        },
+        {
+          "name": "Flags and Banners",
+          "rating": 6.2
+        },
+        {
+          "name": "My Fault",
+          "rating": 6.7
+        },
+        {
+          "name": "Borstal BOys",
+          "rating": 6.9
+        },
+        {
+          "name": "Fly in the Ointment",
+          "rating": 7.0
+        },
+        {
+          "name": "If I'm on the Late Side",
+          "rating": 7.2
+        },
+        {
+          "name": "Glad and Sorry",
+          "rating": 6.9
+        },
+        {
+          "name": "Just Another Honky",
+          "rating": 7.0
+        },
+        {
+          "name": "Ooh La La",
+          "rating": 7.4
+        }
+      ]
+    },
+    {
+      "title": "Flower Boy",
+      "by": "Tyler, the Creator",
+      "rating": 6.4,
+      "note": "Part of my Tyler, the Creator deep dive.",
+      "tracks": [
+        {
+          "name": "Forework",
+          "rating": 6.3,
+          "note": "feat. Rex Orange County"
+        },
+        {
+          "name": "Where This Flower Blooms",
+          "rating": 6.1,
+          "note": "feat. Frank Ocean"
+        },
+        {
+          "name": "Sometimes..."
+        },
+        {
+          "name": "See You Again",
+          "rating": 9.6,
+          "note": "feat. Kali Uchis"
+        },
+        {
+          "name": "Who Dat Boy",
+          "rating": 6.3,
+          "note": "feat. A$AP Rocky"
+        },
+        {
+          "name": "Pothole",
+          "rating": 4.8,
+          "note": "feat. Jaden Smith"
+        },
+        {
+          "name": "Garden Shed",
+          "rating": 5.4,
+          "note": "feat. Estelle"
+        },
+        {
+          "name": "Boredom",
+          "rating": 5.0,
+          "note": "feat. Rex Orange County & Anna of the North"
+        },
+        {
+          "name": "I Ain't Got Time!",
+          "rating": 6.3
+        },
+        {
+          "name": "911 / Mr. Lonely",
+          "rating": 6.4,
+          "note": "feat. Frank Ocean & Steve Lacy"
+        },
+        {
+          "name": "Droppin' Seeds",
+          "rating": 7.1,
+          "note": "feat. Lil' Wayne"
+        },
+        {
+          "name": "November",
+          "rating": 7.4
+        },
+        {
+          "name": "Glitter",
+          "rating": 6.3
+        },
+        {
+          "name": "Enjoy Right Now, Today"
+        }
+      ]
+    },
+    {
+      "title": "CALL ME IF YOU GET LOST: The Estate Sale",
+      "by": "Tyler, the Creator",
+      "rating": 8.6,
+      "note": "Part of my Tyler, the Creator deep dive.",
+      "tracks": [
+        {
+          "name": "SIR BAUDELAIRE",
+          "rating": 6.6
+        },
+        {
+          "name": "CORSO",
+          "rating": 8.5
+        },
+        {
+          "name": "LEMONHEAD",
+          "rating": 8.2
+        },
+        {
+          "name": "WUSYANAME",
+          "rating": 8.5
+        },
+        {
+          "name": "LUMBERJACK",
+          "rating": 8.8
+        },
+        {
+          "name": "HOT WIND BLOWS",
+          "rating": 8.5
+        },
+        {
+          "name": "MASSA",
+          "rating": 8.8
+        },
+        {
+          "name": "RUNITUP",
+          "rating": 9.2
+        },
+        {
+          "name": "MANIFESTO",
+          "rating": 8.4
+        },
+        {
+          "name": "SWEET / I THOUGHT YOU WANTED TO DANCE",
+          "rating": 9.0
+        },
+        {
+          "name": "MOMMA TALK"
+        },
+        {
+          "name": "RISE!",
+          "rating": 8.5
+        },
+        {
+          "name": "BLESSED"
+        },
+        {
+          "name": "JUGGERNAUT",
+          "rating": 8.2
+        },
+        {
+          "name": "WILSHIRE",
+          "rating": 8.1
+        },
+        {
+          "name": "SAFARI",
+          "rating": 8.7
+        },
+        {
+          "name": "EVERYTHING MUST GO"
+        },
+        {
+          "name": "STUNTMAN",
+          "rating": 9.4,
+          "note": "feat. Vince Staples"
+        },
+        {
+          "name": "WHAT A DAY",
+          "rating": 9.0
+        },
+        {
+          "name": "WHARF TALK",
+          "rating": 9.2
+        },
+        {
+          "name": "DOGTOOTH",
+          "rating": 9.5
+        },
+        {
+          "name": "HEAVEN TO ME",
+          "rating": 9.1
+        },
+        {
+          "name": "BOYFRIEND, GIRLFRIEND",
+          "rating": 7.1
+        },
+        {
+          "name": "SORRY NOT SORRY",
+          "rating": 9.8
+        }
+      ]
+    },
+    {
+      "title": "IGOR",
+      "by": "Tyler, the Creator",
+      "rating": 9.1,
+      "note": "Part of my Tyler, the Creator deep dive.",
+      "tracks": [
+        {
+          "name": "IGORS THEME",
+          "rating": 8.9
+        },
+        {
+          "name": "EARFQUAKE",
+          "rating": 8.8
+        },
+        {
+          "name": "I THINK",
+          "rating": 8.8
+        },
+        {
+          "name": "EXACTLY WHAT YOU RUN FROM YOU END UP CHASING"
+        },
+        {
+          "name": "RUNNING OUT OF TIME",
+          "rating": 8.2
+        },
+        {
+          "name": "NEW MAGIC WAND",
+          "rating": 9.4
+        },
+        {
+          "name": "A BOY IS A GUN*",
+          "rating": 8.7
+        },
+        {
+          "name": "PUPPET",
+          "rating": 9.1
+        },
+        {
+          "name": "WHAT'S GOOD",
+          "rating": 9.3
+        },
+        {
+          "name": "GONE,GONE / THANK YOU",
+          "rating": 10.0
+        },
+        {
+          "name": "I DON'T LOVE YOU ANYMORE",
+          "rating": 9.2
+        },
+        {
+          "name": "ARE WE STILL FRIENDS",
+          "rating": 9.4
+        }
+      ]
+    },
+    {
+      "title": "CHROMAKOPIA",
+      "by": "Tyler, the Creator",
+      "rating": 8.7,
+      "note": "Part of my Tyler, the Creator deep dive.",
+      "tracks": [
+        {
+          "name": "St. Chroma",
+          "rating": 9.1,
+          "note": "feat. Daniel Caesar"
+        },
+        {
+          "name": "Rah Tah Tah",
+          "rating": 8.2
+        },
+        {
+          "name": "Noid",
+          "rating": 9.0
+        },
+        {
+          "name": "Darling, I",
+          "rating": 8.4,
+          "note": "feat. Teezo Touchdown"
+        },
+        {
+          "name": "Hey Jane"
+        },
+        {
+          "name": "I killed You"
+        },
+        {
+          "name": "Judge Judy"
+        },
+        {
+          "name": "Sticky",
+          "note": "feat. GloRilla, Sexyy Red & Lil Wayne"
+        },
+        {
+          "name": "Take Your Mask Off",
+          "note": "feat. Daniel Caesar & LaToiya Williams"
+        },
+        {
+          "name": "Tomorrow"
+        },
+        {
+          "name": "Thought I Was Dead",
+          "note": "feat. ScHoolboy Q & Santigold"
+        },
+        {
+          "name": "Mother"
+        },
+        {
+          "name": "Like Him",
+          "note": "feat. Lola Young"
+        },
+        {
+          "name": "Balloon",
+          "note": "feat. Doechii"
+        },
+        {
+          "name": "I Hop You Find Your Way Hoome"
+        }
+      ],
+      "status": "In progress"
+    },
+    {
+      "title": "BRAT",
+      "by": "Charli xcx",
+      "rating": 7.6,
+      "status": "In progress",
+      "note": "The OG — my first ever album rating. A museum piece.",
+      "tracks": [
+        {
+          "name": "360",
+          "rating": 6.8,
+          "note": "Chill"
+        },
+        {
+          "name": "Club Classics",
+          "rating": 8.3,
+          "note": "Hype"
+        },
+        {
+          "name": "Sympathy is knife",
+          "rating": 8.6,
+          "note": "Hype"
+        },
+        {
+          "name": "I might say something stupid",
+          "rating": 7.9,
+          "note": "Chill"
+        },
+        {
+          "name": "Talk Talk",
+          "rating": 6.4,
+          "note": "Hype"
+        },
+        {
+          "name": "Von Dutch",
+          "rating": 7.8,
+          "note": "Hype"
+        },
+        {
+          "name": "Everything is romantic"
+        },
+        {
+          "name": "reqind"
+        },
+        {
+          "name": "so i"
+        },
+        {
+          "name": "girl, so confusing"
+        },
+        {
+          "name": "apple"
+        },
+        {
+          "name": "b2b"
+        },
+        {
+          "name": "mean girls"
+        },
+        {
+          "name": "i think about it all the time"
+        },
+        {
+          "name": "365"
+        }
+      ]
     }
   ],
   "music": [
     {
-      "title": "Example Song",
-      "by": "Example Artist",
-      "rating": 4
-    }
-  ],
-  "art": [
+      "title": "Don Toliver",
+      "status": "Favorite"
+    },
     {
-      "title": "Example Painting",
-      "by": "Example Painter",
-      "note": "Pieces by other people that I love."
+      "title": "Metro Boomin",
+      "status": "Favorite"
+    },
+    {
+      "title": "Future",
+      "status": "Favorite"
+    },
+    {
+      "title": "Migos",
+      "status": "Favorite"
+    },
+    {
+      "title": "A$AP Rocky",
+      "status": "Favorite"
+    },
+    {
+      "title": "21 Savage",
+      "status": "Favorite"
+    },
+    {
+      "title": "Gunna",
+      "status": "Favorite"
+    },
+    {
+      "title": "Lil Baby",
+      "status": "Favorite"
+    },
+    {
+      "title": "Freddie Gibbs",
+      "status": "Favorite"
+    },
+    {
+      "title": "Killer Mike",
+      "status": "Favorite"
+    },
+    {
+      "title": "Doechii",
+      "status": "Favorite"
     }
   ],
+  "art": [],
   "books": [
     {
-      "title": "Example Book",
-      "by": "Example Author",
-      "rating": 5,
-      "date": "2026-11-30",
-      "note": "Notes can use **bold** and *italics*."
+      "title": "Dune series",
+      "by": "Frank Herbert",
+      "status": "Favorite"
+    },
+    {
+      "title": "The City of Brass series",
+      "by": "S. A. Chakraborty",
+      "status": "Favorite"
+    },
+    {
+      "title": "The Melancholy of Resistance",
+      "by": "Laszlo Krasnahorkai",
+      "status": "To read"
+    },
+    {
+      "title": "Yesteryear",
+      "by": "Caro Claire Burke",
+      "status": "To read"
+    },
+    {
+      "title": "How to Sell a Genocide: The Media's Complicity in the Destruction of Gaza",
+      "by": "Adam H. Johnson",
+      "status": "To read"
+    },
+    {
+      "title": "The Anxious Generation: how the Great Rewiring of Chilhood is Causing an Epidemic of Mental Illness",
+      "by": "Jonathan Haidt",
+      "status": "To read"
+    },
+    {
+      "title": "Hollywood, Ending",
+      "by": "John Green",
+      "status": "To read"
+    },
+    {
+      "title": "Same as it Ever Was",
+      "by": "Claire Lombardo",
+      "status": "To read"
     }
   ],
   "movies": [
     {
-      "title": "Example Movie",
-      "by": "Example Director",
-      "rating": 3.5
+      "title": "Dune",
+      "by": "Denis Villeneuve",
+      "status": "Favorite"
+    },
+    {
+      "title": "Dune: Part Two",
+      "by": "Denis Villeneuve",
+      "status": "Favorite"
     }
   ],
-  "tv": []
+  "tv": [
+    {
+      "title": "Peaky Blinders",
+      "status": "Favorite"
+    },
+    {
+      "title": "Billions",
+      "status": "Favorite"
+    },
+    {
+      "title": "The Sopranos",
+      "status": "Favorite"
+    },
+    {
+      "title": "The Penguin",
+      "status": "Favorite"
+    }
+  ]
 }

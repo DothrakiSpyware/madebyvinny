@@ -1,35 +1,86 @@
 ---
-// Ratings + notes list for the Media hobby.
+// Ratings + notes list for the Media hobby. Scores are out of 10.
 const { items, showType = false } = Astro.props;
-const stars = (r) => {
-  const full = Math.floor(r);
-  const half = r - full >= 0.5;
-  return '★'.repeat(full) + (half ? '½' : '');
-};
+const fmt = (r) => (Number.isInteger(r) ? String(r) : r.toFixed(1));
+const rated = items.filter((i) => i.rating != null);
+const avg = rated.length ? rated.reduce((a, b) => a + b.rating, 0) / rated.length : null;
+const top = [...rated].sort((a, b) => b.rating - a.rating)[0];
 ---
+
+{
+  rated.length > 2 && (
+    <div class="stats reveal">
+      <div>
+        <strong>{items.length}</strong>
+        <span>logged</span>
+      </div>
+      <div>
+        <strong>{avg.toFixed(1)}</strong>
+        <span>average score</span>
+      </div>
+      <div class="wide">
+        <strong>{fmt(top.rating)}</strong>
+        <span>
+          top: {top.title}
+          {top.by && ` — ${top.by}`}
+        </span>
+      </div>
+    </div>
+  )
+}
 
 {
   items.length ? (
     <ul class="media">
-      {items.map((it, i) => (
-        <li class="item reveal" style={`--d:${(i % 4) * 60}ms`}>
-          <div class="main">
-            {showType && <span class="type">{it.subName}</span>}
-            <h3>
-              {it.link ? <a href={it.link}>{it.title}</a> : it.title}
-            </h3>
-            {it.by && <p class="by">{it.by}</p>}
-            {it.noteHtml && <p class="note" set:html={it.noteHtml} />}
-          </div>
-          <div class="side">
+      {items.map((it) => (
+        <li class="item">
+          <div class="row">
+            <div class="main">
+              <div class="tags">
+                {showType && <span class="type">{it.subName}</span>}
+                {it.status && <span class:list={['status', it.status.toLowerCase().replace(/\s+/g, '-')]}>{it.status}</span>}
+                {it.dateLabel && <span class="date">{it.dateLabel}</span>}
+              </div>
+              <h3>{it.link ? <a href={it.link}>{it.title}</a> : it.title}</h3>
+              {it.by && <p class="by">{it.by}</p>}
+              {it.noteHtml && <p class="note" set:html={it.noteHtml} />}
+            </div>
             {it.rating != null && (
-              <span class="rating" aria-label={`${it.rating} out of 5`}>
-                {stars(it.rating)}
-                <small>{it.rating}/5</small>
-              </span>
+              <div class="score" aria-label={`${it.rating} out of 10`}>
+                <strong>{fmt(it.rating)}</strong>
+                <span>/10</span>
+                <div class="bar" style={`--v:${it.rating * 10}%`} />
+              </div>
             )}
-            {it.dateLabel && <span class="date">{it.dateLabel}</span>}
           </div>
+          {it.tracks.length > 0 && (
+            <details class="tracks">
+              <summary>
+                Track by track <span>({it.ratedTracks}/{it.tracks.length} rated)</span>
+              </summary>
+              <ol>
+                {it.tracks.map((t) => (
+                  <li>
+                    <span class="t-name">
+                      {t.name}
+                      {t.tag && <em>{t.tag}</em>}
+                    </span>
+                    <span class="t-score">
+                      {t.rating != null ? (
+                        <>
+                          <i class="mini" style={`--v:${t.rating * 10}%`} />
+                          {fmt(t.rating)}
+                        </>
+                      ) : (
+                        '—'
+                      )}
+                    </span>
+                    {t.note && <span class="t-note">{t.note}</span>}
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
         </li>
       ))}
     </ul>
@@ -39,6 +90,40 @@ const stars = (r) => {
 }
 
 <style>
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    border: 2px solid var(--line);
+    background: var(--card);
+    margin-bottom: 1.5rem;
+  }
+  .stats > div {
+    padding: 0.8rem 1.2rem;
+    border-right: 2px solid var(--line);
+    display: grid;
+  }
+  .stats > div:last-child {
+    border-right: 0;
+  }
+  .stats .wide {
+    flex: 1;
+    min-width: 200px;
+  }
+  .stats strong {
+    font-family: var(--font-display);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    font-size: 1.8rem;
+    line-height: 1.1;
+  }
+  .stats span {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+  }
+
   .media {
     list-style: none;
     padding: 0;
@@ -52,17 +137,53 @@ const stars = (r) => {
     border-radius: var(--radius);
   }
   .item {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 1.3rem 1.4rem;
+    padding: 1.2rem 1.3rem;
     border-bottom: 1px solid var(--hair);
   }
   .item:last-child {
     border-bottom: 0;
   }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+    margin-bottom: 0.35rem;
+  }
+  .tags > span {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .type {
+    color: var(--accent);
+  }
+  .status {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.12rem 0.45rem;
+  }
+  .status.favorite {
+    background: var(--accent);
+  }
+  .status.in-progress,
+  .status.up-next,
+  .status.to-read {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px dashed var(--ink);
+  }
+  .date {
+    color: var(--ink-soft);
+  }
   h3 {
-    font-size: 1.6rem;
+    font-size: 1.45rem;
     margin: 0;
   }
   h3 a {
@@ -70,38 +191,125 @@ const stars = (r) => {
     text-underline-offset: 4px;
   }
   .by {
-    margin: 0.1rem 0 0;
+    margin: 0.15rem 0 0;
     color: var(--ink-soft);
   }
   .note {
-    margin: 0.6rem 0 0;
+    margin: 0.5rem 0 0;
     max-width: 65ch;
   }
-  .type {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--accent);
-  }
-  .side {
-    text-align: right;
+  .score {
     flex: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
+    text-align: right;
+    min-width: 84px;
   }
-  .rating {
-    color: var(--accent);
-    font-size: 1.2rem;
-    letter-spacing: 0.08em;
+  .score strong {
+    font-family: var(--font-display);
+    font-stretch: var(--display-stretch);
+    font-weight: var(--display-weight);
+    font-size: 2.2rem;
+    line-height: 1;
   }
-  .rating small,
-  .date {
-    display: block;
+  .score span {
     font-family: var(--font-mono);
+    font-size: 0.8rem;
     color: var(--ink-soft);
+  }
+  .bar {
+    height: 8px;
+    border: 1.5px solid var(--line);
+    margin-top: 0.4rem;
+    background: linear-gradient(90deg, var(--accent) var(--v), transparent var(--v));
+  }
+
+  .tracks {
+    margin-top: 0.8rem;
+  }
+  .tracks summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: inline-block;
+    border: 1.5px solid var(--line);
+    padding: 0.3rem 0.6rem;
+    list-style: none;
+  }
+  .tracks summary::-webkit-details-marker {
+    display: none;
+  }
+  .tracks summary::before {
+    content: '+ ';
+  }
+  .tracks[open] summary::before {
+    content: '– ';
+  }
+  .tracks[open] summary {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .tracks summary span {
+    opacity: 0.65;
+  }
+  .tracks ol {
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: t;
+    border-top: 1px solid var(--hair);
+  }
+  .tracks ol li {
+    counter-increment: t;
+    display: grid;
+    grid-template-columns: 2.2rem 1fr auto;
+    gap: 0 0.6rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px dashed var(--hair);
+    font-size: 0.95rem;
+  }
+  .tracks ol li::before {
+    content: counter(t, decimal-leading-zero);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
-    letter-spacing: 0;
+    color: var(--ink-soft);
+    padding-top: 0.15rem;
+  }
+  .t-name em {
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    border: 1px solid var(--hair);
+    padding: 0 0.3rem;
+    margin-left: 0.4rem;
+    color: var(--ink-soft);
+  }
+  .t-score {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    justify-content: flex-end;
+  }
+  .mini {
+    width: 60px;
+    height: 6px;
+    border: 1px solid var(--line);
+    background: linear-gradient(90deg, var(--accent) var(--v), transparent var(--v));
+  }
+  .t-note {
+    grid-column: 2 / -1;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 560px) {
+    .mini {
+      display: none;
+    }
+    .score strong {
+      font-size: 1.8rem;
+    }
   }
 </style>
