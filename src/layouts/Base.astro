@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site, categories } from '../data/site.js';
+import { u } from '../lib/url.js';
 
 interface Props {
   title?: string;
@@ -21,7 +22,7 @@ const path = Astro.url.pathname;
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -32,7 +33,7 @@ const path = Astro.url.pathname;
   <body style={accent ? `--accent:${accent}` : undefined}>
     <header class="site-header" data-header>
       <div class="wrap bar">
-        <a href="/" class="logo">Made by <span>Vinny</span></a>
+        <a href={u('/')} class="logo">Made by <span>Vinny</span></a>
         <button class="menu-btn" aria-label="Open menu" aria-expanded="false" data-menu-btn>
           <span></span><span></span>
         </button>
@@ -40,20 +41,20 @@ const path = Astro.url.pathname;
           {
             categories.map((c) => (
               <div class="nav-item">
-                <a href={`/${c.slug}/`} class:list={{ active: path.startsWith(`/${c.slug}/`) }}>
+                <a href={u(`/${c.slug}/`)} class:list={{ active: path.startsWith(u(`/${c.slug}/`)) }}>
                   {c.name}
                 </a>
                 {c.subs.length > 0 && (
                   <div class="dropdown">
                     {c.subs.map((s) => (
-                      <a href={`/${c.slug}/${s.slug}/`}>{s.name}</a>
+                      <a href={u(`/${c.slug}/${s.slug}/`)}>{s.name}</a>
                     ))}
                   </div>
                 )}
               </div>
             ))
           }
-          <a href="/#about" class="nav-about">About</a>
+          <a href={u('/#about')} class="nav-about">About</a>
         </nav>
       </div>
     </header>
@@ -70,7 +71,7 @@ const path = Astro.url.pathname;
           {site.contact.linkedin && <a href={site.contact.linkedin}>LinkedIn</a>}
           {site.contact.instagram && <a href={site.contact.instagram}>Instagram</a>}
           {site.contact.github && <a href={site.contact.github}>GitHub</a>}
-          {site.contact.resume && <a href={site.contact.resume}>Résumé</a>}
+          {site.contact.resume && <a href={u(site.contact.resume)}>Résumé</a>}
         </div>
         <p class="foot-small">© {new Date().getFullYear()} {site.owner}</p>
       </div>

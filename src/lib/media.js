@@ -1,11 +1,9 @@
-// Loads the Media ratings list from src/data/media.yaml
-import { parse } from 'yaml';
+// Loads the Media ratings list from src/data/media.json (edited through /admin).
 import { marked } from 'marked';
-import raw from '../data/media.yaml?raw';
+import data from '../data/media.json';
 import { parseLooseDate, formatDate } from './gallery.js';
 
 export function getMedia() {
-  const data = parse(raw) || {};
   const out = {};
   for (const [sub, items] of Object.entries(data)) {
     out[sub] = (items || []).map((it) => {
@@ -13,7 +11,7 @@ export function getMedia() {
       return {
         ...it,
         sub,
-        rating: it.rating == null ? null : Math.max(0, Math.min(5, Number(it.rating))),
+        rating: it.rating == null || it.rating === '' ? null : Math.max(0, Math.min(5, Number(it.rating))),
         noteHtml: it.note ? marked.parseInline(String(it.note)) : '',
         date,
         dateLabel: formatDate(date),

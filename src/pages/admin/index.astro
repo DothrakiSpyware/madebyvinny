@@ -1,0 +1,27 @@
+---
+// The private editor. The page itself is public, but nothing can be changed
+// without your GitHub token, which is stored encrypted on your own device.
+import App from '../../admin/App.jsx';
+import '../../admin/admin.css';
+import { u } from '../../lib/url.js';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Editor · Made by Vinny</title>
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <App client:only="preact" siteUrl={u('/')} />
+  </body>
+</html>

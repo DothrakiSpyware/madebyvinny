@@ -2,12 +2,13 @@
 // A single stack: its note, a map (if photos have GPS), and every photo with a lightbox.
 import { Image, getImage } from 'astro:assets';
 import { site, getCategory } from '../data/site.js';
+import { u } from '../lib/url.js';
 import { mapEmbed, pointLink, formatDate } from '../lib/gallery.js';
 
 const { stack } = Astro.props;
 const cat = getCategory(stack.category);
 const sub = cat.subs.find((s) => s.slug === stack.sub);
-const backHref = `/${cat.slug}/${sub ? sub.slug + '/' : ''}`;
+const backHref = u(`/${cat.slug}/${sub ? sub.slug + '/' : ''}`);
 const map = site.showPhotoLocations ? mapEmbed(stack.gps) : null;
 
 const photos = await Promise.all(

@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import StackGrid from '../components/StackGrid.astro';
 import { site, categories } from '../data/site.js';
 import { getAllStacks } from '../lib/gallery.js';
+import { u } from '../lib/url.js';
 
 const stacks = await getAllStacks();
 const recent = stacks.slice(0, 3);
@@ -70,7 +71,7 @@ const introWords = site.intro.join(' ').split(/\s+/);
           categories.map((c, i) => {
             const cover = coverFor(c.slug);
             return (
-              <a href={`/${c.slug}/`} class="h-card" style={`--c:${c.accent}`}>
+              <a href={u(`/${c.slug}/`)} class="h-card" style={`--c:${c.accent}`}>
                 {cover && <Image src={cover} alt="" width={700} quality={70} class="h-img" />}
                 <span class="h-num">0{i + 1}</span>
                 <span class="h-body">

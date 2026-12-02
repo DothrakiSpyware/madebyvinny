@@ -4,19 +4,32 @@
 //   src/content/gallery/<hobby>/<sub-tab>/<stack-folder>/photo1.jpg ...
 //   src/content/gallery/<hobby>/<stack-folder>/...        (hobbies with no sub-tabs, e.g. soccer)
 //
-// A stack folder only NEEDS photos. Optionally add a `note.md` (or note.txt) — see README.
+// A stack folder only NEEDS photos. Optional extras:
+//   note.md      — free-writing note (see README)
+//   photos.json  — written by /admin: photo order + date/location for each photo
+// HEIC photos are converted to JPG into heic-cache/ by scripts/convert-heic.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import exifr from 'exifr';
 import { marked } from 'marked';
 import { categories } from '../data/site.js';
+import { u } from './url.js';
 
 const ROOT = '/src/content/gallery/';
 
-const imageModules = import.meta.glob(
-  '/src/content/gallery/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG,WEBP,AVIF,GIF}',
-  { eager: true, import: 'default' },
-);
+const HEIC_ROOT = '/heic-cache/gallery/';
+
+const imageModules = {
+  ...import.meta.glob('/src/content/gallery/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG,WEBP,AVIF,GIF}', {
+    eager: true,
+    import: 'default',
+  }),
+  ...import.meta.glob('/heic-cache/gallery/**/*.jpg', { eager: true, import: 'default' }),
+};
+const sidecars = import.meta.glob(['/src/content/gallery/**/photos.json', '/heic-cache/gallery/**/*.jpg.json'], {
+  eager: true,
+  import: 'default',
+});
 const noteModules = import.meta.glob('/src/content/gallery/**/note.{md,txt}', {
   eager: true,
   query: '?raw',
@@ -101,6 +114,9 @@ async function readExif(key) {
   }
 }
 
+const toDate = (v) => (v ? new Date(v) : null);
+const toGps = (m) => (m && typeof m.lat === 'number' && typeof m.lon === 'number' ? { lat: +m.lat.toFixed(3), lon: +m.lon.toFixed(3) } : null);
+
 let cache;
 
 /** @returns {Promise<Array<Stack>>} all stacks, newest first */
@@ -113,7 +129,8 @@ async function build() {
   const groups = new Map();
 
   for (const [key, img] of Object.entries(imageModules)) {
-    const parts = key.slice(ROOT.length).split('/');
+    const fromHeic = key.startsWith(HEIC_ROOT);
+    const parts = key.slice((fromHeic ? HEIC_ROOT : ROOT).length).split('/');
     const file = parts.pop();
     const cat = categories.find((c) => c.slug === parts[0]);
     if (!cat || cat.type !== 'photos') continue;
@@ -125,14 +142,21 @@ async function build() {
     const folder = parts.at(-1);
     const dir = ROOT + parts.join('/');
     if (!groups.has(dir)) groups.set(dir, { category: cat.slug, sub, folder, dir, files: [] });
-    groups.get(dir).files.push({ key, file, img });
+    groups.get(dir).files.push({ key, file, img, fromHeic });
   }
 
   const stacks = [];
   for (const g of groups.values()) {
-    g.files.sort((a, b) => a.file.localeCompare(b.file, undefined, { numeric: true }));
+    const side = sidecars[`${g.dir}/photos.json`] || {};
+    const order = side.order || [];
+    const rank = (f) => (order.indexOf(f) === -1 ? Infinity : order.indexOf(f));
+    g.files.sort((a, b) => rank(a.file) - rank(b.file) || a.file.localeCompare(b.file, undefined, { numeric: true }));
     const photos = await Promise.all(
-      g.files.map(async ({ key, file, img }) => ({ file, img, ...(await readExif(key)) })),
+      g.files.map(async ({ key, file, img, fromHeic }) => {
+        const meta = fromHeic ? sidecars[`${key}.json`] : side.photos?.[file];
+        const exif = fromHeic ? {} : await readExif(key);
+        return { file, img, taken: exif.taken ?? toDate(meta?.taken), gps: exif.gps ?? toGps(meta) };
+      }),
     );
 
     const noteRaw = noteModules[`${g.dir}/note.md`] ?? noteModules[`${g.dir}/note.txt`];
@@ -164,7 +188,7 @@ async function build() {
   return stacks.sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0));
 }
 
-export const stackUrl = (s) => `/${s.category}/${s.sub ? s.sub + '/' : ''}${s.slug}/`;
+export const stackUrl = (s) => u(`/${s.category}/${s.sub ? s.sub + '/' : ''}${s.slug}/`);
 
 /** OpenStreetMap embed covering every geotagged photo in a stack. */
 export function mapEmbed(points) {

@@ -1,11 +1,13 @@
 import { defineConfig } from 'astro/config';
+import preact from '@astrojs/preact';
 
-// https://docs.astro.build/en/reference/configuration-reference/
+// SITE_URL / BASE_PATH are filled in automatically by the GitHub Pages workflow
+// (.github/workflows/deploy.yml). With a custom domain the base path is just "/".
 export default defineConfig({
-  // Set this to your real domain once you have it, e.g. 'https://madebyvinny.com'
-  site: 'https://madebyvinny.com',
+  site: process.env.SITE_URL || 'https://madebyvinny.com',
+  base: process.env.BASE_PATH || '/',
+  integrations: [preact()],
   image: {
-    // Large phone photos are fine — Astro resizes/compresses them at build time.
     responsiveStyles: false,
   },
 });

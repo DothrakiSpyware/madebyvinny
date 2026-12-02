@@ -1,0 +1,41 @@
+{
+  "albums": [
+    {
+      "title": "Example Album",
+      "by": "Example Artist",
+      "rating": 4.5,
+      "note": "Replace me with a real album. Write as much or as little as you want."
+    }
+  ],
+  "music": [
+    {
+      "title": "Example Song",
+      "by": "Example Artist",
+      "rating": 4
+    }
+  ],
+  "art": [
+    {
+      "title": "Example Painting",
+      "by": "Example Painter",
+      "note": "Pieces by other people that I love."
+    }
+  ],
+  "books": [
+    {
+      "title": "Example Book",
+      "by": "Example Author",
+      "rating": 5,
+      "date": "2026-11-30",
+      "note": "Notes can use **bold** and *italics*."
+    }
+  ],
+  "movies": [
+    {
+      "title": "Example Movie",
+      "by": "Example Director",
+      "rating": 3.5
+    }
+  ],
+  "tv": []
+}

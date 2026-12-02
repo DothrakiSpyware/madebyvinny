@@ -1,16 +1,17 @@
 ---
 // The sub-tabs under a hobby (e.g. Outdoors → Hiking / Kayaking / ...)
+import { u } from '../lib/url.js';
 const { category, current } = Astro.props;
 ---
 
 {
   category.subs.length > 0 && (
     <nav class="subnav" aria-label={`${category.name} sections`}>
-      <a href={`/${category.slug}/`} class:list={{ on: !current }}>
+      <a href={u(`/${category.slug}/`)} class:list={{ on: !current }}>
         All
       </a>
       {category.subs.map((s) => (
-        <a href={`/${category.slug}/${s.slug}/`} class:list={{ on: current === s.slug }}>
+        <a href={u(`/${category.slug}/${s.slug}/`)} class:list={{ on: current === s.slug }}>
           {s.name}
         </a>
       ))}
