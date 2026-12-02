@@ -25,29 +25,41 @@ const { category, current } = Astro.props;
     top: var(--header-h);
     z-index: 10;
     display: flex;
-    gap: 0.4rem;
     overflow-x: auto;
-    padding: 0.75rem 0;
-    margin-bottom: 2rem;
-    background: var(--bg);
+    margin-bottom: 2.5rem;
+    background: var(--paper);
+    border: 2px solid var(--line);
     scrollbar-width: none;
   }
   .subnav a {
     flex: none;
     text-decoration: none;
-    padding: 0.5rem 1.1rem;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: 0.2s;
+    padding: 0.65rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-right: 2px solid var(--line);
+    transition: background 0.15s;
   }
   .subnav a:hover {
-    border-color: var(--ink);
+    background: var(--paper-2);
   }
   .subnav a.on {
     background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
+    color: var(--paper);
+  }
+  :global(.theme-art) .subnav {
+    border: 0;
+    gap: 0.4rem;
+    padding: 0.6rem 0;
+  }
+  :global(.theme-art) .subnav a {
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    text-transform: none;
+    font-family: var(--font-body);
+    letter-spacing: 0;
+    font-size: 0.95rem;
   }
 </style>

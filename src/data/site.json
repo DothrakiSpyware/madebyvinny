@@ -2,11 +2,14 @@
   "site": {
     "name": "Made by Vinny",
     "owner": "Vinny",
+    "welcome": "Hey, welcome to my page.",
     "tagline": "Soccer, the outdoors, good food, and whatever I’m making next.",
     "intro": [
-      "Hey — I’m Vinny. I’m 25, and this is my corner of the internet.",
-      "It’s where I keep track of the things I do and make: days on the water, miles on the trail, meals I’ve cooked, paintings I’ve started (and sometimes finished), and the albums, books and films that stuck with me."
+      "I’m Vinny — 25, and this is my digital scrapbook.",
+      "It’s where I keep the days on the water, miles on the trail, meals I’ve cooked, paintings I’ve started (and sometimes finished), and the albums, books and films that stuck with me."
     ],
+    "sticky": "this is my digital scrapbook — flip through.",
+    "thingsHeading": "These are things I like and like to do.",
     "about": [
       {
         "title": "What drives me",
@@ -20,18 +23,6 @@
         "title": "What I make",
         "text": "Food, oil paintings, and whatever project I’m into at the moment. This site is one of them."
       }
-    ],
-    "ticker": [
-      "Soccer",
-      "Running",
-      "Hiking",
-      "Kayaking",
-      "Lifting",
-      "Cooking",
-      "Oil painting",
-      "Albums",
-      "Books",
-      "Film"
     ],
     "contact": {
       "email": "",

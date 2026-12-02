@@ -43,14 +43,23 @@ const stars = (r) => {
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: 1px solid var(--line);
+    border: 2px solid var(--line);
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  :global(.theme-art) .media {
+    border: 0;
+    border-radius: var(--radius);
   }
   .item {
     display: flex;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 1.5rem 0;
-    border-bottom: 1px solid var(--line);
+    padding: 1.3rem 1.4rem;
+    border-bottom: 1px solid var(--hair);
+  }
+  .item:last-child {
+    border-bottom: 0;
   }
   h3 {
     font-size: 1.6rem;
@@ -69,11 +78,11 @@ const stars = (r) => {
     max-width: 65ch;
   }
   .type {
+    font-family: var(--font-mono);
     font-size: 0.72rem;
     text-transform: uppercase;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.12em;
     color: var(--accent);
-    font-weight: 600;
   }
   .side {
     text-align: right;
@@ -87,14 +96,12 @@ const stars = (r) => {
     font-size: 1.2rem;
     letter-spacing: 0.08em;
   }
-  .rating small {
-    display: block;
-    color: var(--ink-soft);
-    font-size: 0.8rem;
-    letter-spacing: 0;
-  }
+  .rating small,
   .date {
-    font-size: 0.85rem;
+    display: block;
+    font-family: var(--font-mono);
     color: var(--ink-soft);
+    font-size: 0.75rem;
+    letter-spacing: 0;
   }
 </style>

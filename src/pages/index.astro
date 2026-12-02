@@ -9,93 +9,115 @@ import { u } from '../lib/url.js';
 const stacks = await getAllStacks();
 const recent = stacks.slice(0, 3);
 const coverFor = (slug) => stacks.find((s) => s.category === slug)?.cover?.img;
-const introWords = site.intro.join(' ').split(/\s+/);
+
+// Collage on the welcome page: covers from the latest few stacks
+const collage = stacks.slice(0, 2).map((s) => ({ img: s.cover.img, caption: [s.title, s.dateLabel].filter(Boolean).join(' · ') }));
+const year = new Date().getFullYear();
+const tilt = [-2.5, 1.8, -1.2, 2.4, -1.8, 1.2];
 ---
 
 <Base>
-  <!-- 1. HERO: shrinks and fades as you scroll -->
-  <section class="hero" data-hero>
-    <svg class="topo" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      {
-        Array.from({ length: 14 }, (_, i) => (
-          <ellipse cx="560" cy="380" rx={40 + i * 42} ry={28 + i * 30} transform={`rotate(${-18 + i * 2} 560 380)`} />
-        ))
-      }
-    </svg>
-    <div class="wrap hero-inner">
-      <p class="eyebrow hero-eyebrow">Welcome</p>
-      <h1 class="hero-title">
-        <span class="line"><span>Made</span></span>
-        <span class="line"><span>by <em>Vinny</em></span></span>
-      </h1>
-      <p class="hero-tag">{site.tagline}</p>
-    </div>
-    <a href="#intro" class="scroll-cue" aria-label="Scroll down"><span></span></a>
-  </section>
-
-  <!-- 2. TICKER -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      {
-        [0, 1].map(() => (
-          <span>
-            {site.ticker.map((t) => (
-              <>
-                {t} <i>✦</i>{' '}
-              </>
-            ))}
-          </span>
-        ))
-      }
-    </div>
-  </div>
-
-  <!-- 3. INTRO: words light up as you scroll through -->
-  <section id="intro" class="intro" data-words>
-    <div class="intro-sticky wrap">
-      <p class="intro-text">
-        {introWords.map((w) => <span class="w">{w} </span>)}
-      </p>
-    </div>
-  </section>
-
-  <!-- 4. HOBBIES: pinned, scrolls sideways -->
-  <section class="hobbies" data-hscroll>
-    <div class="h-sticky">
-      <div class="wrap h-head">
-        <p class="eyebrow">What I’m into</p>
-        <h2>Hobbies</h2>
+  <!-- WELCOME -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <span class="label drop" style="--i:0">Made by Vinny · Vol. 01</span>
+      <h1 class="drop" style="--i:1">{site.welcome}</h1>
+      <div class="intro drop" style="--i:2">
+        {site.intro.map((p) => <p>{p}</p>)}
       </div>
-      <div class="h-track" data-track>
-        {
-          categories.map((c, i) => {
-            const cover = coverFor(c.slug);
-            return (
-              <a href={u(`/${c.slug}/`)} class="h-card" style={`--c:${c.accent}`}>
-                {cover && <Image src={cover} alt="" width={700} quality={70} class="h-img" />}
-                <span class="h-num">0{i + 1}</span>
-                <span class="h-body">
-                  <span class="h-name">{c.name}</span>
-                  <span class="h-blurb">{c.blurb}</span>
-                  {c.subs.length > 0 && <span class="h-subs">{c.subs.map((s) => s.name).join(' · ')}</span>}
-                </span>
-              </a>
-            );
-          })
-        }
+      <a href="#things" class="flip drop" style="--i:3">Flip through ↓</a>
+    </div>
+
+    <div class="collage" aria-hidden="true">
+      {
+        collage[0] && (
+          <figure class="print c1 drop" style="--i:2" data-speed="0.06">
+            <span class="tape" />
+            <Image src={collage[0].img} alt="" width={700} quality={75} loading="eager" />
+            <figcaption>{collage[0].caption}</figcaption>
+          </figure>
+        )
+      }
+      {
+        collage[1] && (
+          <figure class="print c2 drop" style="--i:3" data-speed="-0.05">
+            <span class="tape corner-l" />
+            <span class="tape corner-r" />
+            <Image src={collage[1].img} alt="" width={500} quality={75} loading="eager" />
+            <figcaption>{collage[1].caption}</figcaption>
+          </figure>
+        )
+      }
+      <div class="note c3 drop" style="--i:4" data-speed="0.12">
+        <span class="tape" style="--tr:4deg" />
+        {site.sticky}
+      </div>
+      <div class="stamp c4 drop" style="--i:5" data-speed="-0.1">
+        <span>Est.</span>
+        <strong>{year}</strong>
+        <span>{site.owner}</span>
       </div>
     </div>
   </section>
 
-  <!-- 5. ABOUT -->
+  <!-- THINGS I LIKE -->
+  <section id="things" class="things wrap">
+    <div class="sec-head">
+      <span class="label">Contents</span>
+      <h2 class="reveal">{site.thingsHeading}</h2>
+    </div>
+    <div class="board">
+      {
+        categories.map((c, i) => {
+          const cover = coverFor(c.slug);
+          return (
+            <a
+              href={u(`/${c.slug}/`)}
+              class="piece reveal"
+              style={`--c:${c.accent}; --rot:${tilt[i % tilt.length]}deg; --rot-from:${tilt[i % tilt.length] * 3}deg; --d:${(i % 3) * 90}ms`}
+            >
+              <span class="piece-tab">
+                {String(i + 1).padStart(2, '0')} — {c.name}
+              </span>
+              <div class="print piece-photo">
+                <span class="tape" style={`--tr:${i % 2 ? 3 : -4}deg`} />
+                {cover ? (
+                  <Image src={cover} alt="" width={600} quality={72} />
+                ) : (
+                  <div class="swatch">
+                    <span>{c.name}</span>
+                  </div>
+                )}
+              </div>
+              <div class="piece-body">
+                <h3>{c.name}</h3>
+                <p>{c.blurb}</p>
+                {c.subs.length > 0 && (
+                  <ul class="tags">
+                    {c.subs.map((s) => (
+                      <li>{s.name}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- ABOUT -->
   <section id="about" class="about wrap">
-    <p class="eyebrow reveal">A bit more about me</p>
-    <h2 class="reveal" style="--d:80ms">More than a résumé.</h2>
-    <div class="about-grid">
+    <div class="sec-head">
+      <span class="label">About</span>
+      <h2 class="reveal">A bit more about me.</h2>
+    </div>
+    <div class="cards">
       {
         site.about.map((a, i) => (
-          <div class="about-card reveal" style={`--d:${i * 120}ms`}>
-            <span class="about-num">0{i + 1}</span>
+          <div class="index-card reveal" style={`--rot:${tilt[(i + 2) % tilt.length] * 0.6}deg; --d:${i * 110}ms`}>
+            <span class="tape" style={`--tr:${i % 2 ? 5 : -3}deg`} />
             <h3>{a.title}</h3>
             <p>{a.text}</p>
           </div>
@@ -104,387 +126,331 @@ const introWords = site.intro.join(' ').split(/\s+/);
     </div>
   </section>
 
-  <!-- 6. LATEST -->
+  <!-- LATEST -->
   <section class="latest wrap">
-    <div class="latest-head">
-      <div>
-        <p class="eyebrow reveal">Lately</p>
-        <h2 class="reveal" style="--d:80ms">Recent stacks</h2>
-      </div>
+    <div class="sec-head">
+      <span class="label">Latest pages</span>
+      <h2 class="reveal">Recently added.</h2>
     </div>
     <StackGrid stacks={recent} />
   </section>
 </Base>
 
-<script>
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = (v: number) => Math.min(1, Math.max(0, v));
-
-  const hero = document.querySelector<HTMLElement>('[data-hero]');
-  const words = document.querySelector<HTMLElement>('[data-words]');
-  const wordEls = words ? [...words.querySelectorAll<HTMLElement>('.w')] : [];
-  const hs = document.querySelector<HTMLElement>('[data-hscroll]');
-  const track = document.querySelector<HTMLElement>('[data-track]');
-
-  // Make the hobbies section tall enough that sideways travel = vertical scroll
-  const sizeH = () => {
-    if (!hs || !track) return;
-    const extra = Math.max(0, track.scrollWidth - window.innerWidth);
-    hs.style.height = `${window.innerHeight + extra}px`;
-  };
-
-  let ticking = false;
-  const frame = () => {
-    ticking = false;
-    const vh = window.innerHeight;
-
-    if (hero) {
-      const p = clamp(window.scrollY / vh);
-      hero.style.setProperty('--p', p.toFixed(3));
-    }
-    if (words) {
-      const r = words.getBoundingClientRect();
-      const p = clamp((vh * 0.75 - r.top) / (r.height - vh * 0.5));
-      const lit = Math.round(p * wordEls.length);
-      wordEls.forEach((w, i) => w.classList.toggle('lit', i < lit));
-    }
-    if (hs && track) {
-      const r = hs.getBoundingClientRect();
-      const dist = hs.offsetHeight - vh;
-      const p = dist > 0 ? clamp(-r.top / dist) : 0;
-      track.style.transform = `translateX(${-p * Math.max(0, track.scrollWidth - window.innerWidth)}px)`;
-    }
-  };
-  const onScroll = () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(frame);
-    }
-  };
-
-  if (reduce) {
-    wordEls.forEach((w) => w.classList.add('lit'));
-  } else {
-    sizeH();
-    frame();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => {
-      sizeH();
-      frame();
-    });
-  }
-  document.documentElement.classList.add('ready');
-</script>
-
 <style>
-  /* HERO */
-  .hero {
-    --p: 0;
-    position: relative;
-    min-height: 100svh;
-    display: grid;
-    align-items: center;
-    overflow: hidden;
-  }
-  .topo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: var(--forest);
-    stroke-width: 1;
-    opacity: calc(0.18 - var(--p) * 0.15);
-    transform: scale(calc(1 + var(--p) * 0.35)) rotate(calc(var(--p) * 8deg));
-  }
-  .hero-inner {
-    position: relative;
-    transform: translateY(calc(var(--p) * -80px)) scale(calc(1 - var(--p) * 0.08));
-    opacity: calc(1 - var(--p) * 1.3);
-    transform-origin: left center;
-  }
-  .hero-title {
-    font-size: clamp(4.2rem, 15vw, 13rem);
-    font-weight: 800;
-    line-height: 0.9;
-    margin: 0.3rem 0 1.5rem;
-  }
-  .hero-title em {
-    font-style: italic;
-    font-weight: 400;
-    color: var(--accent);
-  }
-  .line {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.18em;
-    margin-bottom: -0.14em;
-  }
-  .line > span {
-    display: inline-block;
-    transform: translateY(105%);
-    animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-  }
-  .line:nth-child(2) > span {
-    animation-delay: 0.12s;
-  }
-  .hero-eyebrow,
-  .hero-tag {
+  /* Pieces "drop" onto the page when it loads */
+  .drop {
     opacity: 0;
-    animation: fade 1s 0.5s forwards;
+    animation: drop 0.7s cubic-bezier(0.2, 0.8, 0.25, 1.15) forwards;
+    animation-delay: calc(var(--i) * 110ms + 100ms);
   }
-  .hero-tag {
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-    max-width: 34ch;
-    color: var(--ink-soft);
-    margin: 0;
-  }
-  @keyframes rise {
+  @keyframes drop {
+    from {
+      opacity: 0;
+      scale: 1.08;
+      translate: 0 -14px;
+    }
     to {
-      transform: none;
+      opacity: 1;
+      scale: 1;
     }
   }
-  @keyframes fade {
-    to {
+  @media (prefers-reduced-motion: reduce) {
+    .drop {
       opacity: 1;
     }
   }
-  .scroll-cue {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    width: 26px;
-    height: 42px;
-    border: 2px solid var(--ink);
-    border-radius: 20px;
-    translate: -50% 0;
-    opacity: calc(1 - var(--p) * 4);
-  }
-  .scroll-cue span {
-    position: absolute;
-    left: 50%;
-    top: 8px;
-    width: 4px;
-    height: 8px;
-    margin-left: -2px;
-    border-radius: 2px;
-    background: var(--ink);
-    animation: cue 1.6s infinite;
-  }
-  @keyframes cue {
-    60% {
-      transform: translateY(12px);
-      opacity: 0;
-    }
-  }
 
-  /* TICKER */
-  .ticker {
-    background: var(--forest);
-    color: var(--bg);
-    overflow: hidden;
-    padding: 1.1rem 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.4rem, 3vw, 2.2rem);
-    white-space: nowrap;
-    transform: rotate(-1.5deg) scale(1.03);
-  }
-  .ticker-track {
-    display: inline-flex;
-    animation: marquee 40s linear infinite;
-  }
-  .ticker-track span {
-    padding-right: 0.6em;
-  }
-  .ticker i {
-    color: var(--accent);
-    font-style: normal;
-    padding: 0 0.5em;
-  }
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  /* INTRO */
-  .intro {
-    height: 220vh;
-    position: relative;
-  }
-  .intro-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
+  /* WELCOME */
+  .hero {
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + 3rem);
+    padding-bottom: 3rem;
     display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
     align-items: center;
   }
-  .intro-text {
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4.2vw, 3.6rem);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-    max-width: 24ch;
-    margin: 0;
+  .hero h1 {
+    font-size: clamp(3.2rem, 7.5vw, 6.8rem);
+    margin: 1.2rem 0 1.4rem;
+    max-width: 9ch;
   }
-  .w {
-    opacity: 0.15;
-    transition: opacity 0.3s;
+  .intro p {
+    font-size: 1.15rem;
+    max-width: 46ch;
+    margin: 0 0 0.8rem;
+    color: var(--ink-soft);
   }
-  .w.lit {
-    opacity: 1;
+  .intro p:first-child {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .flip {
+    display: inline-block;
+    margin-top: 1.4rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border: 2px solid var(--line);
+    background: var(--card);
+    padding: 0.7rem 1.1rem;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: 0.15s;
+  }
+  .flip:hover {
+    translate: 2px 2px;
+    box-shadow: 2px 2px 0 var(--ink);
   }
 
-  /* HOBBIES horizontal */
-  .hobbies {
+  .collage {
     position: relative;
-    height: 300vh;
+    height: min(78vh, 620px);
   }
-  .h-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 2rem;
-  }
-  .h-head h2 {
-    font-size: clamp(2.8rem, 7vw, 5.5rem);
+  .collage > * {
+    position: absolute;
     margin: 0;
   }
-  .h-track {
-    display: flex;
-    gap: 1.5rem;
-    padding: 0 max(1.25rem, calc((100vw - var(--max)) / 2));
-    width: max-content;
-    will-change: transform;
-  }
-  .h-card {
-    position: relative;
-    width: min(78vw, 400px);
-    height: min(56vh, 480px);
-    border-radius: 24px;
+  .print figcaption {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
     overflow: hidden;
-    background: var(--c);
-    color: #fff;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 1.6rem;
-    isolation: isolate;
-    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    text-overflow: ellipsis;
   }
-  .h-card:hover {
-    transform: translateY(-8px) rotate(-1deg);
+  .c1 {
+    width: 68%;
+    aspect-ratio: 4 / 4.4;
+    top: 2%;
+    left: 4%;
+    rotate: -3deg;
+    z-index: 1;
   }
-  .h-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
-    opacity: 0.55;
-    mix-blend-mode: luminosity;
-    transition: 0.5s;
+  .c2 {
+    width: 52%;
+    aspect-ratio: 1 / 1.05;
+    bottom: 4%;
+    right: 0;
+    rotate: 4deg;
+    z-index: 2;
   }
-  .h-card:hover .h-img {
-    opacity: 0.8;
-    mix-blend-mode: normal;
-    transform: scale(1.05);
+  .note {
+    background: var(--note);
+    width: 44%;
+    min-height: 150px;
+    padding: 1.6rem 1.1rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    box-shadow: var(--shadow-soft);
   }
-  .h-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 60%);
+  .c3 {
+    top: 8%;
+    right: 0;
+    rotate: 5deg;
+    z-index: 3;
   }
-  .h-num {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    opacity: 0.85;
-  }
-  .h-body {
+  .stamp {
     display: grid;
-    gap: 0.4rem;
+    place-items: center;
+    text-align: center;
+    width: 128px;
+    height: 128px;
+    border: 3px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    padding: 0.8rem 0;
+    background: rgba(255, 255, 255, 0.35);
   }
-  .h-name {
+  .stamp strong {
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 5vw, 3.4rem);
-    font-weight: 600;
+    font-stretch: 125%;
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
     line-height: 1;
   }
-  .h-blurb {
-    opacity: 0.92;
-  }
-  .h-subs {
-    font-size: 0.82rem;
-    opacity: 0.8;
+  .c4 {
+    bottom: 6%;
+    left: 6%;
+    rotate: -8deg;
+    z-index: 3;
   }
 
-  /* ABOUT */
-  .about {
-    padding-top: 6rem;
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      min-height: auto;
+    }
+    .collage {
+      height: 440px;
+      margin-top: 2.5rem;
+    }
+    .c1 {
+      width: 64%;
+    }
+    .c2 {
+      width: 50%;
+    }
+    .note {
+      width: 46%;
+      min-height: 120px;
+      font-size: 0.8rem;
+    }
+    .stamp {
+      width: 100px;
+      height: 100px;
+    }
+    .stamp strong {
+      font-size: 1.6rem;
+    }
   }
-  .about h2,
-  .latest h2 {
-    font-size: clamp(2.6rem, 6vw, 4.5rem);
+
+  /* Section headings */
+  .sec-head {
+    border-top: 2px solid var(--line);
+    padding-top: 1rem;
+    margin-bottom: 3rem;
   }
-  .about-grid {
+  .sec-head h2 {
+    font-size: clamp(2.2rem, 5.5vw, 4.4rem);
+    margin: 1rem 0 0;
+    max-width: 18ch;
+  }
+  .things,
+  .about,
+  .latest {
+    padding-top: 5rem;
+  }
+
+  /* THINGS I LIKE — pieces stuck on a board */
+  .board {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.25rem;
-    margin-top: 2.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 3.5rem 2.5rem;
   }
-  .about-card {
-    background: var(--bg-2);
-    border-radius: var(--radius);
-    padding: 2rem;
+  .piece {
+    display: block;
+    text-decoration: none;
+    position: relative;
+    rotate: var(--rot);
+    transition:
+      rotate 0.35s ease,
+      translate 0.35s ease;
   }
-  .about-num {
+  .board .piece:nth-child(3n + 2) {
+    margin-top: 3rem;
+  }
+  .piece:hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+  }
+  .piece-tab {
+    display: inline-block;
+    background: var(--c);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.7rem;
+    margin-left: 12px;
+  }
+  .piece-photo {
+    aspect-ratio: 4 / 3.3;
+    padding-bottom: 10px;
+  }
+  .swatch {
+    height: 100%;
+    background: var(--c);
+    background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.14) 0 2px, transparent 2px 26px);
+    display: grid;
+    place-items: end start;
+    padding: 1rem;
+  }
+  .swatch span {
     font-family: var(--font-display);
-    color: var(--accent);
-    font-size: 1.1rem;
+    font-stretch: 125%;
+    font-weight: 900;
+    color: #fff;
+    font-size: 2.6rem;
+    line-height: 1;
   }
-  .about-card h3 {
-    font-size: 1.7rem;
-    margin: 0.8rem 0 0.5rem;
+  .piece-body {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-top: 0;
+    padding: 1rem 1.1rem 1.1rem;
+    position: relative;
   }
-  .about-card p {
+  .piece-body::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: var(--c);
+  }
+  .piece-body h3 {
+    font-size: 1.9rem;
+    margin: 0.4rem 0 0.25rem;
+  }
+  .piece-body p {
     margin: 0;
     color: var(--ink-soft);
   }
-
-  /* LATEST */
-  .latest {
-    padding-top: 6rem;
+  .tags {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
   }
-  .latest-head {
-    margin-bottom: 2rem;
+  .tags li {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border: 1.5px solid var(--line);
+    padding: 0.15rem 0.45rem;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .line > span,
-    .hero-eyebrow,
-    .hero-tag {
-      transform: none;
-      opacity: 1;
-    }
-    .hobbies {
-      height: auto;
-    }
-    .h-sticky {
-      position: static;
-      height: auto;
-      padding: 4rem 0;
-    }
-    .h-track {
-      width: auto;
-      overflow-x: auto;
-    }
+  /* ABOUT — index cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem 2rem;
+  }
+  .index-card {
+    position: relative;
+    rotate: var(--rot);
+    background: #fff;
+    padding: 1.4rem 1.4rem 1.6rem;
+    box-shadow: var(--shadow-soft);
+    min-height: 220px;
+  }
+  .index-card h3 {
+    font-size: 1.35rem;
+    margin: 0 -1.4rem 0.5rem;
+    padding: 0 1.4rem 0.7rem;
+    line-height: 1.1;
+    border-bottom: 2px solid rgba(214, 72, 72, 0.55);
+  }
+  /* ruled lines that sit right under each line of text */
+  .index-card p {
+    margin: 0 -1.4rem;
+    padding: 0 1.4rem;
+    line-height: 28px;
+    background-image: repeating-linear-gradient(transparent 0 27px, rgba(70, 120, 190, 0.25) 27px 28px);
+    min-height: 112px;
   }
 </style>

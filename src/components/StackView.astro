@@ -23,7 +23,7 @@ const photos = await Promise.all(
   <a href={backHref} class="back">← {sub ? `${cat.name} / ${sub.name}` : cat.name}</a>
 
   <header class="head reveal">
-    {stack.dateLabel && <p class="eyebrow">{stack.dateLabel}</p>}
+    {stack.dateLabel && <span class="label">{stack.dateLabel}</span>}
     <h1>{stack.title}</h1>
   </header>
 
@@ -32,6 +32,7 @@ const photos = await Promise.all(
     {
       map && (
         <figure class="map reveal">
+          <span class="tape" />
           <iframe src={map.embed} title="Map of where these photos were taken" loading="lazy" />
           <figcaption>
             <a href={map.link} target="_blank" rel="noopener">
@@ -124,17 +125,22 @@ const photos = await Promise.all(
   .back {
     text-decoration: none;
     color: var(--ink-soft);
-    font-weight: 500;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
   }
   .back:hover {
     color: var(--ink);
   }
   .head {
-    margin: 2rem 0;
+    margin: 2rem 0 2.5rem;
+    border-bottom: 2px solid var(--line);
+    padding-bottom: 1.5rem;
   }
   .head h1 {
-    font-size: clamp(2.6rem, 7vw, 5.5rem);
-    margin: 0;
+    font-size: clamp(2.6rem, 8vw, 6rem);
+    margin: 0.8rem 0 0;
   }
   .top {
     display: grid;
@@ -150,29 +156,47 @@ const photos = await Promise.all(
     }
   }
   .note {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     max-width: 62ch;
+    background: var(--card);
+    border: 2px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: 1.4rem 1.5rem;
+    align-self: start;
+    rotate: -0.6deg;
+  }
+  :global(.theme-art) .note {
+    border: 0;
+    border-radius: var(--radius);
+    rotate: 0deg;
   }
   .note :global(p:first-child) {
     margin-top: 0;
   }
   .map {
     margin: 0;
+    position: relative;
+    background: #fff;
+    padding: 10px;
+    box-shadow: var(--shadow-soft);
+    rotate: 1deg;
   }
   .map iframe {
+    display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
     border: 0;
     border-radius: var(--radius);
-    background: var(--bg-2);
+    background: var(--paper-2);
   }
   .map figcaption {
-    font-size: 0.85rem;
-    margin-top: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    margin-top: 0.5rem;
   }
   .photos {
     columns: 3 280px;
-    column-gap: 1rem;
+    column-gap: 1.6rem;
   }
   .ph {
     display: block;
@@ -180,19 +204,29 @@ const photos = await Promise.all(
     padding: 0;
     border: 0;
     background: none;
-    margin: 0 0 1rem;
+    margin: 0 0 1.6rem;
     cursor: zoom-in;
     break-inside: avoid;
-    border-radius: 12px;
-    overflow: hidden;
+    background: #fff;
+    padding: 8px 8px 26px;
+    box-shadow: var(--shadow-soft);
+    rotate: -1deg;
+    transition: rotate 0.3s ease, scale 0.3s ease;
+  }
+  .ph:nth-child(even) {
+    rotate: 1.2deg;
+  }
+  .ph:nth-child(3n) {
+    rotate: -0.4deg;
+  }
+  .ph:hover {
+    rotate: 0deg;
+    scale: 1.02;
   }
   .ph img {
     width: 100%;
     height: auto;
-    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .ph:hover img {
-    transform: scale(1.03);
+    border-radius: calc(var(--radius) * 0.6);
   }
 
   .lightbox {

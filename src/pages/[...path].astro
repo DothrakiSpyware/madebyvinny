@@ -42,14 +42,14 @@ const { view, cat, sub, stacks, stack, items } = Astro.props;
 const title = view === 'stack' ? stack.title : sub ? `${sub.name} · ${cat.name}` : cat.name;
 ---
 
-<Base title={title} accent={cat.accent} description={cat.blurb}>
+<Base title={title} accent={cat.accent} description={cat.blurb} theme={cat.slug === 'art' ? 'art' : undefined}>
   {
     view === 'stack' ? (
       <StackView stack={stack} />
     ) : (
       <div class="wrap">
         <header class="page-head">
-          <p class="eyebrow reveal">Hobbies</p>
+          <span class="label">{sub ? cat.name : 'Hobbies'}</span>
           <h1 class="reveal" style="--d:80ms">
             {sub ? sub.name : cat.name}
           </h1>

@@ -54,16 +54,24 @@ export function SiteTextPanel({ gh, siteData, saved, notify }) {
       <fieldset>
         <legend>Welcome</legend>
         <label>
-          Tagline (under the big title)
-          <input value={s.tagline} onInput={(e) => set('tagline', e.target.value)} />
+          Big welcome heading
+          <input value={s.welcome || ''} onInput={(e) => set('welcome', e.target.value)} />
         </label>
         <label>
           Intro <em>blank line = new paragraph</em>
-          <textarea rows={7} value={s.intro.join('\n\n')} onInput={(e) => set('intro', e.target.value.split(/\n\s*\n/))} />
+          <textarea rows={6} value={s.intro.join('\n\n')} onInput={(e) => set('intro', e.target.value.split(/\n\s*\n/))} />
         </label>
         <label>
-          Scrolling words <em>separate with commas</em>
-          <input value={s.ticker.join(', ')} onInput={(e) => set('ticker', e.target.value.split(',').map((t) => t.trim()).filter(Boolean))} />
+          Sticky note (on the welcome collage)
+          <input value={s.sticky || ''} onInput={(e) => set('sticky', e.target.value)} />
+        </label>
+        <label>
+          Heading above your hobbies
+          <input value={s.thingsHeading || ''} onInput={(e) => set('thingsHeading', e.target.value)} />
+        </label>
+        <label>
+          Tagline <em>used for link previews / search results</em>
+          <input value={s.tagline} onInput={(e) => set('tagline', e.target.value)} />
         </label>
       </fieldset>
 
