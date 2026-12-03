@@ -1,11 +1,10 @@
 ---
-// The landscape. Placeholder flat-color art, drawn in SVG, in layers that move at
-// different speeds (sky slowest, ground fastest) so the camera feels like it has depth.
-// Each clickable object is an <a> (live zone) or a button-like <g> (coming soon / locked).
-//
-// To swap in real artwork later: keep the data-object groups and their rough positions,
-// and replace the shapes inside them.
+// The landscape, built from the SVG files in src/world/ (see src/world/README.md).
+// Each folder is a layer that moves at its own speed (sky slowest, ground fastest), so the
+// camera feels like it has depth. A file whose name matches a hobby's "object" (radio.svg,
+// grill.svg…) becomes clickable: a link if that hobby is live, otherwise a "coming soon" button.
 import { u } from '../../lib/url.js';
+import { getWorldArt } from '../../lib/world-art.js';
 
 interface Zone {
   slug: string;
@@ -14,56 +13,25 @@ interface Zone {
   status: string;
 }
 const { zones } = Astro.props as { zones: Zone[] };
-const zoneFor = (object: string) => zones.find((z) => z.object === object);
+const art = getWorldArt();
 
-// Builds the wrapper for an object: a link if its zone is live, otherwise a focusable "button".
-const wrap = (object: string) => {
-  const z = zoneFor(object);
-  if (object === 'cabin') return { locked: true, label: 'Cabin — under construction', z: null };
-  if (!z) return null;
-  return { live: z.status === 'live', z, label: `${z.name}${z.status === 'live' ? '' : ' — coming soon'}` };
-};
-const objs = Object.fromEntries(['mountains', 'dock', 'cabin', 'workbench', 'easel', 'grill', 'radio'].map((o) => [o, wrap(o)]));
-const attrs = (object: string) => {
-  const w = objs[object];
-  if (!w) return { 'data-object': object, class: 'prop' };
-  if (w.live)
-    return {
-      'data-object': object,
-      'data-zone': w.z.slug,
-      class: 'zone live',
-      href: u(`/${w.z.slug}/`),
-      'aria-label': w.label,
-      'data-go': '',
-    };
+// The wrapper for one piece of art
+const wrapFor = (name: string) => {
+  if (name === 'admin-cloud') return { tag: 'a', attrs: { href: u('/admin/'), class: 'cloud-key', 'aria-label': 'Editor', tabindex: '-1', 'data-art': name } };
+  if (name === 'cabin')
+    return { tag: 'g', attrs: { 'data-object': name, 'data-zone': '', class: 'zone locked', role: 'button', tabindex: '0', 'aria-label': 'Cabin — under construction' } };
+  const z = zones.find((z) => z.object === name);
+  if (!z) return { tag: 'g', attrs: { class: 'prop', 'data-art': name } };
+  if (z.status === 'live')
+    return { tag: 'a', attrs: { 'data-object': name, 'data-zone': z.slug, class: 'zone live', href: u(`/${z.slug}/`), 'aria-label': z.name, 'data-go': '' } };
   return {
-    'data-object': object,
-    'data-zone': w.z?.slug || '',
-    class: `zone ${w.locked ? 'locked' : 'soon'}`,
-    role: 'button',
-    tabindex: '0',
-    'aria-label': w.label,
+    tag: 'g',
+    attrs: { 'data-object': name, 'data-zone': z.slug, class: 'zone soon', role: 'button', tabindex: '0', 'aria-label': `${z.name} — coming soon` },
   };
 };
-const Tag = (object: string) => (objs[object]?.live ? 'a' : 'g');
-const M = Tag('mountains'), D = Tag('dock'), C = Tag('cabin'), B = Tag('workbench'), E = Tag('easel'), G = Tag('grill'), R = Tag('radio');
-
-// String lights hang on this curve; bulbs are spaced along it.
-const wire: [number, number, number, number, number, number][] = [
-  [40, 612, 450, 690, 860, 616],
-  [860, 616, 1050, 668, 1240, 612],
-  [1240, 612, 1565, 682, 1890, 606],
-];
-const bulbs = wire.flatMap(([x0, y0, cx, cy, x1, y1]) =>
-  Array.from({ length: 9 }, (_, i) => {
-    const t = (i + 0.5) / 9;
-    const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * x1;
-    const y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * y1;
-    return { x: +x.toFixed(1), y: +(y + 9).toFixed(1) };
-  }),
-);
-const wirePath = wire.map(([x0, y0, cx, cy, x1, y1]) => `M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}`).join(' ');
-const cloud = (w: number) => `M0 34 a17 17 0 0 1 17 -17 h${w * 0.18} a26 26 0 0 1 50 -6 a22 22 0 0 1 38 8 h${w * 0.35} a17 17 0 0 1 0 34 h-${w * 0.53 + 122} a17 17 0 0 1 -17 -19 z`;
+const layers = art.map((l) => ({ ...l, pieces: l.pieces.map((p) => ({ ...p, ...wrapFor(p.name) })) }));
+const below = layers.filter((l) => !l.aboveShade);
+const above = layers.filter((l) => l.aboveShade);
 ---
 
 <div class="world" data-world>
@@ -80,237 +48,30 @@ const cloud = (w: number) => `M0 34 a17 17 0 0 1 17 -17 h${w * 0.18} a26 26 0 0 
     </defs>
   </svg>
 
-  <!-- SKY -->
-  <svg class="layer" data-depth="0.04" viewBox="0 0 1920 1080" aria-hidden="true">
-    <defs>
-      <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" class="sky-a" />
-        <stop offset="0.55" class="sky-b" />
-        <stop offset="1" class="sky-c" />
-      </linearGradient>
-    </defs>
-    <rect width="1920" height="1080" fill="url(#g-sky)" />
-    <g class="stars">
-      {Array.from({ length: 70 }, (_, i) => <circle cx={(i * 397) % 1920} cy={(i * 131) % 520} r={i % 5 ? 1.4 : 2.2} />)}
-    </g>
-    <circle class="sun-halo" cx="1240" cy="300" r="120" />
-    <circle class="sun" cx="1240" cy="300" r="68" />
-    <rect class="haze" x="0" y="400" width="1920" height="220" />
-    <g class="clouds">
-      <path class="cloud drift-a" d={cloud(260)} transform="translate(160 130)" />
-      <path class="cloud drift-b" d={cloud(200)} transform="translate(700 70) scale(.85)" />
-      <path class="cloud drift-a" d={cloud(300)} transform="translate(1380 180) scale(1.05)" />
-      <path class="cloud drift-b" d={cloud(160)} transform="translate(420 300) scale(.6)" />
-      <!-- the editor lives up here -->
-      <a href={u('/admin/')} class="cloud-key" aria-label="Editor" tabindex="-1">
-        <path class="cloud drift-c" d={cloud(120)} transform="translate(1150 120) scale(.55)" />
-      </a>
-    </g>
-  </svg>
-
-  <!-- FAR: distant ridge, water tower, power lines -->
-  <svg class="layer" data-depth="0.2" viewBox="0 0 1920 1080" aria-hidden="true">
-    <path class="ridge-far2" d="M0 520 L220 440 L420 500 L640 410 L860 480 L1080 400 L1300 470 L1520 395 L1760 455 L1920 410 V640 H0 Z" />
-    <path class="ridge-far" d="M0 570 L180 480 L330 525 L520 450 L760 510 L980 430 L1200 495 L1420 420 L1650 480 L1920 440 V650 H0 Z" />
-    <g class="metal-line">
-      <path d="M1180 612 V470 M1155 482 h50 M1420 612 V466 M1395 478 h50 M1890 612 V476 M1865 488 h50" />
-      <path class="wire" d="M1158 483 Q1290 512 1398 479 M1202 483 Q1310 506 1442 479 M1442 479 Q1660 515 1868 489 M1398 479 Q1640 520 1912 489" />
-    </g>
-    <g class="tower">
-      <path class="metal-line" d="M1600 612 L1616 432 M1690 612 L1674 432 M1606 540 L1684 480 M1684 540 L1606 480 M1610 500 H1680" />
-      <rect class="rust" x="1584" y="352" width="122" height="88" rx="10" />
-      <path class="rust-dark" d="M1584 376 h122 v6 h-122z M1584 410 h122 v6 h-122z" />
-      <path class="rust-dark" d="M1578 354 L1645 310 L1712 354 Z" />
-      <text x="1645" y="405" class="stencil" text-anchor="middle" font-size="30">MBV</text>
-    </g>
-  </svg>
-
-  <!-- MOUNTAINS: Hikes & Climbs -->
-  <svg class="layer" data-depth="0.45" viewBox="0 0 1920 1080">
-    <M {...attrs('mountains')}>
-      <path class="mtn" d="M-20 650 L110 500 L190 540 L330 380 L420 450 L520 360 L640 250 L700 290 L760 228 L860 360 L930 330 L1040 430 L1150 398 L1260 480 L1350 455 L1460 540 L1580 650 Z" />
-      <path class="mtn-shade" d="M760 228 L860 360 L930 330 L1040 430 L1150 398 L1260 480 L1350 455 L1460 540 L1580 650 L900 650 L820 420 Z M330 380 L420 450 L380 650 L300 650 Z M520 360 L560 420 L520 650 L470 650 Z" />
-      <path class="mtn-light" d="M640 250 L700 290 L660 330 L600 300 Z M760 228 L790 270 L760 300 L735 262 Z M330 380 L300 420 L270 445 Z" />
-      <path class="mtn-line" d="M640 250 L600 330 L560 420 M760 228 L740 330 L700 450 M1040 430 L1010 520 M330 380 L310 470" />
-      <g class="metal-line ranger">
-        <path d="M744 232 L750 170 M776 232 L770 170 M746 205 L774 205 M750 190 L770 215" />
-        <rect x="738" y="158" width="44" height="10" class="metal-fill" />
-        <path d="M744 158 V138 H776 V158 M744 138 L762 128 L770 134" />
-      </g>
-      <g class="birds">
-        <path d="M900 300 q6 -7 12 0 q6 -7 12 0 M940 288 q5 -6 10 0 q5 -6 10 0 M975 306 q6 -7 12 0 q6 -7 12 0" />
-      </g>
-      <g class="dust">
-        <circle cx="560" cy="430" r="3" /><circle cx="610" cy="470" r="2" /><circle cx="820" cy="420" r="3" /><circle cx="870" cy="470" r="2" /><circle cx="700" cy="500" r="2.5" />
-      </g>
-    </M>
-  </svg>
-
-  <!-- WATER: the lake, dock and kayak (Paddles) -->
-  <svg class="layer" data-depth="0.7" viewBox="0 0 1920 1080">
-    <rect class="lake" x="-40" y="600" width="2000" height="160" />
-    <rect class="lake-edge" x="-40" y="600" width="2000" height="7" />
-    <path class="shimmer" d="M120 640 h60 M300 668 h90 M520 632 h50 M760 660 h80 M980 640 h50 M1160 672 h70 M1760 650 h80 M1840 676 h40" />
-    <D {...attrs('dock')}>
-      <rect class="hit" x="1360" y="610" width="350" height="110" />
-      <g class="ripples">
-        <ellipse cx="1505" cy="694" rx="110" ry="10" /><ellipse cx="1505" cy="694" rx="140" ry="14" />
-      </g>
-      <path class="wood-dark" d="M1392 672 h12 v34 h-12z M1452 672 h12 v34 h-12z M1512 672 h12 v34 h-12z M1572 672 h12 v34 h-12z M1632 672 h12 v34 h-12z M1680 672 h12 v34 h-12z" />
-      <rect class="wood" x="1380" y="658" width="320" height="16" />
-      <path class="wood-line" d="M1420 658 v16 M1470 658 v16 M1530 658 v16 M1590 658 v16 M1650 658 v16" />
-      <rect class="sheet" x="1480" y="646" width="86" height="13" />
-      <path class="sheet-line" d="M1490 646 v13 M1500 646 v13 M1510 646 v13 M1520 646 v13 M1530 646 v13 M1540 646 v13 M1550 646 v13" />
-      <rect class="rust" x="1640" y="626" width="28" height="33" rx="3" />
-      <path class="rust-dark" d="M1640 636 h28 v3 h-28z M1640 648 h28 v3 h-28z" />
-      <path class="kayak" d="M1400 696 Q1500 676 1612 692 Q1500 712 1400 696 Z" />
-      <path class="kayak-deck" d="M1478 690 q22 -7 44 0 q-22 6 -44 0z" />
-      <rect class="patch-a" x="1428" y="692" width="18" height="9" /><rect class="patch-b" x="1560" y="689" width="14" height="10" />
-      <path class="stitch" d="M1430 692 v9 M1436 692 v9 M1442 692 v9 M1562 689 v10 M1568 689 v10" />
-      <path class="paddle" d="M1440 668 L1572 714 M1430 664 l-14 -6 l4 12z M1582 718 l14 6 l-4 -12z" />
-    </D>
-  </svg>
-
-  <!-- GROUND: the things I make -->
-  <svg class="layer" data-depth="1" viewBox="0 0 1920 1080">
-    <path class="ground" d="M-40 700 C 300 688, 520 708, 820 694 S 1320 688, 1960 702 V1120 H-40 Z" />
-    <path class="ground-near" d="M-40 960 C 400 940, 900 975, 1300 955 S 1700 950, 1960 965 V1120 H-40 Z" />
-    <g class="ground-marks">
-      <ellipse cx="640" cy="760" rx="120" ry="10" /><ellipse cx="1240" cy="790" rx="160" ry="12" /><ellipse cx="900" cy="1010" rx="200" ry="14" /><ellipse cx="1700" cy="880" rx="140" ry="10" />
-    </g>
-
-    <!-- string-light poles and wire -->
-    <path class="pole" d="M40 600 V760 M860 604 V770 M1240 600 V780 M1890 594 V770" />
-    <path class="wire-light" d={wirePath} />
-    <g class="bulb-off">{bulbs.map((b) => <circle cx={b.x} cy={b.y} r="5.5" />)}</g>
-
-    <!-- CABIN — under construction, can't go in -->
-    <C {...attrs('cabin')} transform="translate(70 0)">
-      <rect class="hit" x="20" y="500" width="480" height="400" />
-      <g class="metal-line scaffold">
-        <path d="M42 560 V862 M92 560 V862 M42 640 H92 M42 740 H92 M42 840 H92 M42 640 L92 740 M92 740 L42 840" />
-      </g>
-      <rect class="wood" x="34" y="632" width="66" height="8" /><rect class="wood" x="34" y="732" width="66" height="8" />
-      <rect class="wood-dark" x="90" y="846" width="364" height="18" />
-      <g class="stud">
-        {Array.from({ length: 9 }, (_, i) => <rect x={102 + i * 42} y="640" width="8" height="206" />)}
-      </g>
-      <rect class="wood" x="94" y="630" width="360" height="11" />
-      <rect class="sheet" x="102" y="700" width="132" height="146" />
-      <path class="sheet-line" d="M114 700 v146 M128 700 v146 M142 700 v146 M156 700 v146 M170 700 v146 M184 700 v146 M198 700 v146 M212 700 v146 M226 700 v146" />
-      <path class="rafter" d="M96 634 L274 518 L452 634 M128 634 L274 540 M160 634 L274 562 M274 518 V634" />
-      <path class="tarp" d="M296 556 L452 640 L458 770 Q424 748 392 774 Q352 748 318 766 L304 640 Z" />
-      <g class="sawhorse">
-        <rect x="236" y="878" width="96" height="8" /><path d="M246 886 L232 940 M262 886 L274 940 M310 886 L298 940 M324 886 L338 940" />
-      </g>
-      <g class="sign">
-        <path class="pole" d="M486 740 V900 M486 752 H392" />
-        <path class="chain" d="M402 752 V780 M474 752 V780" />
-        <rect class="sign-board" x="340" y="780" width="160" height="64" />
-        <text x="420" y="806" class="sign-text" text-anchor="middle" font-size="12.5">UNDER CONSTRUCTION</text>
-        <text x="420" y="832" class="sign-text" text-anchor="middle" font-size="22">KEEP OUT</text>
-      </g>
-    </C>
-
-    <!-- WORKBENCH + CRT: Builds -->
-    <B {...attrs('workbench')} transform="translate(50 0)">
-      <rect class="hit" x="510" y="690" width="310" height="240" />
-      <rect class="board" x="540" y="698" width="250" height="114" />
-      <g class="peg">{Array.from({ length: 24 }, (_, i) => <circle cx={556 + (i % 8) * 31} cy={712 + Math.floor(i / 8) * 34} r="2" />)}</g>
-      <path class="tool" d="M700 712 l10 0 l0 50 l-10 0z M694 704 h22 v12 h-22z M740 712 a10 10 0 1 1 14 0 l-3 4 v46 h-8 v-46z M598 708 h60 l-6 18 h-48z" />
-      <path class="wire-dark" d="M600 812 C 588 860, 640 878, 612 904 S 560 930, 592 952" />
-      <rect class="bench" x="520" y="810" width="292" height="17" />
-      <rect class="bench-dark" x="530" y="827" width="13" height="84" /><rect class="bench-dark" x="790" y="827" width="13" height="84" /><rect class="bench-dark" x="530" y="872" width="273" height="8" />
-      <rect class="enamel" x="560" y="720" width="122" height="92" rx="9" />
-      <rect class="screen" x="572" y="732" width="84" height="64" rx="7" />
-      <circle class="knob" cx="669" cy="760" r="4.5" /><circle class="knob" cx="669" cy="778" r="4.5" />
-      <rect class="rust" x="700" y="780" width="84" height="31" rx="2" /><path class="metal-line" d="M724 780 v-8 h36 v8" />
-      <rect class="metal-fill" x="572" y="878" width="70" height="20" /><rect class="enamel" x="660" y="882" width="44" height="16" />
-    </B>
-
-    <!-- EASEL: Art -->
-    <E {...attrs('easel')}>
-      <rect class="hit" x="100" y="850" width="380" height="240" />
-      <g class="canvas-lean">
-        <rect class="canvas-back" x="372" y="958" width="82" height="104" transform="rotate(-8 412 1010)" />
-        <rect class="canvas-back2" x="392" y="972" width="70" height="90" transform="rotate(-3 427 1017)" />
-      </g>
-      <path class="easel-leg" d="M190 1078 L252 862 M314 1078 L252 862 M252 1078 L254 892" />
-      <rect class="canvas" x="174" y="880" width="156" height="116" />
-      <rect class="paint-sky" x="182" y="888" width="140" height="64" />
-      <path class="paint-mtn" d="M182 952 L222 912 L246 932 L276 900 L322 950 V960 H182 Z" />
-      <circle class="paint-sun" cx="296" cy="906" r="9" />
-      <path class="paint-stroke" d="M190 972 h40 M238 976 h30 M188 984 h20" />
-      <rect class="easel-tray" x="178" y="996" width="150" height="9" />
-      <g class="brush"><path d="M268 994 L328 978" /><path class="brush-tip" d="M328 978 l10 -4 l-2 7z" /></g>
-      <path class="drip" d="M300 996 v0" />
-      <g class="tubes">
-        <rect x="120" y="1046" width="34" height="10" rx="3" class="tube-a" /><rect x="160" y="1054" width="30" height="9" rx="3" class="tube-b" /><rect x="96" y="1060" width="28" height="9" rx="3" class="tube-c" />
-        <path class="rag" d="M350 1046 q20 -12 40 0 q10 14 -8 18 q-20 4 -32 -4z" />
-        <path class="brush-loose" d="M206 1070 L262 1052" />
-      </g>
-    </E>
-
-    <!-- GRILL: Cooking -->
-    <G {...attrs('grill')}>
-      <rect class="hit" x="910" y="790" width="330" height="270" />
-      <path class="metal-line" d="M968 958 L952 1042 M1124 958 L1140 1042 M958 1010 H1134" />
-      <rect class="rust" x="950" y="878" width="192" height="84" rx="38" />
-      <path class="rust-dark" d="M950 906 H1142 M960 920 H1132" />
-      <rect class="metal-fill" x="1112" y="826" width="18" height="56" />
-      <rect class="metal-fill" x="1106" y="822" width="30" height="8" />
-      <rect class="metal-fill" x="1020" y="872" width="50" height="7" />
-      <rect class="sheet" x="1160" y="928" width="70" height="8" /><path class="metal-line" d="M1168 936 V1004 M1222 936 V1004" />
-      <ellipse class="enamel" cx="1196" cy="924" rx="22" ry="5" />
-      <g class="smoke">
-        <circle cx="1121" cy="810" r="12" /><circle cx="1121" cy="810" r="16" /><circle cx="1121" cy="810" r="20" /><circle cx="1121" cy="810" r="14" />
-      </g>
-    </G>
-
-    <!-- RADIO: Music -->
-    <R {...attrs('radio')}>
-      <rect class="hit" x="1300" y="810" width="250" height="260" />
-      <rect class="wood" x="1316" y="984" width="216" height="82" />
-      <path class="wood-line" d="M1316 1010 H1532 M1316 1038 H1532" />
-      <path class="metal-line" d="M1498 892 L1544 826" />
-      <rect class="mustard" x="1338" y="888" width="174" height="98" rx="14" />
-      <circle class="speaker" cx="1384" cy="936" r="32" />
-      <path class="grille" d="M1360 924 H1408 M1356 936 H1412 M1360 948 H1408" />
-      <rect class="dial-box" x="1430" y="903" width="66" height="40" rx="6" />
-      <circle class="knob" cx="1446" cy="964" r="8" /><circle class="knob" cx="1480" cy="964" r="8" />
-    </R>
-
-    <!-- a bit of scrap on the right -->
-    <g class="prop">
-      <rect class="sheet" x="1640" y="742" width="70" height="86" transform="rotate(-4 1675 785)" />
-      <rect class="rust" x="1708" y="736" width="70" height="92" transform="rotate(3 1743 782)" />
-      <rect class="sheet" x="1776" y="746" width="70" height="82" />
-      <text x="1745" y="792" class="stencil small" text-anchor="middle" font-size="22">KEEP</text>
-      <ellipse class="tire" cx="1612" cy="900" rx="34" ry="13" /><ellipse class="tire-in" cx="1612" cy="898" rx="15" ry="5" />
-      <rect class="rust" x="1760" y="868" width="40" height="52" rx="4" /><rect class="mustard" x="1806" y="880" width="38" height="44" rx="4" />
-    </g>
-  </svg>
+  {
+    below.map((l) => (
+      <svg class="layer" data-depth={l.depth} data-layer={l.folder} viewBox="0 0 1920 1080" aria-hidden={l.pieces.some((p) => p.attrs['data-object']) ? undefined : 'true'}>
+        {l.pieces.map((p) => (p.tag === 'a' ? <a {...p.attrs} set:html={p.svg} /> : <g {...p.attrs} set:html={p.svg} />))}
+      </svg>
+    ))
+  }
 
   <!-- night shade: darkens everything except the lights -->
   <div class="shade" aria-hidden="true"></div>
 
-  <!-- LIGHTS: glow above the shade, same depth as the ground -->
-  <svg class="layer lights" data-depth="1" viewBox="0 0 1920 1080" aria-hidden="true">
-    <g class="bulbs">{bulbs.map((b, i) => <circle cx={b.x} cy={b.y} r="5.5" style={`--i:${i % 5}`} />)}</g>
-    <g class="crt" transform="translate(50 0)">
-      <rect x="572" y="732" width="84" height="64" rx="7" class="crt-bg" />
-      <path class="crt-text" d="M580 744 h40 M580 754 h56 M580 764 h30 M580 774 h48" />
-      <rect class="crt-cursor" x="580" y="780" width="7" height="8" />
-    </g>
-    <g class="fire">
-      <rect x="966" y="902" width="160" height="6" rx="3" class="fire-strip" />
-      <path class="flame" d="M990 904 q6 -16 10 -4 q4 -14 9 2 q5 -12 8 2 z M1060 904 q5 -14 9 -3 q4 -12 8 3 z" />
-    </g>
-    <g class="dial">
-      <rect x="1434" y="907" width="58" height="32" rx="4" class="dial-glow" />
-      <path class="dial-ticks" d="M1440 916 v6 M1450 916 v4 M1460 916 v6 M1470 916 v4 M1480 916 v6" />
-      <path class="needle" d="M1452 911 v26" />
-    </g>
-    <g class="beacon" data-beacon><circle r="6" /><circle r="14" class="beacon-ring" /></g>
-  </svg>
+  {
+    above.map((l, i) => (
+      <svg class="layer lights" data-depth={l.depth} data-layer={l.folder} viewBox="0 0 1920 1080" aria-hidden="true">
+        {l.pieces.map((p) => (
+          <g class="prop" data-art={p.name} set:html={p.svg} />
+        ))}
+        {i === above.length - 1 && (
+          <g class="beacon" data-beacon>
+            <circle r="6" />
+            <circle r="14" class="beacon-ring" />
+          </g>
+        )}
+      </svg>
+    ))
+  }
 </div>

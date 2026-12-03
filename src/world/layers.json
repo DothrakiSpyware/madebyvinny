@@ -1,0 +1,8 @@
+[
+  { "folder": "1-sky", "depth": 0.04 },
+  { "folder": "2-far", "depth": 0.2 },
+  { "folder": "3-mountains", "depth": 0.45 },
+  { "folder": "4-water", "depth": 0.7 },
+  { "folder": "5-ground", "depth": 1 },
+  { "folder": "6-lights", "depth": 1, "aboveShade": true }
+]

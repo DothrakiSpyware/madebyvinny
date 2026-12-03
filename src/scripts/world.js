@@ -14,16 +14,17 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2); // calm in-out, no bounce
 
-// Where the camera goes for each object: a point on the object's own layer, and how close.
-const OBJ = {
-  mountains: { x: 740, y: 390, z: 1.75, d: 0.45 },
-  dock: { x: 1530, y: 672, z: 2.5, d: 0.7 },
-  cabin: { x: 340, y: 720, z: 2.2, d: 1 },
-  workbench: { x: 715, y: 800, z: 3, d: 1 },
-  easel: { x: 252, y: 960, z: 3, d: 1 },
-  grill: { x: 1060, y: 925, z: 2.8, d: 1 },
-  radio: { x: 1425, y: 950, z: 3.3, d: 1 },
-};
+// Where the camera goes for each object: the middle of its click area (a "hit" layer in its
+// SVG file, or else the whole drawing), on the object's own layer, and how close to zoom.
+const ZOOM = { mountains: 1.75, dock: 2.5, cabin: 2.2, workbench: 3, easel: 3, grill: 2.8, radio: 3.3 };
+const areaOf = (el) => el.querySelector('.w-hit') || el;
+const OBJ = Object.fromEntries(
+  $$('[data-object]').map((el) => {
+    const b = areaOf(el).getBBox();
+    const o = el.dataset.object;
+    return [o, { x: b.x + b.width / 2, y: b.y + b.height / 2, z: ZOOM[o] || 2.6, d: Number(el.closest('.layer').dataset.depth) }];
+  }),
+);
 const camFor = (o) => ({ x: W / 2 + (o.x - W / 2) / o.d, y: H / 2 + (o.y - H / 2) / o.d, z: 1 + (o.z - 1) / o.d });
 const OVERVIEW = { x: W / 2, y: H / 2, z: 1 };
 
@@ -197,7 +198,7 @@ function setHover(el) {
 }
 function placeLabel() {
   if (!hovered || label.hidden) return;
-  const r = hovered.querySelector('.hit, .mtn')?.getBoundingClientRect() || hovered.getBoundingClientRect();
+  const r = areaOf(hovered).getBoundingClientRect();
   const x = clamp(r.left + r.width / 2, 90, vw - 90);
   const y = clamp(r.top + (hovered.dataset.object === 'mountains' ? r.height * 0.12 : 0), 70, vh - 120);
   label.style.transform = `translate(${x}px, ${y}px)`;
@@ -218,7 +219,7 @@ for (const el of zoneEls) {
       el.classList.remove('shake');
       void el.getBoundingClientRect();
       el.classList.add('shake');
-      const r = el.querySelector('.hit')?.getBoundingClientRect() || el.getBoundingClientRect();
+      const r = areaOf(el).getBoundingClientRect();
       const z = cfg.zones.find((x) => x.slug === el.dataset.zone);
       say(
         el.classList.contains('locked') ? `ACCESS DENIED\n> ${cfg.cabin}` : `${(z?.name || '').toUpperCase()}\n> COMING SOON. STILL TUNING IT.`,
@@ -422,8 +423,7 @@ addEventListener('keydown', (e) => {
 const beacon = $('[data-beacon]');
 const latestEl = cfg.latest && $(`[data-object="${cfg.latest}"]`);
 if (latestEl && beacon) {
-  const hit = latestEl.querySelector('.hit, .mtn');
-  const b = hit.getBBox();
+  const b = areaOf(latestEl).getBBox();
   latestEl.ownerSVGElement.appendChild(beacon);
   beacon.setAttribute('transform', `translate(${b.x + b.width / 2} ${b.y + (cfg.latest === 'mountains' ? 60 : 6)})`);
   beacon.classList.add('on');

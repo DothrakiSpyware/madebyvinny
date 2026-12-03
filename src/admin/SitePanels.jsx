@@ -168,15 +168,21 @@ export function SiteTextPanel({ gh, siteData, saved, notify }) {
 
 const RESERVED = ['admin', '_astro', 'resume', 'about'];
 
-// Things in the landscape a hobby can live at (the cabin is always "under construction")
+// Things in the landscape a hobby can live at: every art file in src/world/ whose name doesn't
+// start with a number (so a new bike.svg shows up here by itself). Lights, clouds, the secret
+// cloud and the cabin (always "under construction") are left out.
+const KNOWN = { mountains: 'Mountains', dock: 'Dock & kayak', workbench: 'Workbench & CRT', easel: 'Easel', grill: 'Grill', radio: 'Radio' };
+// (the list is worked out from the files when the site builds: see pages/admin/index.astro)
+const ART_NAMES = (() => {
+  try {
+    return JSON.parse(document.getElementById('art-names').textContent);
+  } catch {
+    return Object.keys(KNOWN);
+  }
+})();
 const OBJECTS = [
   ['', 'Not on the map (List view only)'],
-  ['mountains', 'Mountains'],
-  ['dock', 'Dock & kayak'],
-  ['workbench', 'Workbench & CRT'],
-  ['easel', 'Easel'],
-  ['grill', 'Grill'],
-  ['radio', 'Radio'],
+  ...ART_NAMES.map((n) => [n, KNOWN[n] || n.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())]),
 ];
 const filtersText = (c) => (c.filters || []).map((f) => f.label).join(', ');
 const parseFilters = (t) =>

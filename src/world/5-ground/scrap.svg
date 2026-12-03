@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <rect x="1640" y="742" width="70" height="86" transform="rotate(-4 1675 785)" fill="#9aa3a6"></rect>
+  <rect x="1708" y="736" width="70" height="92" transform="rotate(3 1743 782)" fill="#a8552d"></rect>
+  <rect x="1776" y="746" width="70" height="82" fill="#9aa3a6"></rect>
+  <text x="1745" y="792" text-anchor="middle" font-size="22" opacity="0.70" fill="#e9d9b2" font-family="'Saira Stencil One', Impact, sans-serif">KEEP</text>
+  <ellipse cx="1612" cy="900" rx="34" ry="13" fill="#2b2b2b"></ellipse>
+  <ellipse cx="1612" cy="898" rx="15" ry="5" fill="#6b5a3f"></ellipse>
+  <rect x="1760" y="868" width="40" height="52" rx="4" fill="#a8552d"></rect>
+  <rect x="1806" y="880" width="38" height="44" rx="4" fill="#d9a441" stroke="#3d2c1e" stroke-width="3"></rect>
+</svg>

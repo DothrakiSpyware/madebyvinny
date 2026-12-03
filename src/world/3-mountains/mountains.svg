@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <path d="M-20 650 L110 500 L190 540 L330 380 L420 450 L520 360 L640 250 L700 290 L760 228 L860 360 L930 330 L1040 430 L1150 398 L1260 480 L1350 455 L1460 540 L1580 650 Z" fill="#ba854c"></path>
+  <path d="M760 228 L860 360 L930 330 L1040 430 L1150 398 L1260 480 L1350 455 L1460 540 L1580 650 L900 650 L820 420 Z M330 380 L420 450 L380 650 L300 650 Z M520 360 L560 420 L520 650 L470 650 Z" opacity="0.75" fill="#93633a"></path>
+  <path d="M640 250 L700 290 L660 330 L600 300 Z M760 228 L790 270 L760 300 L735 262 Z M330 380 L300 420 L270 445 Z" fill="#d9a866"></path>
+  <path d="M640 250 L600 330 L560 420 M760 228 L740 330 L700 450 M1040 430 L1010 520 M330 380 L310 470" opacity="0.60" fill="none" stroke="#7c5330" stroke-width="3"></path>
+  <g><path d="M744 232 L750 170 M776 232 L770 170 M746 205 L774 205 M750 190 L770 215" fill="none" stroke="#3d3f42" stroke-width="3" stroke-linecap="round"></path><rect x="738" y="158" width="44" height="10" fill="#3d3f42" stroke="#3d3f42" stroke-width="3" stroke-linecap="round"></rect><path d="M744 158 V138 H776 V158 M744 138 L762 128 L770 134" fill="none" stroke="#3d3f42" stroke-width="3" stroke-linecap="round"></path></g>
+  <g id="birds"><path d="M900 300 q6 -7 12 0 q6 -7 12 0 M940 288 q5 -6 10 0 q5 -6 10 0 M975 306 q6 -7 12 0 q6 -7 12 0" fill="none" stroke="#3d3f42" stroke-width="2.5"></path></g>
+  <g id="dust"><circle cx="560" cy="430" r="3" fill="#f1e6cc"></circle><circle cx="610" cy="470" r="2" fill="#f1e6cc"></circle><circle cx="820" cy="420" r="3" fill="#f1e6cc"></circle><circle cx="870" cy="470" r="2" fill="#f1e6cc"></circle><circle cx="700" cy="500" r="2.5" fill="#f1e6cc"></circle></g>
+</svg>
