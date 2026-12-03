@@ -6,7 +6,8 @@
 //
 // A stack folder only NEEDS photos. Optional extras:
 //   note.md      — free-writing note (see README)
-//   photos.json  — written by /admin: photo order + date/location for each photo
+//   photos.json  — written by /admin: photo order, date/location for each photo,
+//                  and "facts" (the filter values for the zone, e.g. { "difficulty": "Hard" })
 // HEIC photos are converted to JPG into heic-cache/ by scripts/convert-heic.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -94,7 +95,13 @@ function parseNote(raw) {
     i++;
   }
   const body = lines.slice(i).join('\n').trim();
-  return { title, date, html: body ? marked.parse(body) : '' };
+  // first real paragraph, as plain text, for list rows
+  const summary = (body.split(/\n\s*\n/).find((p) => !/^\*\*[^*]+\*\*$/.test(p.trim())) || '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[*_`#>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return { title, date, html: body ? marked.parse(body) : '', summary };
 }
 
 async function readExif(key) {
@@ -160,7 +167,7 @@ async function build() {
     );
 
     const noteRaw = noteModules[`${g.dir}/note.md`] ?? noteModules[`${g.dir}/note.txt`];
-    const note = noteRaw ? parseNote(noteRaw) : { title: null, date: null, html: '' };
+    const note = noteRaw ? parseNote(noteRaw) : { title: null, date: null, html: '', summary: '' };
 
     const folderDate = parseLooseDate(g.folder);
     const folderTitle = prettify(
@@ -170,9 +177,17 @@ async function build() {
     const date = note.date ?? folderDate ?? exifDates[0] ?? null;
 
     const gps = photos.map((p) => p.gps).filter(Boolean);
+    let slug = g.folder.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    // URLs are /<zone>/<entry>/, so two tabs can't share an entry name
+    if (stacks.some((s) => s.category === g.category && s.slug === slug)) slug += `-${g.sub}`;
+    const facts = {};
+    for (const [k, v] of Object.entries(side.facts || {})) if (v != null && String(v).trim()) facts[k] = String(v).trim();
     stacks.push({
       id: g.folder,
-      slug: g.folder.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      slug,
+      facts,
+      summary: note.summary,
+      year: date ? date.getUTCFullYear() : null,
       category: g.category,
       sub: g.sub,
       title: note.title || folderTitle || 'Untitled',
@@ -188,7 +203,7 @@ async function build() {
   return stacks.sort((a, b) => (b.date?.getTime() ?? 0) - (a.date?.getTime() ?? 0));
 }
 
-export const stackUrl = (s) => u(`/${s.category}/${s.sub ? s.sub + '/' : ''}${s.slug}/`);
+export const stackUrl = (s) => u(`/${s.category}/${s.slug}/`);
 
 /** OpenStreetMap embed covering every geotagged photo in a stack. */
 export function mapEmbed(points) {

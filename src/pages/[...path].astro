@@ -1,63 +1,130 @@
 ---
-// One file builds every hobby page:
-//   /outdoors/                 → all stacks in Outdoors
-//   /outdoors/kayaking/        → just the Kayaking tab
-//   /outdoors/kayaking/<stack> → a single stack
-//   /soccer/<stack>            → stack in a hobby without tabs
-//   /media/, /media/books/     → ratings lists
-import Base from '../layouts/Base.astro';
-import SubNav from '../components/SubNav.astro';
-import StackGrid from '../components/StackGrid.astro';
-import StackView from '../components/StackView.astro';
-import MediaList from '../components/MediaList.astro';
-import { categories } from '../data/site.js';
+// The whole site is one page: the world. Every URL (/, /hikes/, /hikes/<entry>/, /about/, /list/)
+// renders the same world with a different terminal panel open, so deep links and the
+// back button work, and moving around in the browser never leaves the scene.
+import '../styles/world.css';
+import Scene from '../components/world/Scene.astro';
+import Terminal from '../components/world/Terminal.astro';
+import { site, categories } from '../data/site.js';
 import { getAllStacks } from '../lib/gallery.js';
 import { getMedia } from '../lib/media.js';
+import { u } from '../lib/url.js';
 
 export async function getStaticPaths() {
   const stacks = await getAllStacks();
-  const media = getMedia();
-  const paths = [];
-
-  for (const cat of categories) {
-    if (cat.type === 'media') {
-      const tag = (s) => (media[s.slug] || []).map((x) => ({ ...x, subName: s.name }));
-      const all = cat.subs.flatMap(tag);
-      paths.push({ params: { path: cat.slug }, props: { view: 'media', cat, items: all } });
-      for (const s of cat.subs)
-        paths.push({ params: { path: `${cat.slug}/${s.slug}` }, props: { view: 'media', cat, sub: s, items: tag(s) } });
-      continue;
-    }
-    const inCat = stacks.filter((s) => s.category === cat.slug);
-    paths.push({ params: { path: cat.slug }, props: { view: 'list', cat, stacks: inCat } });
-    for (const s of cat.subs)
-      paths.push({ params: { path: `${cat.slug}/${s.slug}` }, props: { view: 'list', cat, sub: s, stacks: inCat.filter((x) => x.sub === s.slug) } });
-    for (const st of inCat)
-      paths.push({ params: { path: [cat.slug, st.sub, st.slug].filter(Boolean).join('/') }, props: { view: 'stack', cat, stack: st } });
-  }
-  return paths;
+  const live = categories.filter((c) => c.status === 'live');
+  return [
+    { params: { path: undefined } },
+    { params: { path: 'list' } },
+    { params: { path: 'about' } },
+    ...live.map((c) => ({ params: { path: c.slug } })),
+    ...stacks
+      .filter((s) => live.some((c) => c.slug === s.category && c.type === 'photos'))
+      .map((s) => ({ params: { path: `${s.category}/${s.slug}` } })),
+  ];
 }
 
-const { view, cat, sub, stacks, stack, items } = Astro.props;
-const title = view === 'stack' ? stack.title : sub ? `${sub.name} · ${cat.name}` : cat.name;
+const route = Astro.params.path || '';
+const stacks = await getAllStacks();
+const media = getMedia();
+const zone = categories.find((c) => c.slug === route.split('/')[0]);
+const entry = route.includes('/') ? stacks.find((s) => `${s.category}/${s.slug}` === route) : null;
+const title = entry
+  ? `${entry.title} · ${zone.name}`
+  : zone
+    ? zone.name
+    : route === 'about'
+      ? 'About'
+      : route === 'list'
+        ? 'Directory'
+        : '';
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const description = entry?.summary || zone?.blurb || site.tagline;
+
+// Which zone has the newest entry gets the blinking "latest" beacon
+const latest = stacks.find((s) => categories.some((c) => c.slug === s.category && c.status === 'live' && c.object));
+const config = {
+  base: u('/'),
+  zones: categories.map(({ slug, name, object, status }) => ({ slug, name, object, status })),
+  latest: latest ? categories.find((c) => c.slug === latest.category).object : null,
+  cabin: site.world?.cabinMessage || 'Still building…',
+  status: site.construction?.enabled ? site.construction.message : '',
+};
 ---
 
-<Base title={title} accent={cat.accent} description={cat.blurb} theme={cat.slug === 'art' ? 'art' : undefined}>
-  {
-    view === 'stack' ? (
-      <StackView stack={stack} />
-    ) : (
-      <div class="wrap">
-        <header class="page-head">
-          <span class="label">{sub ? cat.name : 'Hobbies'}</span>
-          <h1 class="reveal" style="--d:80ms">
-            {sub ? sub.name : cat.name}
-          </h1>
-          <p class="reveal" style="--d:160ms">{sub ? `Part of ${cat.name}.` : cat.blurb}</p>
-        </header>
-        <SubNav category={cat} current={sub?.slug} />
-        {view === 'media' ? <MediaList items={items} showType={!sub} /> : <StackGrid stacks={stacks} />}
-      </div>
-    )
-  }
-</Base>
+<!doctype html>
+<html lang="en" data-tod="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#0b0b0b" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=VT323&family=Saira+Stencil+One&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline define:vars={{ route }}>
+      // Before anything paints: time of day in Stamford, and whether to play the unzip.
+      const h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
+      document.documentElement.dataset.tod = h >= 20 || h < 5 ? 'night' : h >= 17 || h < 7 ? 'dusk' : 'day';
+      document.documentElement.classList.add('js');
+      try {
+        if (!route && !sessionStorage.getItem('mbv-unzipped')) document.documentElement.classList.add('zip');
+      } catch {}
+    </script>
+  </head>
+  <body data-route={route}>
+    <Scene zones={config.zones} />
+
+    <!-- labels that show up when you approach something -->
+    <div class="zlabel" data-zlabel hidden><span data-zlabel-name></span><small data-zlabel-sub></small></div>
+    <div class="blip" data-blip hidden role="status" aria-live="polite"></div>
+
+    <!-- corner chrome -->
+    <a href={u('/')} class="emblem" data-go data-home aria-label="Made by Vinny — back to the whole view">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" class="em-ring" />
+        <path d="M6 32 L17 19 L24 26 L31 15 L42 32 Z" class="em-mtn" />
+        <path d="M24 4 V10 M10 10 l4 4 M38 10 l-4 4 M4 22 h5 M39 22 h5" class="em-rays" />
+      </svg>
+      <span>made by <b>vinny</b></span>
+    </a>
+    <a href={u('/list/')} class="chip list-btn" data-go>
+      <span aria-hidden="true">▤</span> List view
+    </a>
+    <p class="hud-status" aria-hidden="true">
+      <span data-clock>STAMFORD —</span>
+      {config.status && <span class="warn">· {config.status}</span>}
+    </p>
+    <p class="hud-hint" aria-hidden="true" data-hint>Click something to look closer</p>
+    <div class="dimmer" data-dimmer></div>
+
+    <Terminal stacks={stacks} media={media} active={route} />
+
+    <noscript>
+      <style>
+        .terminal[hidden] { display: none; }
+      </style>
+    </noscript>
+
+    <!-- the entrance: something sealed, unzipped -->
+    <div class="zipper" data-zipper aria-hidden="true">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+        <polygon class="half" data-half-l points="0,0 50,0 50,100 0,100" />
+        <polygon class="half" data-half-r points="50,0 100,0 100,100 50,100" />
+        <polyline class="seam" data-seam-l points="50,0 50,100" />
+        <polyline class="seam" data-seam-r points="50,0 50,100" />
+      </svg>
+      <button type="button" class="pull" data-pull tabindex="-1"><span>PULL</span></button>
+    </div>
+
+    <script type="application/json" id="world-config" set:html={JSON.stringify(config)} />
+    <script src="../scripts/world.js"></script>
+  </body>
+</html>

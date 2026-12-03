@@ -1,0 +1,390 @@
+---
+// The CRT terminal that powers on when you zoom into a zone.
+// Every "page" of the site is a panel in here; only the one for the current URL is shown.
+// (They're all in the HTML so moving around never reloads the world behind it.)
+import { getImage } from 'astro:assets';
+import { site, categories } from '../../data/site.js';
+import { stackUrl, mapEmbed, pointLink } from '../../lib/gallery.js';
+import { u } from '../../lib/url.js';
+
+const { stacks, media, active } = Astro.props;
+
+const pic = async (img, width) => (await getImage({ src: img, width: Math.min(width, img.width), quality: 74, format: 'webp' })).src;
+const live = categories.filter((c) => c.status === 'live');
+const soon = categories.filter((c) => c.status !== 'live');
+const slugOf = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const subName = (c, slug) => c.subs.find((s) => s.slug === slug)?.name || '';
+const factLine = (c, s) => (c.filters || []).map((f) => s.facts[f.key]).filter(Boolean).join(' · ');
+const pad = (n) => String(n).padStart(2, '0');
+
+// Photo zones: entries + their images
+const zones = [];
+for (const c of live) {
+  if (c.type === 'media') {
+    zones.push({ c, media: true });
+    continue;
+  }
+  const entries = [];
+  for (const s of stacks.filter((s) => s.category === c.slug)) {
+    entries.push({
+      s,
+      thumb: await pic(s.cover.img, 360),
+      photos: await Promise.all(s.photos.map(async (p) => ({ thumb: await pic(p.img, 520), full: await pic(p.img, 1800) }))),
+    });
+  }
+  // Filter dials: every fact the zone tracks, plus year
+  const dials = [...(c.filters || []), { key: 'year', label: 'Year' }]
+    .map((f) => ({
+      ...f,
+      values: [...new Set(entries.map((e) => (f.key === 'year' ? e.s.year : e.s.facts[f.key])).filter(Boolean))].sort().map(String),
+    }))
+    .filter((f) => f.values.length > 1 || (f.values.length === 1 && entries.length > 1));
+
+  // Survey map: one pin per entry that has a location
+  const pins = entries.filter((e) => e.s.gps.length).map((e) => ({ e, ...e.s.gps[0] }));
+  let survey = null;
+  if (pins.length) {
+    const lats = pins.map((p) => p.lat), lons = pins.map((p) => p.lon);
+    const padd = 0.02;
+    const [a, b] = [Math.min(...lons) - padd, Math.max(...lons) + padd];
+    const [cc, d] = [Math.min(...lats) - padd, Math.max(...lats) + padd];
+    survey = pins.map((p) => ({ ...p, x: 20 + ((p.lon - a) / (b - a)) * 280, y: 180 - ((p.lat - cc) / (d - cc)) * 160 }));
+  }
+  zones.push({ c, entries, dials, survey });
+}
+
+const stackPanels = zones.filter((z) => !z.media).flatMap((z) => z.entries.map((e) => ({ z, e })));
+const items = Object.entries(media).flatMap(([sub, list]) => list.map((m) => ({ ...m, sub })));
+const bar = (r) => (r == null ? '' : '█'.repeat(Math.round(r)) + '░'.repeat(10 - Math.round(r)));
+const contact = [
+  site.contact.email && ['EMAIL', `mailto:${site.contact.email}`],
+  site.contact.linkedin && ['LINKEDIN', site.contact.linkedin],
+  site.contact.instagram && ['INSTAGRAM', site.contact.instagram],
+  site.contact.github && ['GITHUB', site.contact.github],
+  site.contact.resume && ['RESUME.PDF', u(site.contact.resume)],
+].filter(Boolean);
+const show = (key) => (active === key ? {} : { hidden: true });
+---
+
+<div class="terminal" data-terminal hidden={!active} role="dialog" aria-modal="false" aria-label="Terminal">
+  <div class="crt-frame">
+    <div class="crt-screen" data-screen>
+      {/* ───────── zone panels ───────── */}
+      {
+        zones.map(({ c, entries, dials, survey, media: isMedia }) => (
+          <section class="panel" data-panel={c.slug} {...show(c.slug)}>
+            <header class="t-head">
+              <span class="t-path">
+                MBV://{c.slug}
+                <span class="cursor">_</span>
+              </span>
+              <button type="button" class="t-btn" data-back>[ESC] STEP BACK</button>
+            </header>
+            <h1 class="t-title">{c.name}</h1>
+            {c.blurb && <p class="t-line">&gt; {c.blurb}</p>}
+
+            {!isMedia && (
+              <>
+                {(c.subs.length > 1 || dials.length > 0) && (
+                  <div class="t-controls" data-filters>
+                    {c.subs.length > 1 && (
+                      <div class="switches">
+                        {c.subs.map((s) => (
+                          <label class="switch">
+                            <input type="checkbox" checked data-sub-toggle value={s.slug} />
+                            <span class="sw" aria-hidden="true" />
+                            {s.name}
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                    {dials.map((f) => (
+                      <button type="button" class="dial" data-dial={f.key} data-values={JSON.stringify(f.values)} aria-label={`${f.label}: all`}>
+                        <span class="knob" aria-hidden="true" />
+                        <span class="dial-label">{f.label}</span>
+                        <span class="dial-val">ALL</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {survey && (
+                  <figure class="survey">
+                    <svg viewBox="0 0 320 200" role="img" aria-label="Survey map of locations">
+                      <path class="topo" d="M10 150 C 60 120, 110 170, 160 130 S 260 110, 310 140 M10 110 C 70 80, 120 130, 180 90 S 270 70, 310 95 M10 70 C 80 50, 130 85, 190 55 S 280 40, 310 55 M40 190 C 90 165, 150 195, 210 170 S 290 160, 310 175" />
+                      <rect class="frame" x="2" y="2" width="316" height="196" />
+                      {survey.map((p) => (
+                        <a href={stackUrl(p.e.s)} data-go>
+                          <path class="pin" d={`M${p.x} ${p.y} l-6 -14 a7 7 0 1 1 12 0 z`} />
+                          <text x={p.x + 10} y={p.y - 6} class="pin-label">
+                            {p.e.s.title}
+                          </text>
+                        </a>
+                      ))}
+                      <text x="12" y="192" class="survey-cap">
+                        SURVEY · N↑
+                      </text>
+                    </svg>
+                  </figure>
+                )}
+                <ol class="entries" data-entries>
+                  {entries.map(({ s, thumb }) => (
+                    <li
+                      data-sub={s.sub || ''}
+                      data-year={s.year || ''}
+                      {...Object.fromEntries(Object.entries(s.facts).map(([k, v]) => [`data-f-${slugOf(k)}`, v]))}
+                    >
+                      <a href={stackUrl(s)} data-go class="entry">
+                        <img src={thumb} alt="" loading="lazy" />
+                        <span class="e-main">
+                          <span class="e-title">{s.title}</span>
+                          <span class="e-meta">{[s.dateLabel, subName(c, s.sub), factLine(c, s)].filter(Boolean).join(' · ')}</span>
+                          {s.summary && <span class="e-sum">{s.summary}</span>}
+                        </span>
+                        <span class="e-go">OPEN ›</span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+                <p class="t-line dim" data-none hidden={entries.length > 0}>
+                  &gt; NO RECORDS {entries.length ? 'MATCH THOSE SETTINGS' : 'YET'}.
+                </p>
+              </>
+            )}
+
+            {isMedia && (
+              <>
+                <div class="t-controls">
+                  <div class="switches" data-media-tabs>
+                    {c.subs.map((s, i) => (
+                      <label class="switch">
+                        <input type="radio" name={`m-${c.slug}`} checked={i === 0} value={s.slug} data-media-tab />
+                        <span class="sw" aria-hidden="true" />
+                        {s.name}
+                      </label>
+                    ))}
+                  </div>
+                </div>
+                {c.subs.map((s, i) => {
+                  const list = items.filter((m) => m.sub === s.slug);
+                  return (
+                    <ol class="media" data-media={s.slug} hidden={i !== 0}>
+                      {list.length === 0 && <li class="dim">&gt; EMPTY.</li>}
+                      {list.map((m) => (
+                        <li>
+                          <details>
+                            <summary>
+                              <span class="m-title">{m.title}</span>
+                              <span class="m-by">{[m.by, m.status, m.dateLabel].filter(Boolean).join(' · ')}</span>
+                              {m.rating != null && (
+                                <span class="m-score">
+                                  <span aria-hidden="true">{bar(m.rating)}</span> {m.rating}/10
+                                </span>
+                              )}
+                            </summary>
+                            {m.noteHtml && <p class="m-note" set:html={m.noteHtml} />}
+                            {m.tracks.length > 0 && (
+                              <ol class="tracks">
+                                {m.tracks.map((t) => (
+                                  <li>
+                                    <span>{t.name}</span>
+                                    {t.tag && <em>{t.tag}</em>}
+                                    {t.rating != null && <b>{t.rating}</b>}
+                                    {t.note && <small>{t.note}</small>}
+                                  </li>
+                                ))}
+                              </ol>
+                            )}
+                            {m.link && (
+                              <a href={m.link} class="t-link">
+                                LINK ↗
+                              </a>
+                            )}
+                          </details>
+                        </li>
+                      ))}
+                    </ol>
+                  );
+                })}
+              </>
+            )}
+          </section>
+        ))
+      }
+
+      {/* ───────── one panel per entry ───────── */}
+      {
+        stackPanels.map(({ z, e }) => {
+          const key = `${z.c.slug}/${e.s.slug}`;
+          const map = site.showPhotoLocations && e.s.gps.length ? mapEmbed(e.s.gps) : null;
+          return (
+            <section class="panel" data-panel={key} {...show(key)}>
+              <header class="t-head">
+                <span class="t-path">
+                  MBV://{key}
+                  <span class="cursor">_</span>
+                </span>
+                <button type="button" class="t-btn" data-back>[ESC] STEP BACK</button>
+              </header>
+              <h1 class="t-title">{e.s.title}</h1>
+              <dl class="facts">
+                {e.s.dateLabel && (
+                  <>
+                    <dt>DATE</dt>
+                    <dd>{e.s.dateLabel}</dd>
+                  </>
+                )}
+                {e.s.sub && (
+                  <>
+                    <dt>TYPE</dt>
+                    <dd>{subName(z.c, e.s.sub)}</dd>
+                  </>
+                )}
+                {(z.c.filters || []).map(
+                  (f) =>
+                    e.s.facts[f.key] && (
+                      <>
+                        <dt>{f.label.toUpperCase()}</dt>
+                        <dd>{e.s.facts[f.key]}</dd>
+                      </>
+                    ),
+                )}
+                <dt>FILES</dt>
+                <dd>{e.photos.length} photo{e.photos.length === 1 ? '' : 's'}</dd>
+              </dl>
+              {e.s.html && <div class="t-note" set:html={e.s.html} />}
+              <div class="t-gallery">
+                {e.photos.map((p, i) => (
+                  <a href={p.full} data-view={i} class="shot">
+                    <img src={p.thumb} alt={`${e.s.title} — photo ${i + 1}`} loading="lazy" />
+                  </a>
+                ))}
+              </div>
+              {map && (
+                <div class="t-map">
+                  <iframe title={`Map of ${e.s.title}`} src={map.embed} loading="lazy" />
+                  <a href={pointLink(e.s.gps[0])} class="t-link">
+                    OPEN MAP ↗
+                  </a>
+                </div>
+              )}
+              <a href={u(`/${z.c.slug}/`)} data-go class="t-btn back-link">
+                ‹ ALL {z.c.name.toUpperCase()}
+              </a>
+            </section>
+          );
+        })
+      }
+
+      {/* ───────── about ───────── */}
+      <section class="panel" data-panel="about" {...show('about')}>
+        <header class="t-head">
+          <span class="t-path">MBV://about.txt<span class="cursor">_</span></span>
+          <button type="button" class="t-btn" data-back>[ESC] STEP BACK</button>
+        </header>
+        <h1 class="t-title">{site.welcome}</h1>
+        {site.intro.map((p) => <p class="t-line">{p}</p>)}
+        {
+          site.about.map((a) => (
+            <div class="t-block">
+              <h2>&gt; {a.title}</h2>
+              <p>{a.text}</p>
+            </div>
+          ))
+        }
+        {
+          contact.length > 0 && (
+            <p class="t-links">
+              {contact.map(([l, h]) => (
+                <a href={h} class="t-btn">
+                  {l}
+                </a>
+              ))}
+            </p>
+          )
+        }
+      </section>
+
+      {/* ───────── list view: the flat index ───────── */}
+      <section class="panel" data-panel="list" {...show('list')}>
+        <header class="t-head">
+          <span class="t-path">MBV://&gt; DIR /ALL<span class="cursor">_</span></span>
+          <button type="button" class="t-btn" data-back>[ESC] STEP BACK</button>
+        </header>
+        <h1 class="t-title">Directory</h1>
+        {site.construction?.enabled && <p class="t-line warn">! {site.construction.message}</p>}
+        <ol class="dir">
+          {
+            live.map((c, i) => {
+              const n = c.type === 'media' ? items.length : stacks.filter((s) => s.category === c.slug).length;
+              return (
+                <li>
+                  <a href={u(`/${c.slug}/`)} data-go class="dir-row">
+                    <span class="d-type">DIR</span>
+                    <span class="d-name">{c.slug.toUpperCase()}/</span>
+                    <span class="d-info">
+                      {pad(n)} {c.type === 'media' ? 'ITEMS' : 'ENTRIES'}
+                    </span>
+                    <span class="d-stat">{c.object ? 'ON MAP' : 'OFF MAP'}</span>
+                  </a>
+                  {c.type !== 'media' && (
+                    <ol>
+                      {stacks
+                        .filter((s) => s.category === c.slug)
+                        .map((s) => (
+                          <li>
+                            <a href={stackUrl(s)} data-go class="dir-row sub">
+                              <span class="d-type">FILE</span>
+                              <span class="d-name">{s.title}</span>
+                              <span class="d-info">{s.dateLabel}</span>
+                            </a>
+                          </li>
+                        ))}
+                    </ol>
+                  )}
+                </li>
+              );
+            })
+          }
+          {
+            soon.map((c) => (
+              <li class="dim">
+                <span class="dir-row">
+                  <span class="d-type">DIR</span>
+                  <span class="d-name">{c.slug.toUpperCase()}/</span>
+                  <span class="d-info">—</span>
+                  <span class="d-stat">COMING SOON</span>
+                </span>
+              </li>
+            ))
+          }
+          <li class="dim">
+            <span class="dir-row">
+              <span class="d-type">LOCK</span>
+              <span class="d-name">CABIN/</span>
+              <span class="d-info">—</span>
+              <span class="d-stat">UNDER CONSTRUCTION</span>
+            </span>
+          </li>
+          <li>
+            <a href={u('/about/')} data-go class="dir-row">
+              <span class="d-type">FILE</span>
+              <span class="d-name">ABOUT.TXT</span>
+              <span class="d-info">{site.about.length} SECTIONS</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <!-- photo viewer -->
+      <div class="viewer" data-viewer hidden>
+        <img alt="" data-viewer-img />
+        <div class="viewer-bar">
+          <button type="button" class="t-btn" data-viewer-prev>‹ PREV</button>
+          <span data-viewer-count></span>
+          <button type="button" class="t-btn" data-viewer-next>NEXT ›</button>
+          <button type="button" class="t-btn" data-viewer-close>CLOSE ✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

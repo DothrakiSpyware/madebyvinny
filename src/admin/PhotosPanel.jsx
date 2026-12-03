@@ -153,6 +153,7 @@ function StackEditor({ gh, stack, allStacks, photoCats, initialCat, initialSub, 
   const [photos, setPhotos] = useState([]); // {name, sha?, url, blob?, meta, isNew}
   const [removed, setRemoved] = useState([]);
   const [sideMeta, setSideMeta] = useState({});
+  const [facts, setFacts] = useState({});
   const [loading, setLoading] = useState(!!stack);
   const [busy, setBusy] = useState('');
   const [drag, setDrag] = useState(false);
@@ -173,6 +174,7 @@ function StackEditor({ gh, stack, allStacks, photoCats, initialCat, initialSub, 
       setDate(n.date);
       setBody(n.body);
       setSideMeta(side.photos || {});
+      setFacts(side.facts || {});
       const imgs = sortPhotos(stack.files.filter((f) => IMG.test(f.name)), side.order);
       setPhotos(imgs.map((f) => ({ name: f.name, sha: f.sha, url: null, meta: side.photos?.[f.name] || {} })));
       setLoading(false);
@@ -257,7 +259,11 @@ function StackEditor({ gh, stack, allStacks, photoCats, initialCat, initialSub, 
         const m = p.isNew ? p.meta : { ...sideMeta[p.name], ...p.meta };
         if (m && Object.keys(m).length) meta[p.name] = m;
       }
-      changes.push({ path: `${dir}/photos.json`, text: JSON.stringify({ order: photos.map((p) => p.name), photos: meta }, null, 2) + '\n' });
+      const keep = Object.fromEntries(Object.entries(facts).filter(([, v]) => String(v || '').trim()));
+      changes.push({
+        path: `${dir}/photos.json`,
+        text: JSON.stringify({ order: photos.map((p) => p.name), photos: meta, facts: keep }, null, 2) + '\n',
+      });
       if (moved && stack.files.some((f) => f.name === 'photos.json')) changes.push({ path: `${stack.dir}/photos.json`, remove: true });
 
       const sha = await gh.commit(changes, `${stack ? 'Update' : 'Add'} photo stack: ${title || folder}`, (d, n) =>
@@ -335,8 +341,18 @@ function StackEditor({ gh, stack, allStacks, photoCats, initialCat, initialSub, 
           <input type="date" value={date} onInput={(e) => setDate(e.target.value)} />
         </label>
       </div>
+      {(category.filters || []).length > 0 && (
+        <div class="grid3">
+          {category.filters.map((f) => (
+            <label>
+              {f.label} <em>optional</em>
+              <input value={facts[f.key] || ''} onInput={(e) => setFacts((x) => ({ ...x, [f.key]: e.target.value }))} />
+            </label>
+          ))}
+        </div>
+      )}
       <label>
-        Note <em>optional — write whatever you want</em>
+        Note <em>optional — write whatever you want. The first paragraph shows in the list.</em>
         <textarea rows={6} value={body} onInput={(e) => setBody(e.target.value)} placeholder="Where, who with, what happened…" />
       </label>
 

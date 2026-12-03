@@ -1,20 +1,26 @@
 # Made by Vinny
 
-My personal site: hobbies, projects, photos and the stuff I'm into.
+My personal site: one continuous retro-futurist wasteland you explore. Every hobby lives at a
+spot in the landscape (mountains = Hikes & Climbs, workbench = Builds, easel = Art, grill =
+Cooking, radio = Music, dock = Paddles; the cabin is locked "under construction"). Click something
+and the camera flies in and a CRT terminal shows the entries. Esc / back zooms out. "List view"
+is the plain index. The art is flat SVG placeholder art in `src/components/world/Scene.astro`.
 
 Built with [Astro](https://astro.build) and hosted free on GitHub Pages. Every change —
 whether from the editor or a file edit — rebuilds the site automatically in about a minute.
 
 ## The editor (`/admin`)
 
-Go to **yoursite.com/admin** to:
+It's hidden in the sky: click the **small cloud just above the sun**. (Or go straight to
+**yoursite.com/admin**.) There you can:
 
-- **Photos** — create photo stacks, add/remove/reorder photos, pick the cover, write the
-  title/date/note, move a stack to another tab, or delete it.
+- **Photos** — create entries ("stacks"), add/remove/reorder photos, pick the cover, write the
+  title/date/note, fill in the zone's filter boxes (e.g. State, Difficulty), move or delete it.
   iPhone **HEIC** photos work: they're converted to JPG in your browser before uploading.
   Photos are resized to 2400px, and their location is kept only roughly (~100 m) for the map.
-- **Site text** — welcome text, About boxes, scrolling words, contact links, résumé PDF.
-- **Hobbies & tabs** — rename hobbies and tabs, add new ones, reorder, change colors.
+- **Site text** — the "changes in progress" line, About text, contact links, résumé PDF.
+- **World & zones** — where each hobby sits in the world, Live vs Coming soon, its tabs
+  (on/off switches) and filters (dials), and what the locked cabin says.
 - **Media ratings** — add albums, books, movies… with a rating and a note.
 
 ### How the login works
@@ -42,10 +48,10 @@ on the sign-in screen.
 Forgot the password? Click "Change password / new GitHub token" and paste the token
 (or generate a new one).
 
-## "Under construction" screen
+## The entrance and the "changes in progress" line
 
-Visitors see an "under construction" screen first (once per visit) with a button to look around.
-Turn it off or change the message in the editor: **Site text → Under construction page**.
+The home page opens with the zipper (once per visit; links straight to a zone skip it).
+The "changes are being made" line at the bottom is in **Site text → Under construction notice**.
 
 ## Run it on your computer (optional)
 
@@ -60,21 +66,22 @@ Then open http://localhost:4321.
 
 | What | File / folder |
 | --- | --- |
-| Site text, hobbies and tabs | `src/data/site.json` |
+| Site text, zones, tabs, filters | `src/data/site.json` |
+| The world art / camera / terminal | `src/components/world/`, `src/scripts/world.js`, `src/styles/world.css` |
 | Media ratings | `src/data/media.json` |
-| Photo stacks | `src/content/gallery/<hobby>/<tab>/<stack>/` |
+| Entries (photo stacks) | `src/content/gallery/<zone>/<tab>/<entry>/` |
 | Colors and fonts | `src/styles/global.css` |
 | Editor code | `src/admin/` |
 | Which repo the editor saves to | `src/data/repo.js` |
 
 A stack folder holds photos plus an optional `note.md` (free writing; a first line `# Title`
 and a date line like `11-30-2026` are picked up automatically) and a `photos.json` the
-editor writes (photo order + date/location). You can also drop photos — HEIC included —
+editor writes (photo order, date/location, and the filter values under `"facts"`). You can also drop photos — HEIC included —
 straight into a folder on github.com; they're converted when the site builds.
 
 ## The example content
 
-The sample stacks (`kayaking-2026-11-30`, `fall-hike-2026-10-12`, `sunday-sauce`,
+The sample entries (`fall-hike-2026-10-12`, the three Builds, `kayaking-2026-11-30`, `sunday-sauce`,
 `first-landscape`, `sunday-league`) and the "Example …" media entries are placeholders.
 Delete them from the editor once you add your own.
 

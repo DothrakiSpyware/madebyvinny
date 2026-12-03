@@ -52,18 +52,14 @@ export function SiteTextPanel({ gh, siteData, saved, notify }) {
     <section>
       <h2>Site text</h2>
       <fieldset>
-        <legend>Under construction page</legend>
+        <legend>Under construction notice</legend>
         <label class="check">
           <input
             type="checkbox"
             checked={!!s.construction?.enabled}
             onChange={(e) => set('construction', { ...s.construction, enabled: e.target.checked })}
           />
-          Show the “under construction” screen when people visit
-        </label>
-        <label>
-          Heading
-          <input value={s.construction?.title || ''} onInput={(e) => set('construction', { ...s.construction, title: e.target.value })} />
+          Show the “changes in progress” line at the bottom of the screen (and in List view)
         </label>
         <label>
           Message
@@ -76,22 +72,14 @@ export function SiteTextPanel({ gh, siteData, saved, notify }) {
       </fieldset>
 
       <fieldset>
-        <legend>Welcome</legend>
+        <legend>About me (the ABOUT.TXT file in List view)</legend>
         <label>
-          Big welcome heading
+          Heading
           <input value={s.welcome || ''} onInput={(e) => set('welcome', e.target.value)} />
         </label>
         <label>
           Intro <em>blank line = new paragraph</em>
           <textarea rows={6} value={s.intro.join('\n\n')} onInput={(e) => set('intro', e.target.value.split(/\n\s*\n/))} />
-        </label>
-        <label>
-          Sticky note (on the welcome collage)
-          <input value={s.sticky || ''} onInput={(e) => set('sticky', e.target.value)} />
-        </label>
-        <label>
-          Heading above your hobbies
-          <input value={s.thingsHeading || ''} onInput={(e) => set('thingsHeading', e.target.value)} />
         </label>
         <label>
           Tagline <em>used for link previews / search results</em>
@@ -100,7 +88,7 @@ export function SiteTextPanel({ gh, siteData, saved, notify }) {
       </fieldset>
 
       <fieldset>
-        <legend>About me</legend>
+        <legend>About me — sections</legend>
         {s.about.map((a, i) => (
           <div class="card-edit">
             <div class="row between">
@@ -180,10 +168,29 @@ export function SiteTextPanel({ gh, siteData, saved, notify }) {
 
 const RESERVED = ['admin', '_astro', 'resume', 'about'];
 
+// Things in the landscape a hobby can live at (the cabin is always "under construction")
+const OBJECTS = [
+  ['', 'Not on the map (List view only)'],
+  ['mountains', 'Mountains'],
+  ['dock', 'Dock & kayak'],
+  ['workbench', 'Workbench & CRT'],
+  ['easel', 'Easel'],
+  ['grill', 'Grill'],
+  ['radio', 'Radio'],
+];
+const filtersText = (c) => (c.filters || []).map((f) => f.label).join(', ');
+const parseFilters = (t) =>
+  t
+    .split(',')
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((label) => ({ key: slugify(label), label }));
+
 export function HobbiesPanel({ gh, siteData, tree, saved, notify }) {
   const [cats, setCats] = useState(() => clone(siteData.categories));
+  const [cabin, setCabin] = useState(siteData.world?.cabinMessage || '');
   const [busy, setBusy] = useState(false);
-  const dirty = JSON.stringify(cats) !== JSON.stringify(siteData.categories);
+  const dirty = JSON.stringify(cats) !== JSON.stringify(siteData.categories) || cabin !== (siteData.world?.cabinMessage || '');
 
   const photosIn = (prefix) => [...tree.files.keys()].filter((p) => p.startsWith(`src/content/gallery/${prefix}/`)).length;
 
@@ -205,7 +212,7 @@ export function HobbiesPanel({ gh, siteData, tree, saved, notify }) {
     const name = prompt('Name of the new hobby?');
     if (!name) return;
     const type = confirm('Is this a PHOTOS hobby?\n\nOK = photo stacks\nCancel = ratings list (like Media)') ? 'photos' : 'media';
-    setCats((cs) => [...cs, { slug: uniq(slugify(name), cs.map((c) => c.slug)), name, type, blurb: '', accent: '#3f7d5a', subs: [] }]);
+    setCats((cs) => [...cs, { slug: uniq(slugify(name), cs.map((c) => c.slug)), name, type, blurb: '', accent: '#7dfc9a', object: '', status: 'soon', subs: [], filters: [] }]);
   };
   const removeCat = (i) => {
     const c = cats[i];
@@ -231,7 +238,13 @@ export function HobbiesPanel({ gh, siteData, tree, saved, notify }) {
   const save = async () => {
     setBusy(true);
     try {
-      const sha = await gh.commit([saveSiteJson({ ...siteData, categories: cats })], 'Update hobbies & tabs');
+      const taken = cats.filter((c) => c.object).map((c) => c.object);
+      const dup = taken.find((o, i) => taken.indexOf(o) !== i);
+      if (dup) throw new Error(`Two hobbies are both at the ${OBJECTS.find((o) => o[0] === dup)[1]}. Pick a different spot for one.`);
+      const sha = await gh.commit(
+        [saveSiteJson({ ...siteData, categories: cats, world: { ...siteData.world, cabinMessage: cabin } })],
+        'Update world zones',
+      );
       await saved(sha, 'Hobbies saved!');
     } catch (e) {
       notify(e.message, 'bad');
@@ -243,12 +256,22 @@ export function HobbiesPanel({ gh, siteData, tree, saved, notify }) {
   return (
     <section>
       <div class="row between">
-        <h2>Hobbies & tabs</h2>
+        <h2>World & zones</h2>
         <button class="btn ghost" onClick={addCat}>
           + Add hobby
         </button>
       </div>
-      <p class="muted">These are the menu items across the top of the site, and the tabs inside each one.</p>
+      <p class="muted">
+        Each hobby lives at a spot in the landscape. <strong>Live</strong> ones can be clicked into; <strong>Coming soon</strong> ones
+        just say so. Tabs become the on/off switches, and <strong>Filters</strong> become the dials (each entry gets a box for each one).
+      </p>
+      <fieldset>
+        <legend>The cabin (always locked)</legend>
+        <label>
+          What it says when someone tries to go in
+          <input value={cabin} onInput={(e) => setCabin(e.target.value)} placeholder="Still building…" />
+        </label>
+      </fieldset>
       {cats.map((c, i) => (
         <fieldset class="hobby" style={`--c:${c.accent}`}>
           <div class="row between">
@@ -277,9 +300,33 @@ export function HobbiesPanel({ gh, siteData, tree, saved, notify }) {
               <input value={c.blurb} onInput={(e) => upd(i, { blurb: e.target.value })} />
             </label>
           </div>
-          <label class="inline">
-            Color <input type="color" value={c.accent} onInput={(e) => upd(i, { accent: e.target.value })} />
-          </label>
+          <div class="grid3">
+            <label>
+              Where in the world
+              <select value={c.object || ''} onChange={(e) => upd(i, { object: e.target.value })}>
+                {OBJECTS.map(([v, l]) => (
+                  <option value={v}>{l}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Status
+              <select value={c.status || 'live'} onChange={(e) => upd(i, { status: e.target.value })}>
+                <option value="live">Live</option>
+                <option value="soon">Coming soon</option>
+              </select>
+            </label>
+            {c.type === 'photos' && (
+              <label>
+                Filters <em>comma-separated</em>
+                <input
+                  defaultValue={filtersText(c)}
+                  placeholder="e.g. State, Difficulty"
+                  onChange={(e) => upd(i, { filters: parseFilters(e.target.value) })}
+                />
+              </label>
+            )}
+          </div>
           <div class="subs">
             <span class="muted">Tabs:</span>
             {c.subs.length === 0 && <span class="muted">none</span>}

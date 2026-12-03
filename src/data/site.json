@@ -35,40 +35,124 @@
     "construction": {
       "enabled": true,
       "title": "Under construction",
-      "message": "Changes are currently being made as of 12/01/2026. Feel free to look around — some things might move while I work."
+      "message": "Changes are currently being made as of 12/01/2026."
     }
   },
   "categories": [
     {
-      "slug": "outdoors",
-      "name": "Outdoors",
+      "slug": "hikes",
+      "name": "Hikes & Climbs",
       "type": "photos",
-      "blurb": "Trails, water, and long runs.",
-      "accent": "#3f7d5a",
+      "object": "mountains",
+      "status": "live",
+      "blurb": "Trails, ridgelines and summits.",
+      "accent": "#d9a441",
       "subs": [
         {
           "slug": "hiking",
           "name": "Hiking"
         },
         {
-          "slug": "kayaking",
-          "name": "Kayaking"
+          "slug": "climbing",
+          "name": "Climbing"
+        }
+      ],
+      "filters": [
+        {
+          "key": "state",
+          "label": "State"
         },
         {
-          "slug": "running",
-          "name": "Running"
+          "key": "difficulty",
+          "label": "Difficulty"
         },
         {
-          "slug": "general",
-          "name": "General"
+          "key": "distance",
+          "label": "Distance"
         }
       ]
     },
     {
-      "slug": "food",
-      "name": "Food",
+      "slug": "paddles",
+      "name": "Paddles",
       "type": "photos",
-      "blurb": "What I cook, and where I eat.",
+      "object": "dock",
+      "status": "soon",
+      "blurb": "Kayaking on Long Island Sound.",
+      "accent": "#4f8a8b",
+      "subs": [],
+      "filters": [
+        {
+          "key": "water",
+          "label": "Water"
+        },
+        {
+          "key": "distance",
+          "label": "Distance"
+        }
+      ]
+    },
+    {
+      "slug": "builds",
+      "name": "Builds",
+      "type": "photos",
+      "object": "workbench",
+      "status": "live",
+      "blurb": "Software and electronics I've made.",
+      "accent": "#7dfc9a",
+      "subs": [
+        {
+          "slug": "software",
+          "name": "Software"
+        },
+        {
+          "slug": "hardware",
+          "name": "Hardware"
+        }
+      ],
+      "filters": [
+        {
+          "key": "stack",
+          "label": "Stack"
+        },
+        {
+          "key": "status",
+          "label": "Status"
+        }
+      ]
+    },
+    {
+      "slug": "art",
+      "name": "Art",
+      "type": "photos",
+      "object": "easel",
+      "status": "live",
+      "blurb": "Oil paintings and other experiments.",
+      "accent": "#c2475a",
+      "subs": [
+        {
+          "slug": "oil-painting",
+          "name": "Oil painting"
+        },
+        {
+          "slug": "other",
+          "name": "Other"
+        }
+      ],
+      "filters": [
+        {
+          "key": "medium",
+          "label": "Medium"
+        }
+      ]
+    },
+    {
+      "slug": "cooking",
+      "name": "Cooking",
+      "type": "photos",
+      "object": "grill",
+      "status": "soon",
+      "blurb": "Menus and recipes.",
       "accent": "#e07a3f",
       "subs": [
         {
@@ -77,16 +161,28 @@
         },
         {
           "slug": "eating-out",
-          "name": "Eating Out"
+          "name": "Eating out"
+        }
+      ],
+      "filters": [
+        {
+          "key": "course",
+          "label": "Course"
+        },
+        {
+          "key": "occasion",
+          "label": "Occasion"
         }
       ]
     },
     {
-      "slug": "media",
-      "name": "Media",
+      "slug": "music",
+      "name": "Music & Media",
       "type": "media",
-      "blurb": "Things I’ve listened to, read and watched — rated.",
-      "accent": "#6a5acd",
+      "object": "radio",
+      "status": "soon",
+      "blurb": "Albums, playlists, books and films — rated.",
+      "accent": "#e2b04a",
       "subs": [
         {
           "slug": "albums",
@@ -112,32 +208,22 @@
           "slug": "tv",
           "name": "TV"
         }
-      ]
-    },
-    {
-      "slug": "art",
-      "name": "Art",
-      "type": "photos",
-      "blurb": "Oil paintings and other experiments.",
-      "accent": "#c2475a",
-      "subs": [
-        {
-          "slug": "oil-painting",
-          "name": "Oil Painting"
-        },
-        {
-          "slug": "other",
-          "name": "Other"
-        }
-      ]
+      ],
+      "filters": []
     },
     {
       "slug": "soccer",
       "name": "Soccer",
       "type": "photos",
+      "object": "",
+      "status": "live",
       "blurb": "The game I grew up on.",
       "accent": "#2b6cb0",
-      "subs": []
+      "subs": [],
+      "filters": []
     }
-  ]
+  ],
+  "world": {
+    "cabinMessage": "Still building… check back soon."
+  }
 }

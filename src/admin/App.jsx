@@ -185,7 +185,7 @@ function Login({ onToken, siteUrl, expired }) {
 const TABS = [
   ['photos', 'Photos'],
   ['text', 'Site text'],
-  ['hobbies', 'Hobbies & tabs'],
+  ['hobbies', 'World & zones'],
   ['media', 'Media ratings'],
 ];
 
