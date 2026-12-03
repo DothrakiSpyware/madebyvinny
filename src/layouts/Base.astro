@@ -9,8 +9,10 @@ interface Props {
   description?: string;
   accent?: string;
   theme?: 'art';
+  /** Full-screen page: no header or footer (the explore home page) */
+  bare?: boolean;
 }
-const { title, description = site.tagline, accent, theme } = Astro.props;
+const { title, description = site.tagline, accent, theme, bare } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const path = Astro.url.pathname;
 ---
@@ -32,7 +34,7 @@ const path = Astro.url.pathname;
       rel="stylesheet"
     />
   </head>
-  <body class:list={[theme && `theme-${theme}`]} style={accent ? `--accent:${accent}` : undefined}>
+  <body class:list={[theme && `theme-${theme}`, bare && 'bare']} style={accent ? `--accent:${accent}` : undefined}>
     {
       theme === 'art' && (
         <svg class="topo-bg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -43,6 +45,7 @@ const path = Astro.url.pathname;
       )
     }
     <Construction />
+    {!bare && (
     <header class="site-header" data-header>
       <div class="wrap bar">
         <a href={u('/')} class="logo">MADE BY <span>VINNY</span></a>
@@ -66,15 +69,17 @@ const path = Astro.url.pathname;
               </div>
             ))
           }
-          <a href={u('/#about')} class="nav-about">About</a>
+          <a href={u('/about/')} class="nav-about">About</a>
         </nav>
       </div>
     </header>
+    )}
 
     <main>
       <slot />
     </main>
 
+    {!bare && (
     <footer class="site-footer">
       <div class="wrap foot">
         <p class="foot-big">Made by Vinny.</p>
@@ -88,6 +93,7 @@ const path = Astro.url.pathname;
         <p class="foot-small">© {new Date().getFullYear()} {site.owner} · a digital scrapbook</p>
       </div>
     </footer>
+    )}
 
     <script>
       // Header gets a solid bar once you scroll

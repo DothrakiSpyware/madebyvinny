@@ -1,0 +1,456 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import StackGrid from '../components/StackGrid.astro';
+import { site, categories } from '../data/site.js';
+import { getAllStacks } from '../lib/gallery.js';
+import { u } from '../lib/url.js';
+
+const stacks = await getAllStacks();
+const recent = stacks.slice(0, 3);
+const coverFor = (slug) => stacks.find((s) => s.category === slug)?.cover?.img;
+
+// Collage on the welcome page: covers from the latest few stacks
+const collage = stacks.slice(0, 2).map((s) => ({ img: s.cover.img, caption: [s.title, s.dateLabel].filter(Boolean).join(' · ') }));
+const year = new Date().getFullYear();
+const tilt = [-2.5, 1.8, -1.2, 2.4, -1.8, 1.2];
+---
+
+<Base title="About">
+  <!-- WELCOME -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <span class="label drop" style="--i:0">Made by Vinny · Vol. 01</span>
+      <h1 class="drop" style="--i:1">{site.welcome}</h1>
+      <div class="intro drop" style="--i:2">
+        {site.intro.map((p) => <p>{p}</p>)}
+      </div>
+      <a href="#about" class="flip drop" style="--i:3">More about me ↓</a>
+    </div>
+
+    <div class="collage" aria-hidden="true">
+      {
+        collage[0] && (
+          <figure class="print c1 drop" style="--i:2" data-speed="0.06">
+            <span class="tape" />
+            <Image src={collage[0].img} alt="" width={700} quality={75} loading="eager" />
+            <figcaption>{collage[0].caption}</figcaption>
+          </figure>
+        )
+      }
+      {
+        collage[1] && (
+          <figure class="print c2 drop" style="--i:3" data-speed="-0.05">
+            <span class="tape corner-l" />
+            <span class="tape corner-r" />
+            <Image src={collage[1].img} alt="" width={500} quality={75} loading="eager" />
+            <figcaption>{collage[1].caption}</figcaption>
+          </figure>
+        )
+      }
+      <div class="note c3 drop" style="--i:4" data-speed="0.12">
+        <span class="tape" style="--tr:4deg" />
+        {site.sticky}
+      </div>
+      <div class="stamp c4 drop" style="--i:5" data-speed="-0.1">
+        <span>Est.</span>
+        <strong>{year}</strong>
+        <span>{site.owner}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- THINGS I LIKE -->
+  <section id="things" class="things wrap">
+    <div class="sec-head">
+      <span class="label">Contents</span>
+      <h2 class="reveal">{site.thingsHeading}</h2>
+    </div>
+    <div class="board">
+      {
+        categories.map((c, i) => {
+          const cover = coverFor(c.slug);
+          return (
+            <a
+              href={u(`/${c.slug}/`)}
+              class="piece reveal"
+              style={`--c:${c.accent}; --rot:${tilt[i % tilt.length]}deg; --rot-from:${tilt[i % tilt.length] * 3}deg; --d:${(i % 3) * 90}ms`}
+            >
+              <span class="piece-tab">
+                {String(i + 1).padStart(2, '0')} — {c.name}
+              </span>
+              <div class="print piece-photo">
+                <span class="tape" style={`--tr:${i % 2 ? 3 : -4}deg`} />
+                {cover ? (
+                  <Image src={cover} alt="" width={600} quality={72} />
+                ) : (
+                  <div class="swatch">
+                    <span>{c.name}</span>
+                  </div>
+                )}
+              </div>
+              <div class="piece-body">
+                <h3>{c.name}</h3>
+                <p>{c.blurb}</p>
+                {c.subs.length > 0 && (
+                  <ul class="tags">
+                    {c.subs.map((s) => (
+                      <li>{s.name}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about wrap">
+    <div class="sec-head">
+      <span class="label">About</span>
+      <h2 class="reveal">A bit more about me.</h2>
+    </div>
+    <div class="cards">
+      {
+        site.about.map((a, i) => (
+          <div class="index-card reveal" style={`--rot:${tilt[(i + 2) % tilt.length] * 0.6}deg; --d:${i * 110}ms`}>
+            <span class="tape" style={`--tr:${i % 2 ? 5 : -3}deg`} />
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- LATEST -->
+  <section class="latest wrap">
+    <div class="sec-head">
+      <span class="label">Latest pages</span>
+      <h2 class="reveal">Recently added.</h2>
+    </div>
+    <StackGrid stacks={recent} />
+  </section>
+</Base>
+
+<style>
+  /* Pieces "drop" onto the page when it loads */
+  .drop {
+    opacity: 0;
+    animation: drop 0.7s cubic-bezier(0.2, 0.8, 0.25, 1.15) forwards;
+    animation-delay: calc(var(--i) * 110ms + 100ms);
+  }
+  @keyframes drop {
+    from {
+      opacity: 0;
+      scale: 1.08;
+      translate: 0 -14px;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .drop {
+      opacity: 1;
+    }
+  }
+
+  /* WELCOME */
+  .hero {
+    min-height: 100svh;
+    padding-top: calc(var(--header-h) + 3rem);
+    padding-bottom: 3rem;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(3.2rem, 7.5vw, 6.8rem);
+    margin: 1.2rem 0 1.4rem;
+    max-width: 9ch;
+  }
+  .intro p {
+    font-size: 1.15rem;
+    max-width: 46ch;
+    margin: 0 0 0.8rem;
+    color: var(--ink-soft);
+  }
+  .intro p:first-child {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .flip {
+    display: inline-block;
+    margin-top: 1.4rem;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.85rem;
+    text-decoration: none;
+    border: 2px solid var(--line);
+    background: var(--card);
+    padding: 0.7rem 1.1rem;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: 0.15s;
+  }
+  .flip:hover {
+    translate: 2px 2px;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .collage {
+    position: relative;
+    height: min(78vh, 620px);
+  }
+  .collage > * {
+    position: absolute;
+    margin: 0;
+  }
+  .print figcaption {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .c1 {
+    width: 68%;
+    aspect-ratio: 4 / 4.4;
+    top: 2%;
+    left: 4%;
+    rotate: -3deg;
+    z-index: 1;
+  }
+  .c2 {
+    width: 52%;
+    aspect-ratio: 1 / 1.05;
+    bottom: 4%;
+    right: 0;
+    rotate: 4deg;
+    z-index: 2;
+  }
+  .note {
+    background: var(--note);
+    width: 44%;
+    min-height: 150px;
+    padding: 1.6rem 1.1rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    box-shadow: var(--shadow-soft);
+  }
+  .c3 {
+    top: 8%;
+    right: 0;
+    rotate: 5deg;
+    z-index: 3;
+  }
+  .stamp {
+    display: grid;
+    place-items: center;
+    text-align: center;
+    width: 128px;
+    height: 128px;
+    border: 3px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    padding: 0.8rem 0;
+    background: rgba(255, 255, 255, 0.35);
+  }
+  .stamp strong {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .c4 {
+    bottom: 6%;
+    left: 6%;
+    rotate: -8deg;
+    z-index: 3;
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      min-height: auto;
+    }
+    .collage {
+      height: 440px;
+      margin-top: 2.5rem;
+    }
+    .c1 {
+      width: 64%;
+    }
+    .c2 {
+      width: 50%;
+    }
+    .note {
+      width: 46%;
+      min-height: 120px;
+      font-size: 0.8rem;
+    }
+    .stamp {
+      width: 100px;
+      height: 100px;
+    }
+    .stamp strong {
+      font-size: 1.6rem;
+    }
+  }
+
+  /* Section headings */
+  .sec-head {
+    border-top: 2px solid var(--line);
+    padding-top: 1rem;
+    margin-bottom: 3rem;
+  }
+  .sec-head h2 {
+    font-size: clamp(2.2rem, 5.5vw, 4.4rem);
+    margin: 1rem 0 0;
+    max-width: 18ch;
+  }
+  .things,
+  .about,
+  .latest {
+    padding-top: 5rem;
+  }
+
+  /* THINGS I LIKE — pieces stuck on a board */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 3.5rem 2.5rem;
+  }
+  .piece {
+    display: block;
+    text-decoration: none;
+    position: relative;
+    rotate: var(--rot);
+    transition:
+      rotate 0.35s ease,
+      translate 0.35s ease;
+  }
+  .board .piece:nth-child(3n + 2) {
+    margin-top: 3rem;
+  }
+  .piece:hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+  }
+  .piece-tab {
+    display: inline-block;
+    background: var(--c);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.7rem;
+    margin-left: 12px;
+  }
+  .piece-photo {
+    aspect-ratio: 4 / 3.3;
+    padding-bottom: 10px;
+  }
+  .swatch {
+    height: 100%;
+    background: var(--c);
+    background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.14) 0 2px, transparent 2px 26px);
+    display: grid;
+    place-items: end start;
+    padding: 1rem;
+  }
+  .swatch span {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+    color: #fff;
+    font-size: 2.6rem;
+    line-height: 1;
+  }
+  .piece-body {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-top: 0;
+    padding: 1rem 1.1rem 1.1rem;
+    position: relative;
+  }
+  .piece-body::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: var(--c);
+  }
+  .piece-body h3 {
+    font-size: 1.9rem;
+    margin: 0.4rem 0 0.25rem;
+  }
+  .piece-body p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+  .tags {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+  .tags li {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border: 1.5px solid var(--line);
+    padding: 0.15rem 0.45rem;
+  }
+
+  /* ABOUT — index cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem 2rem;
+  }
+  .index-card {
+    position: relative;
+    rotate: var(--rot);
+    background: #fff;
+    padding: 1.4rem 1.4rem 1.6rem;
+    box-shadow: var(--shadow-soft);
+    min-height: 220px;
+  }
+  .index-card h3 {
+    font-size: 1.35rem;
+    margin: 0 -1.4rem 0.5rem;
+    padding: 0 1.4rem 0.7rem;
+    line-height: 1.1;
+    border-bottom: 2px solid rgba(214, 72, 72, 0.55);
+  }
+  /* ruled lines that sit right under each line of text */
+  .index-card p {
+    margin: 0 -1.4rem;
+    padding: 0 1.4rem;
+    line-height: 28px;
+    background-image: repeating-linear-gradient(transparent 0 27px, rgba(70, 120, 190, 0.25) 27px 28px);
+    min-height: 112px;
+  }
+</style>

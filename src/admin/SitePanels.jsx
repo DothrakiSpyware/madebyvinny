@@ -178,7 +178,7 @@ export function SiteTextPanel({ gh, siteData, saved, notify }) {
 
 /* ───────────────────────── Hobbies & tabs ───────────────────────── */
 
-const RESERVED = ['admin', '_astro', 'resume'];
+const RESERVED = ['admin', '_astro', 'resume', 'about'];
 
 export function HobbiesPanel({ gh, siteData, tree, saved, notify }) {
   const [cats, setCats] = useState(() => clone(siteData.categories));
