@@ -52,6 +52,30 @@ export function SiteTextPanel({ gh, siteData, saved, notify }) {
     <section>
       <h2>Site text</h2>
       <fieldset>
+        <legend>Under construction page</legend>
+        <label class="check">
+          <input
+            type="checkbox"
+            checked={!!s.construction?.enabled}
+            onChange={(e) => set('construction', { ...s.construction, enabled: e.target.checked })}
+          />
+          Show the “under construction” screen when people visit
+        </label>
+        <label>
+          Heading
+          <input value={s.construction?.title || ''} onInput={(e) => set('construction', { ...s.construction, title: e.target.value })} />
+        </label>
+        <label>
+          Message
+          <textarea
+            rows={3}
+            value={s.construction?.message || ''}
+            onInput={(e) => set('construction', { ...s.construction, message: e.target.value })}
+          />
+        </label>
+      </fieldset>
+
+      <fieldset>
         <legend>Welcome</legend>
         <label>
           Big welcome heading

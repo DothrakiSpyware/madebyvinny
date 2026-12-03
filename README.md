@@ -19,10 +19,14 @@ Go to **yoursite.com/admin** to:
 
 ### How the login works
 
-There's no server, so the editor saves straight to this GitHub repo using a **GitHub token**
-that only you have. The first time on a device you paste the token and pick a password;
-the token is stored on that device, encrypted with the password. After that you just
-type the password. Anyone else who opens `/admin` can't do anything without your token.
+There's no server, so the editor saves straight to this GitHub repo using a **GitHub token**.
+You paste the token **once**, pick a password, and the token is stored on the site encrypted
+with that password (`public/editor-key.json`). After that, **any device just needs the password**,
+and each device stays signed in until you press **Lock**. Use a password you don't use anywhere
+else; anyone who knew it could edit the site.
+
+To change the password, or when the token expires, click "Change password / new GitHub token"
+on the sign-in screen.
 
 **Make the token** (once):
 
@@ -35,8 +39,13 @@ type the password. Anyone else who opens `/admin` can't do anything without your
    - **Actions: Read-only** (optional — lets the editor show "Publishing… / Live ✓")
 5. Generate, copy it, paste it into `/admin`. Don't share it or put it anywhere else.
 
-Lost the password? Click "Forgot password" on the login screen and paste the token again
+Forgot the password? Click "Change password / new GitHub token" and paste the token
 (or generate a new one).
+
+## "Under construction" screen
+
+Visitors see an "under construction" screen first (once per visit) with a button to look around.
+Turn it off or change the message in the editor: **Site text → Under construction page**.
 
 ## Run it on your computer (optional)
 

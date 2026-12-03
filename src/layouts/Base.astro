@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { site, categories } from '../data/site.js';
 import { u } from '../lib/url.js';
+import Construction from '../components/Construction.astro';
 
 interface Props {
   title?: string;
@@ -41,6 +42,7 @@ const path = Astro.url.pathname;
         </svg>
       )
     }
+    <Construction />
     <header class="site-header" data-header>
       <div class="wrap bar">
         <a href={u('/')} class="logo">MADE BY <span>VINNY</span></a>

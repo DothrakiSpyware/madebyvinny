@@ -31,7 +31,12 @@
       "github": "",
       "resume": ""
     },
-    "showPhotoLocations": true
+    "showPhotoLocations": true,
+    "construction": {
+      "enabled": true,
+      "title": "Under construction",
+      "message": "Changes are currently being made as of 12/01/2026. Feel free to look around — some things might move while I work."
+    }
   },
   "categories": [
     {
