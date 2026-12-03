@@ -108,8 +108,11 @@ function Login({ onToken, siteUrl, expired }) {
       if (pw.length < 8) throw new Error('Pick a password with at least 8 characters.');
       if (pw !== pw2) throw new Error('Passwords don’t match.');
       const t = token.trim();
-      const client = await onToken(t); // checks the token works first
+      // Save the password first; only sign in once that worked (so a token that can't write fails here)
+      const client = new GitHub(t);
+      await client.check();
       await client.commit([await keyFileChange(t, pw)], 'Editor: set password');
+      await onToken(t);
       clearOldVault();
     } catch (e2) {
       setErr(explain(e2));

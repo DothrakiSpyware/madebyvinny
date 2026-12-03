@@ -29,7 +29,11 @@ export class GitHub {
       try {
         msg += ' ' + (await res.json()).message;
       } catch {}
-      const err = new Error(`GitHub: ${msg}`);
+      const err = new Error(
+        res.status === 403 && /not accessible by (personal access|integration)/i.test(msg)
+          ? 'Your GitHub token isn’t allowed to save to madebyvinny. On GitHub, edit the token: Repository access → include madebyvinny, and Permissions → Contents → Read and write. Then try again (no need to paste it again).'
+          : `GitHub: ${msg}`,
+      );
       err.status = res.status;
       throw err;
     }
