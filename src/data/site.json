@@ -45,7 +45,7 @@
       "name": "Hikes & Climbs",
       "type": "photos",
       "object": "mountains",
-      "status": "live",
+      "status": "soon",
       "blurb": "Trails, ridgelines and summits.",
       "accent": "#d9a441",
       "subs": [
@@ -79,7 +79,7 @@
       "type": "photos",
       "object": "dock",
       "status": "soon",
-      "blurb": "Kayaking on Long Island Sound.",
+      "blurb": "Kayaking",
       "accent": "#4f8a8b",
       "subs": [],
       "filters": [
@@ -98,8 +98,8 @@
       "name": "Builds",
       "type": "photos",
       "object": "workbench",
-      "status": "live",
-      "blurb": "Software and electronics I've made.",
+      "status": "soon",
+      "blurb": "Software",
       "accent": "#7dfc9a",
       "subs": [
         {
