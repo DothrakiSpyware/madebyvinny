@@ -19,6 +19,7 @@ export function getMedia() {
       for (let n = 2; used.has(slug); n++) slug = `${slugify(it.title)}-${n}`;
       used.add(slug);
       const date = parseLooseDate(it.date);
+      const released = parseLooseDate(it.released) || (/^\d{4}$/.test(String(it.released || '').trim()) ? new Date(Date.UTC(+it.released, 0, 1, 12)) : null);
       const tracks = (it.tracks || []).map((t) => ({ ...t, rating: score(t.rating) }));
       return {
         ...it,
@@ -29,6 +30,8 @@ export function getMedia() {
         noteHtml: it.note ? marked.parseInline(String(it.note)) : '',
         date,
         dateLabel: formatDate(date),
+        released,
+        releasedLabel: /^\d{4}$/.test(String(it.released || '').trim()) ? String(it.released).trim() : formatDate(released),
         tracks,
         ratedTracks: tracks.filter((t) => t.rating != null).length,
       };

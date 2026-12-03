@@ -54,9 +54,9 @@ let hovered = null;
 // Screen spot where the focused object should sit (beside the terminal, or above the bottom sheet)
 const anchor = (open) => {
   if (!open) return { sx: 0.5, sy: 0.5 };
-  if (mobile()) return { sx: 0.5, sy: 0.16 };
-  const tw = Math.min(780, vw * 0.56) + 32;
-  return { sx: (vw - tw) / 2 / vw, sy: 0.5 };
+  // the terminal fills most of the screen; the object sits centred behind the glass
+  if (mobile()) return { sx: 0.5, sy: 0.06 };
+  return { sx: 0.5, sy: 0.5 };
 };
 const targetFor = (r) => {
   const z = zoneOf(r);
@@ -309,31 +309,68 @@ addEventListener('resize', () => {
 // tap on empty ground clears the highlight
 world.addEventListener('click', (e) => !e.target.closest('.zone') && setHover(null));
 
-/* ───────────── filters (toggle switches + dials) ───────────── */
-for (const box of $$('[data-filters]')) {
+/* ───────────── browse: type tabs + sort + artist + dials ───────────── */
+for (const box of $$('[data-browse]')) {
   const panel = box.closest('.panel');
-  const rows = $$('[data-entries] > li', panel);
+  const list = $('[data-rows]', panel);
+  const rows = $$(':scope > li', list);
   const none = $('[data-none]', panel);
+  const count = $('[data-count]', box);
+  const sortSel = $('[data-sort]', box);
+  const artistSel = $('[data-artist]', box);
+  let tab = box.dataset.defaultTab || '';
   const dials = $$('[data-dial]', box).map((el) => ({ el, key: el.dataset.dial, values: JSON.parse(el.dataset.values), i: -1 }));
+  const n = (li, k) => parseFloat(li.dataset[k]);
+  const desc = (k) => (a, b) => (isNaN(n(b, k)) ? -1 : isNaN(n(a, k)) ? 1 : n(b, k) - n(a, k));
+  const asc = (k) => (a, b) => (isNaN(n(a, k)) ? 1 : isNaN(n(b, k)) ? -1 : n(a, k) - n(b, k));
+  const txt = (k) => (a, b) => (a.dataset[k] || '￿').localeCompare(b.dataset[k] || '￿', undefined, { sensitivity: 'base' });
+  const SORTS = {
+    date: desc('date'),
+    'date-asc': asc('date'),
+    released: desc('released'),
+    rating: desc('rating'),
+    by: (a, b) => txt('by')(a, b) || txt('title')(a, b),
+    title: txt('title'),
+  };
+  const inTab = (li) => !tab || li.dataset.tab === tab;
+  const fillArtists = () => {
+    if (!artistSel) return;
+    const keep = artistSel.value;
+    const names = [...new Set(rows.filter(inTab).map((li) => li.dataset.by).filter(Boolean))].sort((a, b) =>
+      a.localeCompare(b, undefined, { sensitivity: 'base' }),
+    );
+    artistSel.replaceChildren(new Option(`All artists (${names.length})`, ''), ...names.map((x) => new Option(x, x)));
+    artistSel.value = names.includes(keep) ? keep : '';
+    artistSel.closest('.pick').hidden = names.length < 2;
+  };
   const apply = () => {
-    const subs = $$('[data-sub-toggle]', box).filter((x) => x.checked).map((x) => x.value);
-    const anySubs = $$('[data-sub-toggle]', box).length > 0;
+    const who = artistSel?.value || '';
     let shown = 0;
     for (const li of rows) {
       const ok =
-        (!anySubs || !li.dataset.sub || subs.includes(li.dataset.sub)) &&
+        inTab(li) &&
+        (!who || li.dataset.by === who) &&
         dials.every(
           (d) =>
             d.i < 0 ||
-            (d.key === 'year' ? li.dataset.year : li.getAttribute(`data-f-${d.key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`)) ===
-              d.values[d.i],
+            (d.key === 'year' ? li.dataset.year : li.getAttribute(`data-f-${d.key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`)) === d.values[d.i],
         );
       li.hidden = !ok;
       shown += ok;
     }
+    list.append(...[...rows].sort(SORTS[sortSel.value] || SORTS.date));
     none.hidden = shown > 0;
+    if (count) count.textContent = `${shown} ${shown === 1 ? 'record' : 'records'}`;
   };
-  box.addEventListener('change', apply);
+  for (const t of $$('[data-tab]', box))
+    t.addEventListener('click', () => {
+      tab = t.dataset.tab;
+      $$('[data-tab]', box).forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+      fillArtists();
+      apply();
+    });
+  sortSel.addEventListener('change', apply);
+  artistSel?.addEventListener('change', apply);
   for (const d of dials)
     d.el.addEventListener('click', () => {
       d.i = d.i + 1 >= d.values.length ? -1 : d.i + 1;
@@ -343,10 +380,8 @@ for (const box of $$('[data-filters]')) {
       d.el.setAttribute('aria-label', `${d.el.querySelector('.dial-label').textContent}: ${val}`);
       apply();
     });
-}
-for (const tabs of $$('[data-media-tabs]')) {
-  const panel = tabs.closest('.panel');
-  tabs.addEventListener('change', (e) => $$('[data-media]', panel).forEach((ol) => (ol.hidden = ol.dataset.media !== e.target.value)));
+  fillArtists();
+  apply();
 }
 
 /* ───────────── photo viewer ───────────── */

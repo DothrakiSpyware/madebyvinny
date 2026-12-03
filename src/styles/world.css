@@ -917,12 +917,15 @@ body.focused .dimmer {
   z-index: 7;
   top: 4.4rem;
   bottom: 3.4rem;
+  left: 1rem;
   right: 1rem;
-  width: min(780px, 56vw);
+  max-width: 1280px;
+  margin-inline: auto;
   display: flex;
 }
 .crt-frame {
   flex: 1;
+  min-width: 0;
   display: flex;
   background: #2a2c2e;
   border: 2px solid #111;
@@ -935,11 +938,12 @@ body.focused .dimmer {
 .crt-screen {
   position: relative;
   flex: 1;
+  min-width: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: radial-gradient(ellipse at center, rgba(14, 40, 24, 0.94), rgba(4, 12, 7, 0.96));
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: radial-gradient(ellipse at center, rgba(14, 40, 24, 0.8), rgba(4, 12, 7, 0.88));
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   border-radius: 9px;
   color: var(--phos);
   padding: 1.1rem 1.3rem 1.6rem;
@@ -1534,7 +1538,8 @@ html.zip .zipper {
     right: 0.5rem;
     bottom: 0;
     width: auto;
-    height: 74svh;
+    max-width: none;
+    height: calc(100svh - 4.2rem);
   }
   .crt-frame {
     border-radius: 14px 14px 0 0;
@@ -1711,4 +1716,134 @@ html.zip .zipper {
   font-family: var(--crt);
   font-size: 1.3rem;
   line-height: 1;
+}
+
+/* ───────── browse bar: type tabs, sort, artist ───────── */
+.browse {
+  position: sticky;
+  top: -1.1rem;
+  z-index: 2;
+  margin: 1rem -1.3rem 0.8rem;
+  padding: 0.7rem 1.3rem 0.2rem;
+  background: rgba(6, 20, 11, 0.94);
+  border-bottom: 1px solid var(--phos-dim);
+}
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab {
+  flex: none;
+  font: 1.35rem/1 'VT323', monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--phos);
+  background: transparent;
+  border: 1px solid var(--phos-dim);
+  padding: 0.45rem 0.9rem 0.35rem;
+  cursor: pointer;
+}
+.tab small {
+  font-size: 0.95rem;
+  opacity: 0.65;
+  margin-left: 0.3rem;
+}
+.tab[aria-selected='true'] {
+  background: var(--phos);
+  color: #06140b;
+  text-shadow: none;
+}
+.tab:focus-visible,
+.pick select:focus-visible {
+  outline: 2px solid #ffcf70;
+  outline-offset: 2px;
+}
+.browse .t-controls {
+  margin: 0.6rem 0;
+  padding: 0;
+  border: 0;
+  gap: 0.6rem 1.2rem;
+}
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 0.8rem/1 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.95;
+}
+.pick[hidden] {
+  display: none;
+}
+.pick select {
+  font: 0.9rem 'IBM Plex Mono', monospace;
+  color: var(--phos);
+  background: #06140b;
+  border: 1px solid var(--phos-dim);
+  padding: 0.35rem 0.5rem;
+  max-width: 15rem;
+}
+.count {
+  margin-left: auto;
+  font: 1.1rem 'VT323', monospace;
+  opacity: 0.75;
+}
+.entry .m-score {
+  align-self: center;
+  white-space: nowrap;
+}
+@media (max-width: 759px) {
+  .browse {
+    top: -0.9rem;
+    margin: 0.8rem -0.9rem 0.6rem;
+    padding: 0.6rem 0.9rem 0.1rem;
+  }
+  .pick select {
+    max-width: 11rem;
+  }
+  .count {
+    margin-left: 0;
+  }
+}
+@media (max-width: 759px) {
+  .browse .t-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem 0.5rem;
+  }
+  .pick {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.68rem;
+  }
+  .pick select {
+    width: 100%;
+    max-width: none;
+    font-size: 0.85rem;
+  }
+  .browse .count {
+    grid-column: 1 / -1;
+    font-size: 0.95rem;
+  }
+  .browse .dial {
+    grid-column: span 1;
+  }
+  .album-row {
+    grid-template-columns: 48px 1fr;
+    gap: 0.2rem 0.7rem;
+  }
+  .album-row img,
+  .album-row .vinyl {
+    width: 48px;
+    height: 48px;
+    grid-row: span 2;
+  }
+  .album-row .m-score {
+    grid-column: 2;
+    justify-self: start;
+    font-size: 0.85rem;
+  }
 }

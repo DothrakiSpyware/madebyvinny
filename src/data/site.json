@@ -136,14 +136,18 @@
           "name": "Oil painting"
         },
         {
+          "slug": "acrylic",
+          "name": "Acrylic"
+        },
+        {
           "slug": "other",
           "name": "Other"
         }
       ],
       "filters": [
         {
-          "key": "medium",
-          "label": "Medium"
+          "key": "rating",
+          "label": "Rating"
         }
       ]
     },

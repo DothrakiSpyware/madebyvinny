@@ -3,7 +3,7 @@
 // The sheet link lives in src/data/site.json → site.mediaSheet (set it in the editor's
 // Media ratings tab). The sheet must be shared "Anyone with the link → Viewer".
 // It reads two tabs by name:
-//   Total  — Type | Artist / By | Title | Rating | Date | Status | Photo | Note | Link
+//   Total  — Type | Artist / By | Title | Rating | Date | Status | Photo | Note | Link (| Released, optional)
 //   Tracks — Artist | Album | # | Track | Rating | Tag | Note
 // Photo links are downloaded and resized into public/media-covers/.
 // If anything goes wrong (no internet, sheet not shared…) the existing media.json is kept.
@@ -64,7 +64,7 @@ export function build(totalRows, trackRows) {
     if (!key) continue;
     const title = r.title || (key === 'music' ? r.artist : '');
     if (!title) continue;
-    const item = clean({ title, by: key === 'music' ? undefined : r.artist, rating: num(r.rating), date: r.date, status: r.status, note: r.note, link: r.link, photo: r.photo });
+    const item = clean({ title, by: key === 'music' ? undefined : r.artist, rating: num(r.rating), date: r.date, released: r.released || r.release, status: r.status, note: r.note, link: r.link, photo: r.photo });
     if (key === 'albums') {
       const mine = tracks.filter(
         (t) => t.album && t.album.toLowerCase() === title.toLowerCase() && (!t.artist || !r.artist || t.artist.toLowerCase() === r.artist.toLowerCase()),
