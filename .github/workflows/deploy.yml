@@ -6,6 +6,9 @@ name: Publish site
 on:
   push:
     branches: [main]
+    # uploads to "Unsorted" in the editor don't change the site, so they don't rebuild it
+    paths-ignore:
+      - 'src/content/inbox/**'
   workflow_dispatch:
   schedule:
     - cron: '23 */6 * * *'
@@ -31,6 +34,12 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      # keep resized photos between builds, so only new photos get processed
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: astro-images-${{ github.run_id }}
+          restore-keys: astro-images-
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}

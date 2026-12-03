@@ -12,6 +12,7 @@ import {
 } from './vault.js';
 import { repo } from '../data/repo.js';
 import PhotosPanel from './PhotosPanel.jsx';
+import InboxPanel, { inboxPhotos } from './InboxPanel.jsx';
 import { SiteTextPanel, HobbiesPanel } from './SitePanels.jsx';
 import MediaPanel from './MediaPanel.jsx';
 
@@ -186,7 +187,8 @@ function Login({ onToken, siteUrl, expired }) {
 /* ───────────────────────── Editor shell ───────────────────────── */
 
 const TABS = [
-  ['photos', 'Photos'],
+  ['inbox', 'Unsorted'],
+  ['photos', 'Photo stacks'],
   ['text', 'Site text'],
   ['hobbies', 'World & zones'],
   ['media', 'Media ratings'],
@@ -261,6 +263,7 @@ function Editor({ gh, siteUrl, onLock }) {
         {TABS.map(([k, label]) => (
           <button class={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
             {label}
+            {k === 'inbox' && tree && inboxPhotos(tree).length > 0 && <small class="count-pill">{inboxPhotos(tree).length}</small>}
           </button>
         ))}
       </nav>
@@ -268,6 +271,8 @@ function Editor({ gh, siteUrl, onLock }) {
         {err && <p class="error">{err}</p>}
         {!tree || !siteData ? (
           <p class="muted">Loading…</p>
+        ) : tab === 'inbox' ? (
+          <InboxPanel {...ctx} />
         ) : tab === 'photos' ? (
           <PhotosPanel {...ctx} />
         ) : tab === 'text' ? (

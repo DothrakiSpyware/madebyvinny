@@ -29,12 +29,20 @@ export class GitHub {
       try {
         msg += ' ' + (await res.json()).message;
       } catch {}
+      const limited = (res.status === 403 || res.status === 429) && /rate limit/i.test(msg);
       const err = new Error(
-        res.status === 403 && /not accessible by (personal access|integration)/i.test(msg)
+        limited
+          ? 'GitHub asked us to slow down.'
+          : res.status === 403 && /not accessible by (personal access|integration)/i.test(msg)
           ? 'Your GitHub token isn’t allowed to save to madebyvinny. On GitHub, edit the token: Repository access → include madebyvinny, and Permissions → Contents → Read and write. Then try again (no need to paste it again).'
           : `GitHub: ${msg}`,
       );
       err.status = res.status;
+      if (limited) {
+        err.rateLimited = true;
+        const reset = +res.headers.get('x-ratelimit-reset');
+        err.wait = +res.headers.get('retry-after') || (reset ? Math.max(5, reset - Date.now() / 1000) : 60);
+      }
       throw err;
     }
     if (raw) return res;
@@ -93,8 +101,10 @@ export class GitHub {
    * Commit a set of changes in one go.
    * change = { path, text } | { path, base64 } | { path, sha } (reuse existing blob) | { path, remove: true }
    */
-  async commit(changes, message, onProgress = () => {}) {
-    // Upload binary files first (a few at a time).
+  async commit(changes, message, onProgress = () => {}, { paced = false } = {}) {
+    // Upload binary files first (a few at a time). GitHub allows ~80 uploads a minute and
+    // ~500 an hour; "paced" keeps big batches under that, and if GitHub still says
+    // "slow down" we wait the time it asks for and carry on.
     const entries = [];
     const uploads = changes.filter((c) => c.base64);
     let done = 0;
@@ -102,9 +112,22 @@ export class GitHub {
     const worker = async () => {
       while (queue.length) {
         const c = queue.shift();
-        const b = await this.req('/git/blobs', { method: 'POST', body: { content: c.base64, encoding: 'base64' } });
-        c.sha = b.sha;
+        const started = Date.now();
+        for (;;) {
+          try {
+            const b = await this.req('/git/blobs', { method: 'POST', body: { content: c.base64, encoding: 'base64' } });
+            c.sha = b.sha;
+            break;
+          } catch (e) {
+            if (!e.rateLimited) throw e;
+            for (let s = Math.ceil(e.wait); s > 0; s--) {
+              onProgress(done, uploads.length, `GitHub asked for a breather. Carrying on in ${s > 90 ? `${Math.ceil(s / 60)} min` : `${s}s`}…`);
+              await new Promise((r) => setTimeout(r, 1000));
+            }
+          }
+        }
         onProgress(++done, uploads.length);
+        if (paced) await new Promise((r) => setTimeout(r, Math.max(0, 3000 - (Date.now() - started))));
       }
     };
     await Promise.all([worker(), worker(), worker()]);
@@ -129,6 +152,11 @@ export class GitHub {
       } catch (e) {
         // Someone else (or another tab) saved at the same moment — retry on top of it.
         if (attempt < 2 && (e.status === 409 || e.status === 422)) continue;
+        if (e.rateLimited && attempt < 6) {
+          onProgress(done, uploads.length, 'GitHub asked for a breather. Finishing this batch shortly…');
+          await new Promise((r) => setTimeout(r, Math.ceil(e.wait) * 1000));
+          continue;
+        }
         throw e;
       }
     }

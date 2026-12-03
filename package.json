@@ -8,6 +8,7 @@
     "dev": "astro dev",
     "prebuild": "node scripts/convert-heic.mjs && node scripts/sync-media.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/prune-originals.mjs",
     "preview": "astro preview",
     "sync-media": "node scripts/sync-media.mjs"
   },

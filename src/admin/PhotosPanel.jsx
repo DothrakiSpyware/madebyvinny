@@ -7,7 +7,7 @@ const IMG = /\.(jpe?g|png|webp|avif|gif|heic|heif)$/i;
 const WEB_IMG = /\.(jpe?g|png|webp|avif|gif)$/i;
 
 /** Group repo files into stacks: { dir, cat, sub, folder, files: [{name, sha}] } */
-function listStacks(tree, categories) {
+export function listStacks(tree, categories) {
   const stacks = new Map();
   for (const [path, sha] of tree.files) {
     if (!path.startsWith(ROOT + '/')) continue;
@@ -24,7 +24,7 @@ function listStacks(tree, categories) {
   return [...stacks.values()].filter((s) => s.files.some((f) => IMG.test(f.name)));
 }
 
-const stackDir = (cat, sub, folder) => [ROOT, cat, sub, folder].filter(Boolean).join('/');
+export const stackDir = (cat, sub, folder) => [ROOT, cat, sub, folder].filter(Boolean).join('/');
 
 export default function PhotosPanel(ctx) {
   const { tree, siteData } = ctx;

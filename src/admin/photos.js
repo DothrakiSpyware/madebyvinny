@@ -17,21 +17,39 @@ async function decode(file) {
   }
 }
 
-export async function processPhoto(file) {
-  const exif = await exifr
+const readExif = (file) =>
+  exifr
     .parse(file, { gps: true, pick: ['DateTimeOriginal', 'CreateDate', 'GPSLatitude', 'GPSLongitude', 'GPSLatitudeRef', 'GPSLongitudeRef'] })
     .catch(() => null);
 
-  const bmp = await decode(file);
-  const scale = Math.min(1, MAX_EDGE / Math.max(bmp.width, bmp.height));
-  const w = Math.round(bmp.width * scale);
-  const h = Math.round(bmp.height * scale);
+/** When a photo was taken (ISO string), read without decoding the whole image */
+export async function takenAt(file) {
+  const e = await readExif(file);
+  const t = e?.DateTimeOriginal || e?.CreateDate;
+  return t instanceof Date && !isNaN(t) ? t.toISOString() : '';
+}
+
+const draw = (bmp, edge) => {
+  const scale = Math.min(1, edge / Math.max(bmp.width, bmp.height));
   const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  canvas.getContext('2d').drawImage(bmp, 0, 0, w, h);
+  canvas.width = Math.round(bmp.width * scale);
+  canvas.height = Math.round(bmp.height * scale);
+  canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  return canvas;
+};
+
+/**
+ * opts.maxEdge / opts.quality: size of the saved JPG.
+ * opts.thumb: also make a small preview (a data: URL, ~15 KB) for the Unsorted grid.
+ */
+export async function processPhoto(file, opts = {}) {
+  const exif = await readExif(file);
+  const bmp = await decode(file);
+  const canvas = draw(bmp, opts.maxEdge || MAX_EDGE);
+  const thumb = opts.thumb ? draw(bmp, 320).toDataURL('image/jpeg', 0.7) : undefined;
   bmp.close?.();
-  const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.85));
+  const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', opts.quality || 0.85));
+  canvas.width = canvas.height = 0; // free the memory right away (matters on iPhone)
 
   const taken = exif?.DateTimeOriginal || exif?.CreateDate;
   const meta = {};
@@ -49,7 +67,8 @@ export async function processPhoto(file) {
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'photo';
 
-  return { blob, url: URL.createObjectURL(blob), name: `${base}.jpg`, meta };
+  meta.orig = file.name;
+  return { blob, url: opts.thumb ? undefined : URL.createObjectURL(blob), thumb, name: `${base}.jpg`, meta };
 }
 
 export const slugify = (s) =>

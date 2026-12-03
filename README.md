@@ -14,7 +14,15 @@ whether from the editor or a file edit — rebuilds the site automatically in ab
 It's hidden in the sky: click the **small cloud just above the sun**. (Or go straight to
 **yoursite.com/admin**.) There you can:
 
-- **Photos** — create entries ("stacks"), add/remove/reorder photos, pick the cover, write the
+- **Unsorted** — bulk upload: pick hundreds of photos at once (phone or desktop, or drag a
+  folder in), sort them later. They're grouped by the day they were taken; select a day (or
+  click one and shift-click another) and **Move to a stack** — a new one, or add to an existing
+  one (e.g. a painting's next stage). Photos are saved every 20, so if the upload gets
+  interrupted, pick the same photos again and the ones already up are skipped. Unsorted photos
+  sit in `src/content/inbox/` and aren't on the site, but the repo is public, so anyone
+  browsing it on GitHub could see them.
+  GitHub allows roughly 400–500 uploads an hour; past that the upload pauses and carries on by itself.
+- **Photo stacks** — create entries ("stacks"), add/remove/reorder photos, pick the cover, write the
   title/date/note, fill in the zone's filter boxes (e.g. State, Difficulty), move or delete it.
   iPhone **HEIC** photos work: they're converted to JPG in your browser before uploading.
   Photos are resized to 2400px, and their location is kept only roughly (~100 m) for the map.
