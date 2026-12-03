@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 320" width="1920" height="320">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <path d="M0 40 C 360 10, 820 50, 1240 24 S 1720 16, 1920 34 V320 H0 Z" fill="#b88a52"/>
+  <g fill="#a87b45"><ellipse cx="240" cy="220" rx="90" ry="5"/><ellipse cx="860" cy="270" rx="140" ry="5"/><ellipse cx="1420" cy="230" rx="110" ry="5"/><ellipse cx="1760" cy="290" rx="80" ry="5"/></g>
+</svg>

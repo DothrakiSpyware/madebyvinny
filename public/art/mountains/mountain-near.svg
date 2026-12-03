@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 400" width="1920" height="400">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <path d="M0 400 L0 300 L140 230 L260 270 L420 140 L520 190 L660 60 L760 130 L860 100 L1000 210 L1120 170 L1300 250 L1460 150 L1600 220 L1760 180 L1920 260 L1920 400 Z" fill="#b8844d"/>
+  <path d="M420 140 L510 260 L450 400 L410 400 Z" fill="#93633a" opacity=".7"/><path d="M660 60 L750 180 L690 400 L650 400 Z" fill="#93633a" opacity=".7"/><path d="M860 100 L950 220 L890 400 L850 400 Z" fill="#93633a" opacity=".7"/><path d="M1120 170 L1210 290 L1150 400 L1110 400 Z" fill="#93633a" opacity=".7"/><path d="M1460 150 L1550 270 L1490 400 L1450 400 Z" fill="#93633a" opacity=".7"/>
+  <path d="M660 60 L700 98 L676 92 L660 110 L642 92 L624 98 Z" fill="#efe2c4"/><path d="M420 140 L448 168 L420 162 L398 170 Z" fill="#efe2c4"/>
+</svg>

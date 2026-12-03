@@ -4,17 +4,10 @@
 import App from '../../admin/App.jsx';
 import '../../admin/admin.css';
 import { u } from '../../lib/url.js';
-import { getWorldArt } from '../../lib/world-art.js';
+import { objectChoices } from '../../lib/scene.js';
 
-// art files a hobby can be placed at (see src/world/README.md)
-const artNames = [
-  ...new Set(
-    getWorldArt()
-      .filter((l) => !l.aboveShade)
-      .flatMap((l) => l.pieces.filter((p) => !/^\d/.test(p.file.split('/').pop())).map((p) => p.name))
-      .filter((n) => !/^cloud-\d+$/.test(n) && !['admin-cloud', 'cabin'].includes(n)),
-  ),
-];
+// the clickable objects a hobby can be placed at (src/scene.config.ts)
+const artNames = objectChoices();
 ---
 
 <!doctype html>

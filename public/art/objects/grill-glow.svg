@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" width="180" height="210">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <defs><radialGradient id="f"><stop offset="0" stop-color="#ffb347" stop-opacity=".8"/><stop offset="1" stop-color="#ff8a2b" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="90" cy="106" rx="80" ry="22" fill="url(#f)"/>
+  <rect x="30" y="104" width="120" height="5" rx="2.5" fill="#ffcf70"/>
+</svg>

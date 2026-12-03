@@ -77,7 +77,7 @@
       "slug": "paddles",
       "name": "Paddles",
       "type": "photos",
-      "object": "dock",
+      "object": "kayak",
       "status": "soon",
       "blurb": "Kayaking",
       "accent": "#4f8a8b",
@@ -182,11 +182,11 @@
     },
     {
       "slug": "music",
-      "name": "Music & Media",
+      "name": "Music",
       "type": "media",
       "object": "radio",
       "status": "live",
-      "blurb": "Albums, playlists, books and films — rated.",
+      "blurb": "Albums and playlists, rated.",
       "accent": "#e2b04a",
       "subs": [
         {
@@ -196,31 +196,43 @@
         {
           "slug": "music",
           "name": "Music"
-        },
+        }
+      ],
+      "filters": []
+    },
+    {
+      "slug": "tv",
+      "name": "TV & Media",
+      "type": "media",
+      "object": "tv",
+      "status": "live",
+      "accent": "#4f8a8b",
+      "blurb": "Shows, films, books and art, rated.",
+      "subs": [
         {
-          "slug": "art",
-          "name": "Art"
-        },
-        {
-          "slug": "books",
-          "name": "Books"
+          "slug": "tv",
+          "name": "TV"
         },
         {
           "slug": "movies",
           "name": "Movies"
         },
         {
-          "slug": "tv",
-          "name": "TV"
+          "slug": "books",
+          "name": "Books"
+        },
+        {
+          "slug": "art",
+          "name": "Art"
         }
       ],
       "filters": []
     },
     {
       "slug": "soccer",
-      "name": "Soccer",
+      "name": "Soccer & Sports",
       "type": "photos",
-      "object": "",
+      "object": "ball",
       "status": "live",
       "blurb": "The game I grew up on.",
       "accent": "#2b6cb0",

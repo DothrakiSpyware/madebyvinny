@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <defs><radialGradient id="s"><stop offset="0" stop-color="#e2dbcd" stop-opacity=".9"/><stop offset=".7" stop-color="#e2dbcd" stop-opacity=".5"/><stop offset="1" stop-color="#e2dbcd" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="30" cy="30" r="30" fill="url(#s)"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 150" width="170" height="150">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <rect x="91" y="51" width="38" height="20" rx="3" fill="#ffcf70" opacity=".9"/>
+  <path d="M96 56 v5 M104 56 v3 M112 56 v5 M120 56 v3" stroke="#6b4f35" stroke-width="1.5"/>
+  <path d="M108 52 v18" stroke="#8b2f1e" stroke-width="2"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3d62"/><stop offset="0.55" stop-color="#b3614a"/><stop offset="1" stop-color="#e58b4d"/></linearGradient></defs>
+  <rect width="1920" height="1080" fill="url(#g)"/>
+  
+</svg>

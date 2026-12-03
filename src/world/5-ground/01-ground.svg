@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
-  <path d="M-40 700 C 300 688, 520 708, 820 694 S 1320 688, 1960 702 V1120 H-40 Z" fill="#c79a5b"></path>
-  <path d="M-40 960 C 400 940, 900 975, 1300 955 S 1700 950, 1960 965 V1120 H-40 Z" fill="#b48650"></path>
-  <g opacity="0.22"><ellipse cx="640" cy="760" rx="120" ry="10" fill="#8f5d34"></ellipse><ellipse cx="1240" cy="790" rx="160" ry="12" fill="#8f5d34"></ellipse><ellipse cx="900" cy="1010" rx="200" ry="14" fill="#8f5d34"></ellipse><ellipse cx="1700" cy="880" rx="140" ry="10" fill="#8f5d34"></ellipse></g>
-</svg>

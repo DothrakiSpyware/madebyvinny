@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
-  <circle cx="1240" cy="300" r="120" id="sun-halo" opacity="0.18" fill="#f6e7bf"></circle>
-  <circle cx="1240" cy="300" r="68" id="sun" fill="#f6e7bf"></circle>
-</svg>

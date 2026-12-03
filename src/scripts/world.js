@@ -1,4 +1,4 @@
-// The world: camera, zones, terminal, routing and the unzip entrance.
+// The world: camera, zones, terminal, routing and the cardboard-box entrance.
 //
 //  Overview  → the whole landscape (the home page)
 //  Approach  → hover / focus / first tap: the object glows, a label shows, the camera leans in
@@ -14,17 +14,11 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2); // calm in-out, no bounce
 
-// Where the camera goes for each object: the middle of its click area (a "hit" layer in its
-// SVG file, or else the whole drawing), on the object's own layer, and how close to zoom.
-const ZOOM = { mountains: 1.75, dock: 2.5, cabin: 2.2, workbench: 3, easel: 3, grill: 2.8, radio: 3.3 };
-const areaOf = (el) => el.querySelector('.w-hit') || el;
-const OBJ = Object.fromEntries(
-  $$('[data-object]').map((el) => {
-    const b = areaOf(el).getBBox();
-    const o = el.dataset.object;
-    return [o, { x: b.x + b.width / 2, y: b.y + b.height / 2, z: ZOOM[o] || 2.6, d: Number(el.closest('.layer').dataset.depth) }];
-  }),
-);
+// Where the camera goes for each object (worked out from src/scene.config.ts at build time):
+// the middle of its click area, on its own layer, and how close to zoom.
+const SCENE = JSON.parse(document.getElementById('scene-data').textContent);
+const OBJ = Object.fromEntries(Object.entries(SCENE.objects).map(([k, o]) => [k, o.focus]));
+const areaOf = (el) => el.querySelector('.hit') || el;
 const camFor = (o) => ({ x: W / 2 + (o.x - W / 2) / o.d, y: H / 2 + (o.y - H / 2) / o.d, z: 1 + (o.z - 1) / o.d });
 const OVERVIEW = { x: W / 2, y: H / 2, z: 1 };
 
@@ -421,11 +415,12 @@ addEventListener('keydown', (e) => {
 /* ───────────── little things ───────────── */
 // "latest" beacon on the zone with the newest entry
 const beacon = $('[data-beacon]');
-const latestEl = cfg.latest && $(`[data-object="${cfg.latest}"]`);
-if (latestEl && beacon) {
-  const b = areaOf(latestEl).getBBox();
-  latestEl.ownerSVGElement.appendChild(beacon);
-  beacon.setAttribute('transform', `translate(${b.x + b.width / 2} ${b.y + (cfg.latest === 'mountains' ? 60 : 6)})`);
+const latestEl = cfg.latest && $(`.zone[data-object="${cfg.latest}"]`);
+if (latestEl && beacon && SCENE.objects[cfg.latest]) {
+  const [x, y, w] = SCENE.objects[cfg.latest].hit;
+  latestEl.closest('.layer').appendChild(beacon);
+  beacon.style.left = `${x + w / 2}px`;
+  beacon.style.top = `${y + 6}px`;
   beacon.classList.add('on');
 } else beacon?.remove();
 
@@ -444,105 +439,100 @@ go(route, { push: false, instant: true });
 history.replaceState({ r: route }, '');
 requestAnimationFrame(frame);
 
-/* ───────────── the unzip ───────────── */
-const zipper = $('[data-zipper]');
-if (!root.classList.contains('zip')) zipper.remove();
-else unzip();
+/* ───────────── the box (intro) ───────────── */
+// p = how open the box is (0–1), scrubbed by scrolling / swiping; click or Enter plays the rest.
+// 0 → 0.42: the tear strip rips across · 0.42 → 1: the flaps fold open outward.
+const box = $('[data-intro]');
+if (!root.classList.contains('boxed') || !box) box?.remove();
+else openBox();
 
-function unzip() {
-  const L = $('[data-half-l]', zipper), R = $('[data-half-r]', zipper);
-  const SL = $('[data-seam-l]', zipper), SR = $('[data-seam-r]', zipper);
-  const pull = $('[data-pull]', zipper);
+function openBox() {
+  const flapL = $('[data-flap-l]', box);
+  const flapR = $('[data-flap-r]', box);
+  const strip = $('[data-strip]', box);
+  const stripIn = $('[data-strip-in]', box);
+  const tab = $('[data-pull]', box);
+  const dist = Number(box.dataset.distance) || 900;
+  let target = 0;
+  let shown = 0;
+  let auto = false;
+  let finished = false;
+  let last = performance.now();
   const done = () => {
+    if (finished) return;
+    finished = true;
     try {
-      sessionStorage.setItem('mbv-unzipped', '1');
+      sessionStorage.setItem('mbv-opened', '1');
     } catch {}
-    zipper.remove();
-    root.classList.remove('zip');
+    box.classList.add('fade');
+    setTimeout(() => {
+      box.remove();
+      root.classList.remove('boxed');
+      removeEventListener('wheel', onWheel);
+      removeEventListener('keydown', onKey, true);
+    }, reduce ? 450 : 260);
   };
-  if (reduce) {
-    zipper.classList.add('fade');
-    return setTimeout(done, 450);
-  }
-  const pts = (arr) => arr.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
-  // p: how far down the zipper is (0–1); q: how far the halves have fallen away afterwards
-  const draw = (p, q = 0, seamLen = 1) => {
-    const gTop = 46 * p;
-    const edge = Array.from({ length: 9 }, (_, k) => {
-      const t = k / 8;
-      return [gTop * (1 - t) ** 1.7, p * 100 * t];
-    });
-    const off = q * 60;
-    const left = edge.map(([g, y]) => [50 - g - off, y]);
-    const right = edge.map(([g, y]) => [50 + g + off, y]);
-    L.setAttribute('points', pts([[-off, 0], ...left, [50 - off, 100], [-off, 100]]));
-    R.setAttribute('points', pts([[100 + off, 0], ...right, [50 + off, 100], [100 + off, 100]]));
-    SL.setAttribute('points', pts([...left, [50 - off, p * 100 + (1 - p) * 100 * seamLen]]));
-    SR.setAttribute('points', pts([...right, [50 + off, p * 100 + (1 - p) * 100 * seamLen]]));
-    pull.style.top = `${p * 100}%`;
-    pull.style.opacity = String(1 - q * 3);
+  const nudge = (d) => {
+    if (finished) return;
+    box.classList.add('started');
+    if (reduce) return done(); // reduced motion: any input just fades the box away
+    target = clamp(target + d, 0, 1);
   };
-  let p = 0;
-  let opening = false;
-  const t0 = performance.now();
-  // 1) the seam of light draws itself down the middle
-  const seam = (now) => {
-    const k = clamp((now - t0) / 420, 0, 1);
-    if (!opening) draw(0, 0, ease(k));
-    if (k < 1 && !opening) requestAnimationFrame(seam);
-    else zipper.classList.add('ready');
+  const play = () => {
+    box.classList.add('started');
+    if (reduce) return done();
+    auto = true;
   };
-  requestAnimationFrame(seam);
-  // 2) it opens by itself after ~2s, or when you click / drag the pull
-  const open = () => {
-    if (opening) return;
-    opening = true;
-    const from = p;
-    const dur = 1350 * (1 - from) + 1;
-    const s = performance.now();
-    const step = (now) => {
-      const k = clamp((now - s) / dur, 0, 1);
-      p = from + (1 - from) * ease(k);
-      draw(p);
-      if (k < 1) return requestAnimationFrame(step);
-      const s2 = performance.now();
-      const fall = (n2) => {
-        const k2 = clamp((n2 - s2) / 380, 0, 1);
-        draw(1, ease(k2));
-        if (k2 < 1) requestAnimationFrame(fall);
-        else done();
-      };
-      requestAnimationFrame(fall);
-    };
+  const onWheel = (e) => {
+    e.preventDefault();
+    nudge((e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vh : 1)) / dist);
+  };
+  let ty = null;
+  box.addEventListener('touchstart', (e) => (ty = e.touches[0].clientY), { passive: true });
+  box.addEventListener(
+    'touchmove',
+    (e) => {
+      if (ty == null) return;
+      const y = e.touches[0].clientY;
+      nudge(((ty - y) * 1.6) / dist); // finger up = scroll down = open
+      ty = y;
+    },
+    { passive: true },
+  );
+  let moved = false;
+  box.addEventListener('touchend', () => (ty = null));
+  box.addEventListener('pointerdown', () => (moved = false));
+  box.addEventListener('pointermove', (e) => e.pointerType === 'touch' && (moved = true));
+  box.addEventListener('click', () => !moved && play());
+  const onKey = (e) => {
+    if (['Enter', 'Escape'].includes(e.key)) (e.preventDefault(), play());
+    else if (['ArrowDown', 'PageDown', ' '].includes(e.key)) (e.preventDefault(), nudge(0.12));
+    else if (['ArrowUp', 'PageUp'].includes(e.key)) (e.preventDefault(), nudge(-0.12));
+  };
+  addEventListener('wheel', onWheel, { passive: false });
+  addEventListener('keydown', onKey, true);
+  $('[data-intro-open]', box)?.focus({ preventScroll: true });
+  if (reduce) return;
+
+  const step = (now) => {
+    if (finished) return;
+    const dt = Math.min(64, now - last);
+    last = now;
+    if (auto) target = Math.min(1, target + dt / 1500);
+    shown += (target - shown) * Math.min(1, dt / 90); // smooth follow, so scrubbing never jitters
+    if (Math.abs(target - shown) < 0.0005) shown = target;
+    const t = clamp(shown / 0.42, 0, 1);
+    const o = clamp((shown - 0.42) / 0.58, 0, 1);
+    const tear = 1 - (1 - t) ** 2;
+    const fold = o < 0.5 ? 2 * o * o : 1 - (-2 * o + 2) ** 2 / 2;
+    strip.style.transform = `translateX(${(tear * 100).toFixed(2)}%)`;
+    stripIn.style.transform = `translateX(${(-tear * 100).toFixed(2)}%)`;
+    tab.style.transform = `translateX(${(tear * vw).toFixed(1)}px) rotate(${(-6 * tear).toFixed(2)}deg)`;
+    tab.style.opacity = String(1 - o * 4);
+    flapL.style.transform = `rotateY(${(-112 * fold).toFixed(2)}deg)`;
+    flapR.style.transform = `rotateY(${(112 * fold).toFixed(2)}deg)`;
+    if (shown >= 0.995) return done();
     requestAnimationFrame(step);
   };
-  const auto = setTimeout(open, 2000);
-  let pulling = false;
-  pull.addEventListener('pointerdown', (e) => {
-    clearTimeout(auto);
-    pulling = true;
-    pull.setPointerCapture(e.pointerId);
-    e.preventDefault();
-  });
-  pull.addEventListener('pointermove', (e) => {
-    if (!pulling || opening) return;
-    p = clamp(e.clientY / vh, p, 1);
-    draw(p);
-    if (p > 0.6) open();
-  });
-  pull.addEventListener('pointerup', () => {
-    pulling = false;
-    open();
-  });
-  zipper.addEventListener('click', () => {
-    clearTimeout(auto);
-    open();
-  });
-  addEventListener('keydown', function k(e) {
-    if (['Enter', ' ', 'Escape'].includes(e.key) && document.contains(zipper)) {
-      clearTimeout(auto);
-      open();
-      removeEventListener('keydown', k);
-    }
-  });
+  requestAnimationFrame(step);
 }

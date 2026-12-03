@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <circle cx="80" cy="80" r="78" fill="#e9e4cf" opacity=".12"/>
+  <circle cx="80" cy="80" r="44" fill="#e9e4cf"/>
+  <circle cx="66" cy="70" r="8" fill="#cfc8ae"/><circle cx="94" cy="92" r="6" fill="#cfc8ae"/>
+</svg>

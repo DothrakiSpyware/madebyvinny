@@ -1,0 +1,32 @@
+---
+// The entrance: a plain cardboard box. Scroll / swipe to tear the strip and fold the flaps open
+// (scrubbed to your scroll, so you set the pace), or click / press Enter to let it open itself.
+// Plays once per visit, only on the home page. Art: public/art/intro/. Words + font: scene.config.ts.
+// Animated with transforms and opacity only; see openBox() in src/scripts/world.js.
+import { getScene } from '../../lib/scene.js';
+
+const { intro } = getScene();
+const art = intro.art;
+---
+
+{
+  intro.enabled && (
+    <div class="intro" data-intro role="dialog" aria-label="Welcome: a box to open" style={`--strip:${intro.strip * 100}%;--font:'${intro.font}', 'Courier New', monospace`} data-distance={intro.scrollDistance}>
+      <div class="flap flap-l" data-flap-l>
+        {art['box-flap-left'] && <img src={art['box-flap-left']} alt="" draggable="false" />}
+        {intro.text && <p class="box-type box-word l">{intro.text}</p>}
+        {intro.hint && <p class="box-type box-hint l">{intro.hint}</p>}
+      </div>
+      <div class="flap flap-r" data-flap-r>
+        {art['box-flap-right'] && <img src={art['box-flap-right']} alt="" draggable="false" />}
+        {intro.text && <p class="box-type box-word r">{intro.text}</p>}
+        {intro.hint && <p class="box-type box-hint r">{intro.hint}</p>}
+      </div>
+      <div class="strip" data-strip>
+        <div class="strip-in" data-strip-in>{art['box-tear-strip'] && <img src={art['box-tear-strip']} alt="" draggable="false" />}</div>
+      </div>
+      <span class="pull" data-pull>{art['box-tab'] && <img src={art['box-tab']} alt="" draggable="false" />}</span>
+      <button type="button" class="intro-open" data-intro-open>Open the box</button>
+    </div>
+  )
+}

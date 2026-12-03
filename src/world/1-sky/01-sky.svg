@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
-  <defs><linearGradient id="sky-gradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0" id="sky-a" stop-color="#5b9497"></stop><stop offset="0.55" id="sky-b" stop-color="#c9a36a"></stop><stop offset="1" id="sky-c" stop-color="#e9b877"></stop></linearGradient></defs>
-  <rect width="1920" height="1080" fill="url(#sky-gradient)"></rect>
-</svg>

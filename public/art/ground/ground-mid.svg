@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 240" width="1920" height="240">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <path d="M0 30 C 300 0, 640 40, 980 18 S 1600 6, 1920 26 V240 H0 Z" fill="#c9a061"/>
+  <path d="M0 60 C 400 40, 900 70, 1920 50 V240 H0 Z" fill="#c29857" opacity=".6"/>
+</svg>

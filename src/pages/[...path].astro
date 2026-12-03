@@ -5,6 +5,8 @@
 import '../styles/world.css';
 import Scene from '../components/world/Scene.astro';
 import Terminal from '../components/world/Terminal.astro';
+import Intro from '../components/world/Intro.astro';
+import { getScene } from '../lib/scene.js';
 import { site, categories } from '../data/site.js';
 import { getAllStacks } from '../lib/gallery.js';
 import { getMedia } from '../lib/media.js';
@@ -21,14 +23,15 @@ export async function getStaticPaths() {
     ...stacks
       .filter((s) => live.some((c) => c.slug === s.category && c.type === 'photos'))
       .map((s) => ({ params: { path: `${s.category}/${s.slug}` } })),
-    // each album gets its own page in the Music zone
+    // each album gets its own page in the media zone that has the Albums tab
     ...live
-      .filter((c) => c.type === 'media')
+      .filter((c) => c.type === 'media' && c.subs.some((s) => s.slug === 'albums'))
       .flatMap((c) => (getMedia().albums || []).map((m) => ({ params: { path: `${c.slug}/${m.slug}` } }))),
   ];
 }
 
 const route = Astro.params.path || '';
+const scene = getScene();
 const stacks = await getAllStacks();
 const media = getMedia();
 const zone = categories.find((c) => c.slug === route.split('/')[0]);
@@ -73,16 +76,17 @@ const config = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=VT323&family=Saira+Stencil+One&display=swap"
+      href={`https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=VT323&family=Saira+Stencil+One${scene.intro.enabled ? `&family=${scene.intro.font.replace(/ /g, '+')}` : ''}&display=swap`}
       rel="stylesheet"
     />
-    <script is:inline define:vars={{ route }}>
-      // Before anything paints: time of day in Stamford, and whether to play the unzip.
+    {scene.preload.map((src) => <link rel="preload" as="image" href={src} fetchpriority="high" />)}
+    <script is:inline define:vars={{ route, boxed: scene.intro.enabled }}>
+      // Before anything paints: time of day in Stamford, and whether to show the box.
       const h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
       document.documentElement.dataset.tod = h >= 20 || h < 5 ? 'night' : h >= 17 || h < 7 ? 'dusk' : 'day';
       document.documentElement.classList.add('js');
       try {
-        if (!route && !sessionStorage.getItem('mbv-unzipped')) document.documentElement.classList.add('zip');
+        if (boxed && !route && !sessionStorage.getItem('mbv-opened')) document.documentElement.classList.add('boxed');
       } catch {}
     </script>
   </head>
@@ -120,16 +124,8 @@ const config = {
       </style>
     </noscript>
 
-    <!-- the entrance: something sealed, unzipped -->
-    <div class="zipper" data-zipper aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-        <polygon class="half" data-half-l points="0,0 50,0 50,100 0,100" />
-        <polygon class="half" data-half-r points="50,0 100,0 100,100 50,100" />
-        <polyline class="seam" data-seam-l points="50,0 50,100" />
-        <polyline class="seam" data-seam-r points="50,0 50,100" />
-      </svg>
-      <button type="button" class="pull" data-pull tabindex="-1"><span>PULL</span></button>
-    </div>
+    <!-- the entrance: a cardboard box, torn open -->
+    <Intro />
 
     <script type="application/json" id="world-config" set:html={JSON.stringify(config)} />
     <script src="../scripts/world.js"></script>

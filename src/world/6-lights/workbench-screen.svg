@@ -1,3 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
-  <g transform="translate(50 0)" id="crt"><rect x="572" y="732" width="84" height="64" rx="7" fill="#12341f"></rect><path d="M580 744 h40 M580 754 h56 M580 764 h30 M580 774 h48" id="crt-text" opacity="0.85" fill="none" stroke="#7dfc9a" stroke-width="3"></path><rect x="580" y="780" width="7" height="8" id="crt-cursor" fill="#7dfc9a"></rect></g>
-</svg>

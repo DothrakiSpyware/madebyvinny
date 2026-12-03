@@ -1,10 +1,12 @@
 ---
-// The landscape, built from the SVG files in src/world/ (see src/world/README.md).
-// Each folder is a layer that moves at its own speed (sky slowest, ground fastest), so the
-// camera feels like it has depth. A file whose name matches a hobby's "object" (radio.svg,
-// grill.svg…) becomes clickable: a link if that hobby is live, otherwise a "coming soon" button.
+// The landscape: plain pictures (WebP, made from public/art/ by scripts/build-art.mjs), placed
+// on a 1920×1080 world by src/scene.config.ts, in layers that move at different speeds so the
+// camera feels like it has depth. Only transforms and opacity ever animate.
+//
+// A piece that's a hobby's object becomes clickable: a link when the hobby is live, otherwise a
+// "coming soon" / "locked" button. Its click area is the picture, or the `hit` box in the config.
+import { getScene } from '../../lib/scene.js';
 import { u } from '../../lib/url.js';
-import { getWorldArt } from '../../lib/world-art.js';
 
 interface Zone {
   slug: string;
@@ -13,65 +15,78 @@ interface Zone {
   status: string;
 }
 const { zones } = Astro.props as { zones: Zone[] };
-const art = getWorldArt();
+const scene = getScene(zones);
 
-// The wrapper for one piece of art
-const wrapFor = (name: string) => {
-  if (name === 'admin-cloud') return { tag: 'a', attrs: { href: u('/admin/'), class: 'cloud-key', 'aria-label': 'Editor', tabindex: '-1', 'data-art': name } };
-  if (name === 'cabin')
-    return { tag: 'g', attrs: { 'data-object': name, 'data-zone': '', class: 'zone locked', role: 'button', tabindex: '0', 'aria-label': 'Cabin — under construction' } };
-  const z = zones.find((z) => z.object === name);
-  if (!z) return { tag: 'g', attrs: { class: 'prop', 'data-art': name } };
-  if (z.status === 'live')
-    return { tag: 'a', attrs: { 'data-object': name, 'data-zone': z.slug, class: 'zone live', href: u(`/${z.slug}/`), 'aria-label': z.name, 'data-go': '' } };
+const box = (x: number, y: number, w: number, h: number) => `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+const cls = (p: any) => ['piece', p.anim && `a-${p.anim}`, p.tod && 'tod', ...(p.tod || []).map((t: string) => `tod-${t}`)].filter(Boolean).join(' ');
+const img = (p: any, i = 0) => ({ src: p.src, alt: '', draggable: 'false', decoding: 'async', loading: p.w * p.h > 150000 ? 'eager' : 'lazy', style: i ? `--i:${i}` : undefined });
+
+const wrapAttrs = (o: any) => {
+  if (o.state === 'live')
+    return { tag: 'a', attrs: { class: 'zone live', href: u(`/${o.zone.slug}/`), 'data-go': '', 'data-object': o.name, 'data-zone': o.zone.slug, 'aria-label': o.zone.name } };
+  const label = o.state === 'locked' ? `${o.label || o.name} — under construction` : o.zone ? `${o.zone.name} — coming soon` : o.label || o.name;
   return {
-    tag: 'g',
-    attrs: { 'data-object': name, 'data-zone': z.slug, class: 'zone soon', role: 'button', tabindex: '0', 'aria-label': `${z.name} — coming soon` },
+    tag: 'div',
+    attrs: {
+      class: `zone ${o.state === 'prop' ? 'prop' : o.state}`,
+      role: o.state === 'prop' ? undefined : 'button',
+      tabindex: o.state === 'prop' ? undefined : '0',
+      'data-object': o.name,
+      'data-zone': o.zone?.slug || '',
+      'aria-label': label,
+    },
   };
 };
-const layers = art.map((l) => ({ ...l, pieces: l.pieces.map((p) => ({ ...p, ...wrapFor(p.name) })) }));
-const below = layers.filter((l) => !l.aboveShade);
-const above = layers.filter((l) => l.aboveShade);
 ---
 
 <div class="world" data-world>
-  <!-- shared SVG filters: the green "approach" outline -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <filter id="f-approach" x="-20%" y="-20%" width="140%" height="140%">
-        <feMorphology in="SourceAlpha" operator="dilate" radius="3" result="d" />
-        <feFlood flood-color="#7dfc9a" />
-        <feComposite in2="d" operator="in" result="o" />
-        <feGaussianBlur in="o" stdDeviation="4" result="g" />
-        <feMerge><feMergeNode in="g" /><feMergeNode in="o" /><feMergeNode in="SourceGraphic" /></feMerge>
-      </filter>
-    </defs>
-  </svg>
-
   {
-    below.map((l) => (
-      <svg class="layer" data-depth={l.depth} data-layer={l.folder} viewBox="0 0 1920 1080" aria-hidden={l.pieces.some((p) => p.attrs['data-object']) ? undefined : 'true'}>
-        {l.pieces.map((p) => (p.tag === 'a' ? <a {...p.attrs} set:html={p.svg} /> : <g {...p.attrs} set:html={p.svg} />))}
-      </svg>
+    scene.below.map((l) => (
+      <div class="layer" data-depth={l.depth} data-layer={l.id}>
+        {l.pieces.map((p) => {
+          const pic =
+            p.anim === 'smoke' ? (
+              Array.from({ length: p.count || 3 }, (_, i) => <img class={cls(p)} style={`${box(p.x, p.y, p.w, p.h)};--i:${i}`} {...img(p)} />)
+            ) : p.anim === 'roll' ? (
+              <span class="roller" style={box(p.x, p.y, p.w, p.h)}>
+                <img class={cls(p)} {...img(p)} />
+              </span>
+            ) : (
+              <img class={cls(p)} style={box(p.x, p.y, p.w, p.h)} {...img(p)} />
+            );
+          if (p.link)
+            return (
+              <a href={u(p.link)} class="piece-link" aria-label="Editor" tabindex="-1">
+                {pic}
+              </a>
+            );
+          if (!p.obj || p.obj.state === 'prop') return pic;
+          const { tag: Tag, attrs } = wrapAttrs(p.obj);
+          const [hx, hy, hw, hh] = p.obj.hit;
+          return (
+            <Tag {...attrs} data-big={p.w > 900 ? '' : undefined}>
+              {pic}
+              <span class="hit" style={box(hx, hy, hw, hh)} />
+            </Tag>
+          );
+        })}
+      </div>
     ))
   }
 
-  <!-- night shade: darkens everything except the lights -->
+  <!-- night/dusk tint: a flat see-through colour over everything except the glows -->
   <div class="shade" aria-hidden="true"></div>
 
   {
-    above.map((l, i) => (
-      <svg class="layer lights" data-depth={l.depth} data-layer={l.folder} viewBox="0 0 1920 1080" aria-hidden="true">
+    scene.above.map((l) => (
+      <div class="layer lights" data-depth={l.depth} data-layer={`${l.id}-glow`} aria-hidden="true">
         {l.pieces.map((p) => (
-          <g class="prop" data-art={p.name} set:html={p.svg} />
+          <img class={cls(p)} style={box(p.x, p.y, p.w, p.h)} {...img(p)} />
         ))}
-        {i === above.length - 1 && (
-          <g class="beacon" data-beacon>
-            <circle r="6" />
-            <circle r="14" class="beacon-ring" />
-          </g>
-        )}
-      </svg>
+      </div>
     ))
   }
+  <div class="layer beacons" data-depth="1" aria-hidden="true"><span class="beacon" data-beacon><i></i></span></div>
 </div>
+
+<script type="application/json" id="scene-data" set:html={JSON.stringify({ objects: Object.fromEntries(scene.objects.map((o) => [o.name, { focus: o.focus, hit: o.hit, depth: o.focus.d }])) })} />

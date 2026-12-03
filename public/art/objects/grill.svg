@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" width="180" height="210">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <g stroke="#3d3f42" stroke-width="5" stroke-linecap="round"><path d="M50 150 L34 206"/><path d="M130 150 L146 206"/><path d="M40 186 H140"/></g>
+  <rect x="20" y="78" width="140" height="80" rx="38" fill="#a8552d"/>
+  <path d="M20 108 H160" stroke="#7a3c20" stroke-width="5"/>
+  <rect x="128" y="20" width="16" height="62" fill="#3d3f42"/><rect x="122" y="16" width="28" height="8" fill="#3d3f42"/>
+  <rect x="70" y="70" width="40" height="7" fill="#3d3f42"/>
+</svg>

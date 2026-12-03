@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 290" width="360" height="290">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <defs><radialGradient id="w"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="91" cy="196" r="60" fill="url(#w)"/><circle cx="269" cy="196" r="60" fill="url(#w)"/>
+  <rect x="66" y="176" width="50" height="40" fill="#ffcf70"/><rect x="244" y="176" width="50" height="40" fill="#ffcf70"/>
+  <path d="M91 176 V216 M66 196 H116 M269 176 V216 M244 196 H294" stroke="#8a6a4a" stroke-width="4"/>
+</svg>

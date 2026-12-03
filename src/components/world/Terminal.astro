@@ -59,6 +59,8 @@ for (const c of live) {
 
 const stackPanels = zones.filter((z) => !z.media).flatMap((z) => z.entries.map((e) => ({ z, e })));
 const items = Object.entries(media).flatMap(([sub, list]) => list.map((m) => ({ ...m, sub })));
+// each media zone (Music, TV & Media…) shows only its own tabs
+const itemsOf = (c) => items.filter((m) => c.subs.some((s) => s.slug === m.sub));
 const bar = (r) => (r == null ? '' : '█'.repeat(Math.round(r)) + '░'.repeat(10 - Math.round(r)));
 const contact = [
   site.contact.email && ['EMAIL', `mailto:${site.contact.email}`],
@@ -76,7 +78,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
       {/* ───────── zone panels ───────── */}
       {
         zones.map(({ c, entries = [], dials = [], survey, media: isMedia }) => {
-          const list = isMedia ? items : [];
+          const list = isMedia ? itemsOf(c) : [];
           const tabs = isMedia
             ? c.subs.map((s) => ({ ...s, n: items.filter((m) => m.sub === s.slug).length }))
             : c.subs.length > 1
@@ -315,7 +317,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
       {/* ───────── one panel per album: cover + song by song ───────── */}
       {
         zones
-          .filter((z) => z.media)
+          .filter((z) => z.media && z.c.subs.some((s) => s.slug === 'albums'))
           .flatMap(({ c }) =>
             items
               .filter((m) => m.sub === 'albums')
@@ -414,7 +416,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
         <ol class="dir">
           {
             live.map((c, i) => {
-              const n = c.type === 'media' ? items.length : stacks.filter((s) => s.category === c.slug).length;
+              const n = c.type === 'media' ? itemsOf(c).length : stacks.filter((s) => s.category === c.slug).length;
               return (
                 <li>
                   <a href={u(`/${c.slug}/`)} data-go class="dir-row">

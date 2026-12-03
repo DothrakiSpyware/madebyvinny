@@ -5,3 +5,5 @@ dist/
 .env
 heic-cache/
 public/media-covers/
+public/_art/
+src/data/art-manifest.json

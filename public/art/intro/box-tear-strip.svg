@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 56" width="1920" height="56">
+  <!-- PLACEHOLDER art: replace this file with your own (see ART-README.md) -->
+  <rect width="1920" height="56" fill="#c4c1ba"/>
+  <path d="M0 3 H1920 M0 53 H1920" stroke="#8e8c87" stroke-width="2" stroke-dasharray="10 6"/>
+  <g fill="#8e8c87"><path d="M40 22 l14 6 l-14 6 z"/><path d="M160 22 l14 6 l-14 6 z"/><path d="M280 22 l14 6 l-14 6 z"/><path d="M400 22 l14 6 l-14 6 z"/><path d="M520 22 l14 6 l-14 6 z"/><path d="M640 22 l14 6 l-14 6 z"/><path d="M760 22 l14 6 l-14 6 z"/><path d="M880 22 l14 6 l-14 6 z"/><path d="M1000 22 l14 6 l-14 6 z"/><path d="M1120 22 l14 6 l-14 6 z"/><path d="M1240 22 l14 6 l-14 6 z"/><path d="M1360 22 l14 6 l-14 6 z"/><path d="M1480 22 l14 6 l-14 6 z"/><path d="M1600 22 l14 6 l-14 6 z"/><path d="M1720 22 l14 6 l-14 6 z"/><path d="M1840 22 l14 6 l-14 6 z"/></g>
+</svg>

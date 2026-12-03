@@ -1,10 +1,13 @@
 # Made by Vinny
 
-My personal site: one continuous retro-futurist wasteland you explore. Every hobby lives at a
-spot in the landscape (mountains = Hikes & Climbs, workbench = Builds, easel = Art, grill =
-Cooking, radio = Music, dock = Paddles; the cabin is locked "under construction"). Click something
-and the camera flies in and a CRT terminal shows the entries. Esc / back zooms out. "List view"
-is the plain index. The art is flat SVG placeholder art in `src/components/world/Scene.astro`.
+My personal site: a calm retro-futurist yard by a lake that you explore. Every hobby lives at a
+spot in the scene (mountains = Hikes & Climbs, workbench = Builds, easel = Art, grill = Cooking,
+radio = Music, TV = TV & Media, kayak = Paddles, soccer ball = Soccer & Sports; the cabin is locked
+"under construction"). Click something and the camera flies in and a CRT terminal shows the
+entries. Esc / back zooms out. "List view" is the plain index.
+
+All the art is swappable: one file per piece in `public/art/`, placed by `src/scene.config.ts`.
+See **[ART-README.md](ART-README.md)**. What changed in the redesign: **[CHANGES.md](CHANGES.md)**.
 
 Built with [Astro](https://astro.build) and hosted free on GitHub Pages. Every change —
 whether from the editor or a file edit — rebuilds the site automatically in about a minute.
@@ -72,7 +75,8 @@ If the sheet can't be read, the site keeps the last ratings it had (`scripts/syn
 
 ## The entrance and the "changes in progress" line
 
-The home page opens with the zipper (once per visit; links straight to a zone skip it).
+The home page opens with a cardboard box you scroll (or swipe) to tear open; click or Enter opens it
+for you. Once per visit; links straight to a zone skip it. Words and font: `intro` in `src/scene.config.ts`.
 The "changes are being made" line at the bottom is in **Site text → Under construction notice**.
 
 ## Run it on your computer (optional)
@@ -89,7 +93,9 @@ Then open http://localhost:4321.
 | What | File / folder |
 | --- | --- |
 | Site text, zones, tabs, filters | `src/data/site.json` |
-| The world art / camera / terminal | `src/components/world/`, `src/scripts/world.js`, `src/styles/world.css` |
+| The world art (one file per piece) | `public/art/` — see ART-README.md |
+| Where each piece sits / what it does | `src/scene.config.ts` |
+| Camera / terminal / intro code | `src/components/world/`, `src/scripts/world.js`, `src/styles/world.css` |
 | Media ratings | `src/data/media.json` |
 | Entries (photo stacks) | `src/content/gallery/<zone>/<tab>/<entry>/` |
 | Colors and fonts | `src/styles/global.css` |
