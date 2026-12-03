@@ -256,6 +256,7 @@ function Editor({ gh, siteUrl, onLock }) {
           </button>
         </div>
       </header>
+      <PhoneSetup gh={gh} siteUrl={siteUrl} notify={notify} />
       <nav class="ed-tabs">
         {TABS.map(([k, label]) => (
           <button class={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
@@ -291,5 +292,62 @@ function DeployBadge({ d }) {
     <a class="badge bad" href={d.url} target="_blank" rel="noopener">
       Publish failed — details
     </a>
+  );
+}
+
+/* If this device is signed in but no password has been saved to the site yet,
+   other devices (your phone) would be asked for the GitHub token. Fix it right here. */
+function PhoneSetup({ gh, siteUrl, notify }) {
+  const [need, setNeed] = useState(false);
+  const [pw, setPw] = useState('');
+  const [pw2, setPw2] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    fetchPublishedKey(siteUrl).then((k) => setNeed(!k));
+  }, []);
+  if (!need) return null;
+  const save = async (e) => {
+    e.preventDefault();
+    setErr('');
+    if (pw.length < 8) return setErr('Pick a password with at least 8 characters.');
+    if (pw !== pw2) return setErr('Passwords don’t match.');
+    setBusy(true);
+    try {
+      await gh.commit([await keyFileChange(gh.token, pw)], 'Editor: set password');
+      clearOldVault();
+      setNeed(false);
+      notify('Password saved! On your phone, open the editor and just enter the password (give it a minute to go live).');
+    } catch (e2) {
+      setErr(e2.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <form class="phone-setup" onSubmit={save}>
+      <strong>One more step: set your editor password</strong>
+      <p class="muted">
+        Right now only this device is signed in. Choose a password and every other device (like your phone) will only need that — no
+        GitHub token.
+      </p>
+      <div class="grid3">
+        <label>
+          Password
+          <input type="password" value={pw} onInput={(e) => setPw(e.target.value)} autoComplete="new-password" />
+        </label>
+        <label>
+          Repeat password
+          <input type="password" value={pw2} onInput={(e) => setPw2(e.target.value)} autoComplete="new-password" />
+        </label>
+        <label>
+          &nbsp;
+          <button class="btn primary" disabled={busy || !pw}>
+            {busy ? 'Saving…' : 'Save password'}
+          </button>
+        </label>
+      </div>
+      {err && <p class="error">{err}</p>}
+    </form>
   );
 }
