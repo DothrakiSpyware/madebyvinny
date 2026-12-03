@@ -1,11 +1,14 @@
 # Builds the site and publishes it to GitHub Pages on every push to main
-# (including every save from the /admin editor).
+# (including every save from the /admin editor), and every 6 hours so changes
+# in the linked Google Sheet (Media ratings) show up on their own.
 name: Publish site
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 */6 * * *'
 
 permissions:
   contents: read

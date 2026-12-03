@@ -21,6 +21,10 @@ export async function getStaticPaths() {
     ...stacks
       .filter((s) => live.some((c) => c.slug === s.category && c.type === 'photos'))
       .map((s) => ({ params: { path: `${s.category}/${s.slug}` } })),
+    // each album gets its own page in the Music zone
+    ...live
+      .filter((c) => c.type === 'media')
+      .flatMap((c) => (getMedia().albums || []).map((m) => ({ params: { path: `${c.slug}/${m.slug}` } }))),
   ];
 }
 
@@ -28,7 +32,10 @@ const route = Astro.params.path || '';
 const stacks = await getAllStacks();
 const media = getMedia();
 const zone = categories.find((c) => c.slug === route.split('/')[0]);
-const entry = route.includes('/') ? stacks.find((s) => `${s.category}/${s.slug}` === route) : null;
+const entry = route.includes('/')
+  ? stacks.find((s) => `${s.category}/${s.slug}` === route) ||
+    (zone?.type === 'media' ? (media.albums || []).find((m) => `${zone.slug}/${m.slug}` === route) && { title: (media.albums || []).find((m) => `${zone.slug}/${m.slug}` === route).title, summary: '' } : null)
+  : null;
 const title = entry
   ? `${entry.title} · ${zone.name}`
   : zone

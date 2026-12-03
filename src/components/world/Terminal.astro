@@ -169,7 +169,25 @@ const show = (key) => (active === key ? {} : { hidden: true });
                   return (
                     <ol class="media" data-media={s.slug} hidden={i !== 0}>
                       {list.length === 0 && <li class="dim">&gt; EMPTY.</li>}
-                      {list.map((m) => (
+                      {list.map((m) =>
+                        s.slug === 'albums' ? (
+                          <li>
+                            <a href={u(`/${c.slug}/${m.slug}/`)} data-go class="album-row">
+                              {m.photo ? <img src={m.photo} alt="" loading="lazy" /> : <span class="vinyl" aria-hidden="true" />}
+                              <span class="a-main">
+                                <span class="m-title">{m.title}</span>
+                                <span class="m-by">
+                                  {[m.by, m.status, m.dateLabel, m.tracks.length ? `${m.tracks.length} tracks` : ''].filter(Boolean).join(' · ')}
+                                </span>
+                              </span>
+                              {m.rating != null && (
+                                <span class="m-score">
+                                  <span aria-hidden="true">{bar(m.rating)}</span> {m.rating}/10
+                                </span>
+                              )}
+                            </a>
+                          </li>
+                        ) : (
                         <li>
                           <details>
                             <summary>
@@ -201,7 +219,8 @@ const show = (key) => (active === key ? {} : { hidden: true });
                             )}
                           </details>
                         </li>
-                      ))}
+                        ),
+                      )}
                     </ol>
                   );
                 })}
@@ -273,6 +292,68 @@ const show = (key) => (active === key ? {} : { hidden: true });
             </section>
           );
         })
+      }
+
+      {/* ───────── one panel per album: cover + song by song ───────── */}
+      {
+        zones
+          .filter((z) => z.media)
+          .flatMap(({ c }) =>
+            items
+              .filter((m) => m.sub === 'albums')
+              .map((m) => {
+                const key = `${c.slug}/${m.slug}`;
+                return (
+                  <section class="panel" data-panel={key} {...show(key)}>
+                    <header class="t-head">
+                      <span class="t-path">
+                        MBV://{key}
+                        <span class="cursor">_</span>
+                      </span>
+                      <button type="button" class="t-btn" data-back>[ESC] STEP BACK</button>
+                    </header>
+                    <div class="album-top">
+                      {m.photo ? <img src={m.photo} alt={`${m.title} cover`} class="album-cover" /> : <span class="vinyl big" aria-hidden="true" />}
+                      <div>
+                        <h1 class="t-title">{m.title}</h1>
+                        <dl class="facts">
+                          {m.by && (<><dt>ARTIST</dt><dd>{m.by}</dd></>)}
+                          {m.rating != null && (<><dt>RATING</dt><dd><span aria-hidden="true">{bar(m.rating)}</span> {m.rating}/10</dd></>)}
+                          {m.dateLabel && (<><dt>DATE</dt><dd>{m.dateLabel}</dd></>)}
+                          {m.status && (<><dt>STATUS</dt><dd>{m.status}</dd></>)}
+                        </dl>
+                      </div>
+                    </div>
+                    {m.noteHtml && <p class="t-note" set:html={m.noteHtml} />}
+                    {m.tracks.length > 0 && (
+                      <ol class="songs">
+                        {m.tracks.map((t, i) => (
+                          <li>
+                            <span class="s-n">{pad(i + 1)}</span>
+                            <span class="s-name">
+                              {t.name}
+                              {t.tag && <em>{t.tag}</em>}
+                              {t.note && <small>{t.note}</small>}
+                            </span>
+                            <span class="s-r">{t.rating != null ? t.rating : '—'}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                    {m.link && (
+                      <a href={m.link} class="t-link">
+                        LISTEN ↗
+                      </a>
+                    )}
+                    <p>
+                      <a href={u(`/${c.slug}/`)} data-go class="t-btn back-link">
+                        ‹ ALL {c.name.toUpperCase()}
+                      </a>
+                    </p>
+                  </section>
+                );
+              }),
+          )
       }
 
       {/* ───────── about ───────── */}

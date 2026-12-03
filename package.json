@@ -6,9 +6,10 @@
   "scripts": {
     "predev": "node scripts/convert-heic.mjs",
     "dev": "astro dev",
-    "prebuild": "node scripts/convert-heic.mjs",
+    "prebuild": "node scripts/convert-heic.mjs && node scripts/sync-media.mjs",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "sync-media": "node scripts/sync-media.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",

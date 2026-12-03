@@ -48,6 +48,20 @@ on the sign-in screen.
 Forgot the password? Click "Change password / new GitHub token" and paste the token
 (or generate a new one).
 
+## Media ratings from Google Sheets
+
+Ratings can live in a Google Sheet instead of the editor. The starter sheet ("Made by Vinny — Media
+ratings" in Google Drive) has tabs **Albums, Books, Movies, TV, Music, Art** (you type here),
+**Tracks** (one row per song; Album must match the album's Title), and **Total** (fills itself
+with formulas; the site reads this one). Keep the tab names and row-1 headers as they are.
+
+1. In the sheet: **Share → General access → Anyone with the link → Viewer**. Copy the link.
+2. Editor → **Media ratings → Google Sheet** → paste the link → **Link sheet**.
+3. Done. The site re-reads the sheet every 6 hours; **Sync now** pulls immediately.
+
+Photo column: any image link (Google Drive images work if shared "Anyone with the link").
+If the sheet can't be read, the site keeps the last ratings it had (`scripts/sync-media.mjs`).
+
 ## The entrance and the "changes in progress" line
 
 The home page opens with the zipper (once per visit; links straight to a zone skip it).

@@ -23,6 +23,8 @@ export default function MediaPanel({ gh, siteData, saved, notify }) {
       });
   }, []);
 
+  const linked = siteData.site.mediaSheet;
+  if (linked) return <SheetLink {...{ gh, siteData, saved, notify }} />;
   if (!subs.length) return <p class="muted">No ratings-list hobby exists. Add one under “Hobbies & tabs”.</p>;
   if (!data) return <p class="muted">Loading…</p>;
 
@@ -65,6 +67,7 @@ export default function MediaPanel({ gh, siteData, saved, notify }) {
 
   return (
     <section>
+      <SheetLink {...{ gh, siteData, saved, notify }} />
       <div class="row between">
         <h2>Media ratings</h2>
         <button
@@ -226,4 +229,78 @@ function toIso(d) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
   const m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);
   return m ? `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : '';
+}
+
+/* ───────── Google Sheet link ───────── */
+const SITE_JSON = 'src/data/site.json';
+const idOf = (l) => String(l || '').match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]{20,})/)?.[1];
+
+function SheetLink({ gh, siteData, saved, notify }) {
+  const current = siteData.site.mediaSheet || '';
+  const [link, setLink] = useState(current);
+  const [busy, setBusy] = useState('');
+  const saveLink = async (value) => {
+    if (value && !idOf(value)) return notify('That doesn’t look like a Google Sheets link (it should contain /spreadsheets/d/…).', 'bad');
+    setBusy('Saving…');
+    try {
+      const next = { ...siteData, site: { ...siteData.site, mediaSheet: value } };
+      const sha = await gh.commit([{ path: SITE_JSON, text: JSON.stringify(next, null, 2) + '\n' }], value ? 'Link Media ratings to Google Sheet' : 'Unlink Media Google Sheet');
+      await saved(sha, value ? 'Linked! The site pulls from your sheet in about a minute.' : 'Unlinked. Ratings are edited here again.');
+    } catch (e) {
+      notify(e.message, 'bad');
+    } finally {
+      setBusy('');
+    }
+  };
+  const syncNow = async () => {
+    setBusy('Syncing…');
+    try {
+      const sha = await gh.commit(
+        [{ path: 'src/data/media-sync.json', text: JSON.stringify({ requested: new Date().toISOString() }) + '\n' }],
+        'Sync Media ratings from Google Sheet',
+      );
+      await saved(sha, 'Pulling from your sheet — live in about a minute.');
+    } catch (e) {
+      notify(e.message, 'bad');
+    } finally {
+      setBusy('');
+    }
+  };
+  return (
+    <fieldset class="sheet-link">
+      <legend>Google Sheet</legend>
+      {current ? (
+        <>
+          <p>
+            Your ratings come from your Google Sheet. Edit them there; the site picks up changes every 6 hours, or right away with
+            <strong> Sync now</strong>.
+          </p>
+          <div class="row">
+            <button class="btn primary" onClick={syncNow} disabled={!!busy}>
+              {busy || 'Sync now'}
+            </button>
+            <a class="btn ghost" href={current} target="_blank" rel="noopener">
+              Open sheet ↗
+            </a>
+            <button class="link danger" onClick={() => confirm('Unlink the sheet and edit ratings here instead?') && saveLink('')} disabled={!!busy}>
+              Unlink
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p class="muted">
+            Keep your ratings in Google Sheets instead: share the sheet as <em>Anyone with the link → Viewer</em>, paste its link here,
+            and the site keeps itself up to date.
+          </p>
+          <div class="row">
+            <input value={link} onInput={(e) => setLink(e.target.value)} placeholder="https://docs.google.com/spreadsheets/d/…" style="flex:1" />
+            <button class="btn primary" onClick={() => saveLink(link.trim())} disabled={!!busy || !link.trim()}>
+              {busy || 'Link sheet'}
+            </button>
+          </div>
+        </>
+      )}
+    </fieldset>
+  );
 }

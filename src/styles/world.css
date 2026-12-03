@@ -1619,3 +1619,96 @@ html.zip .zipper {
     opacity: 0;
   }
 }
+
+/* albums */
+.album-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.45rem 0.2rem;
+  text-decoration: none;
+}
+.album-row:hover,
+.album-row:focus-visible {
+  background: rgba(125, 252, 154, 0.08);
+  outline: none;
+}
+.album-row img,
+.vinyl {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid var(--phos-dim);
+  display: block;
+}
+.a-main {
+  display: grid;
+  min-width: 0;
+}
+.vinyl {
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #0a1a10 0 3px, #12301e 3px 4px);
+  position: relative;
+}
+.vinyl::after {
+  content: '';
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: var(--phos-dim);
+}
+.vinyl.big {
+  width: 140px;
+  height: 140px;
+  flex: none;
+}
+.album-top {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.album-cover {
+  width: min(220px, 40vw);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--phos);
+  box-shadow: 0 0 18px rgba(125, 252, 154, 0.2);
+}
+.songs {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  border-top: 1px dashed var(--phos-dim);
+}
+.songs li {
+  display: grid;
+  grid-template-columns: 2.2em 1fr auto;
+  gap: 0.7rem;
+  padding: 0.45rem 0.2rem;
+  border-bottom: 1px dashed rgba(125, 252, 154, 0.25);
+  font-size: 0.88rem;
+}
+.s-n {
+  opacity: 0.55;
+}
+.s-name em {
+  margin-left: 0.5rem;
+  color: #ffcf70;
+  font-style: normal;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+.s-name small {
+  display: block;
+  opacity: 0.7;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+.s-r {
+  font-family: var(--crt);
+  font-size: 1.3rem;
+  line-height: 1;
+}
