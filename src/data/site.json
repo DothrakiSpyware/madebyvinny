@@ -230,5 +230,37 @@
   ],
   "world": {
     "cabinMessage": "Still building… check back soon."
+  },
+  "screen": {
+    "brand": {
+      "small": "made by",
+      "big": "vinny"
+    },
+    "listButton": "List view",
+    "hint": "Click something to look closer",
+    "hintTouch": "Tap twice to go in · swipe to look around",
+    "clockLabel": "Stamford",
+    "goIn": "Click to go in",
+    "goInTouch": "Tap again to go in",
+    "comingSoonLabel": "Coming soon",
+    "comingSoonMessage": "Coming soon. Still tuning it.",
+    "lockedName": "Cabin",
+    "lockedTitle": "Access denied",
+    "backButton": "[ESC] Step back",
+    "present": {
+      "enabled": true,
+      "to": "whoever may be interested",
+      "message": [
+        "I change things everyday",
+        "Things will be moving, breaking and updating while I build it."
+      ],
+      "from": "Vinny",
+      "stamp": "Beta",
+      "finishLabel": "Finished by",
+      "finish": "2027-01-01",
+      "ribbon": "✰ BETA ✦ BETA  ",
+      "button": "Click to unwrap",
+      "buttonTouch": "Tap to unwrap"
+    }
   }
 }
