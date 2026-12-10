@@ -1,4 +1,4 @@
-// The world: camera, zones, terminal, routing and the unzip entrance.
+// The world: camera, zones, terminal, routing and the wrapped-present entrance.
 //
 //  Overview  → the whole landscape (the home page)
 //  Approach  → hover / focus / first tap: the object glows, a label shows, the camera leans in
@@ -444,105 +444,42 @@ go(route, { push: false, instant: true });
 history.replaceState({ r: route }, '');
 requestAnimationFrame(frame);
 
-/* ───────────── the unzip ───────────── */
-const zipper = $('[data-zipper]');
-if (!root.classList.contains('zip')) zipper.remove();
-else unzip();
+/* ───────────── the present ───────────── */
+const present = $('[data-present]');
+if (!root.classList.contains('wrapped')) present.remove();
+else unwrap();
 
-function unzip() {
-  const L = $('[data-half-l]', zipper), R = $('[data-half-r]', zipper);
-  const SL = $('[data-seam-l]', zipper), SR = $('[data-seam-r]', zipper);
-  const pull = $('[data-pull]', zipper);
+function unwrap() {
+  // the countdown on the tag, in Stamford days
+  const count = $('[data-countdown]', present);
+  const days = Math.ceil((new Date(`${present.dataset.finish}T00:00:00-05:00`) - Date.now()) / 864e5);
+  count.textContent =
+    days > 1 ? `${days} days to go` : days === 1 ? '1 day to go!' : days === 0 ? 'Any minute now…' : 'Almost there…';
+  if (matchMedia('(hover: none)').matches) $('.unwrap-key', present).textContent = 'Tap to unwrap';
+
+  const btn = $('[data-unwrap]', present);
+  btn.focus({ preventScroll: true });
+  let opened = false;
   const done = () => {
     try {
-      sessionStorage.setItem('mbv-unzipped', '1');
+      sessionStorage.setItem('mbv-unwrapped', '1');
     } catch {}
-    zipper.remove();
-    root.classList.remove('zip');
+    present.remove();
+    root.classList.remove('wrapped');
   };
-  if (reduce) {
-    zipper.classList.add('fade');
-    return setTimeout(done, 450);
-  }
-  const pts = (arr) => arr.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
-  // p: how far down the zipper is (0–1); q: how far the halves have fallen away afterwards
-  const draw = (p, q = 0, seamLen = 1) => {
-    const gTop = 46 * p;
-    const edge = Array.from({ length: 9 }, (_, k) => {
-      const t = k / 8;
-      return [gTop * (1 - t) ** 1.7, p * 100 * t];
-    });
-    const off = q * 60;
-    const left = edge.map(([g, y]) => [50 - g - off, y]);
-    const right = edge.map(([g, y]) => [50 + g + off, y]);
-    L.setAttribute('points', pts([[-off, 0], ...left, [50 - off, 100], [-off, 100]]));
-    R.setAttribute('points', pts([[100 + off, 0], ...right, [50 + off, 100], [100 + off, 100]]));
-    SL.setAttribute('points', pts([...left, [50 - off, p * 100 + (1 - p) * 100 * seamLen]]));
-    SR.setAttribute('points', pts([...right, [50 + off, p * 100 + (1 - p) * 100 * seamLen]]));
-    pull.style.top = `${p * 100}%`;
-    pull.style.opacity = String(1 - q * 3);
-  };
-  let p = 0;
-  let opening = false;
-  const t0 = performance.now();
-  // 1) the seam of light draws itself down the middle
-  const seam = (now) => {
-    const k = clamp((now - t0) / 420, 0, 1);
-    if (!opening) draw(0, 0, ease(k));
-    if (k < 1 && !opening) requestAnimationFrame(seam);
-    else zipper.classList.add('ready');
-  };
-  requestAnimationFrame(seam);
-  // 2) it opens by itself after ~2s, or when you click / drag the pull
   const open = () => {
-    if (opening) return;
-    opening = true;
-    const from = p;
-    const dur = 1350 * (1 - from) + 1;
-    const s = performance.now();
-    const step = (now) => {
-      const k = clamp((now - s) / dur, 0, 1);
-      p = from + (1 - from) * ease(k);
-      draw(p);
-      if (k < 1) return requestAnimationFrame(step);
-      const s2 = performance.now();
-      const fall = (n2) => {
-        const k2 = clamp((n2 - s2) / 380, 0, 1);
-        draw(1, ease(k2));
-        if (k2 < 1) requestAnimationFrame(fall);
-        else done();
-      };
-      requestAnimationFrame(fall);
-    };
-    requestAnimationFrame(step);
+    if (opened) return;
+    opened = true;
+    removeEventListener('keydown', key);
+    present.classList.add(reduce ? 'fade' : 'open'); // the timing lives in world.css
+    setTimeout(done, reduce ? 450 : 1700);
   };
-  const auto = setTimeout(open, 2000);
-  let pulling = false;
-  pull.addEventListener('pointerdown', (e) => {
-    clearTimeout(auto);
-    pulling = true;
-    pull.setPointerCapture(e.pointerId);
-    e.preventDefault();
-  });
-  pull.addEventListener('pointermove', (e) => {
-    if (!pulling || opening) return;
-    p = clamp(e.clientY / vh, p, 1);
-    draw(p);
-    if (p > 0.6) open();
-  });
-  pull.addEventListener('pointerup', () => {
-    pulling = false;
-    open();
-  });
-  zipper.addEventListener('click', () => {
-    clearTimeout(auto);
-    open();
-  });
-  addEventListener('keydown', function k(e) {
-    if (['Enter', ' ', 'Escape'].includes(e.key) && document.contains(zipper)) {
-      clearTimeout(auto);
+  const key = (e) => {
+    if (['Enter', ' ', 'Escape'].includes(e.key)) {
+      e.preventDefault();
       open();
-      removeEventListener('keydown', k);
     }
-  });
+  };
+  present.addEventListener('click', open);
+  addEventListener('keydown', key);
 }

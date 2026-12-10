@@ -1,0 +1,57 @@
+---
+// The entrance: the whole screen is a wrapped present, with a gift tag saying the site is still
+// a work in progress. Click / tap / Enter unwraps it: the bow pops, the ribbons slide off and the
+// paper tears open onto the world. Once per visit, home page only (links to a zone skip it).
+// Animated with transforms + opacity only; the opening is in unwrap() in src/scripts/world.js.
+
+// ── Edit these to change the tag ──
+const FINISH = '2027-01-01'; // the "finished by" date (YYYY-MM-DD); the countdown counts to it
+const tag = {
+  to: 'whoever found this early',
+  lines: ['Still wrapping this one.', 'Things will move, break and change while I build it.'],
+  from: 'Vinny',
+};
+
+const [y, m, d] = FINISH.split('-').map(Number);
+const pretty = `${m}/${d}/${y}`;
+const ribbon = Array.from({ length: 14 }, () => 'WORK IN PROGRESS ✦ BETA ✦ ').join('');
+---
+
+<div class="present" data-present data-finish={FINISH} role="dialog" aria-label={`A present: this site is a beta, finished by ${pretty}`}>
+  <div class="paper paper-l" data-paper-l></div>
+  <div class="paper paper-r" data-paper-r></div>
+
+  <div class="ribbon ribbon-v" data-ribbon-v aria-hidden="true"><span>{ribbon}</span></div>
+  <div class="ribbon ribbon-h" data-ribbon-h aria-hidden="true"><span>{ribbon}</span></div>
+
+  <div class="bow" data-bow aria-hidden="true">
+    <svg viewBox="0 0 200 120">
+      <path class="loop" d="M100 60 C70 10 10 0 14 40 C18 80 70 76 100 60 Z" />
+      <path class="loop" d="M100 60 C130 10 190 0 186 40 C182 80 130 76 100 60 Z" />
+      <path class="tail" d="M96 64 L70 118 L84 112 L92 120 L102 66 Z" />
+      <path class="tail" d="M104 64 L130 118 L116 112 L108 120 L98 66 Z" />
+      <path class="loop-in" d="M100 60 C78 30 40 24 38 42 C36 60 74 66 100 60 Z" />
+      <path class="loop-in" d="M100 60 C122 30 160 24 162 42 C164 60 126 66 100 60 Z" />
+      <rect class="knot" x="86" y="46" width="28" height="28" rx="7" />
+    </svg>
+  </div>
+
+  <div class="gift-tag" data-gift-tag>
+    <span class="tag-string" aria-hidden="true"></span>
+    <div class="tag-card">
+      <span class="tag-hole" aria-hidden="true"></span>
+      <p class="tag-stamp">Beta</p>
+      <p class="tag-to">To: <em>{tag.to}</em></p>
+      {tag.lines.map((l) => <p class="tag-line">{l}</p>)}
+      <p class="tag-due">
+        Finished by <strong>{pretty}</strong>
+      </p>
+      <p class="tag-count" data-countdown></p>
+      <p class="tag-from">— {tag.from}</p>
+    </div>
+  </div>
+
+  <button type="button" class="unwrap" data-unwrap>
+    <span class="unwrap-key">Click to unwrap</span>
+  </button>
+</div>

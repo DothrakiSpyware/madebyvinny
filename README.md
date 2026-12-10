@@ -72,7 +72,9 @@ If the sheet can't be read, the site keeps the last ratings it had (`scripts/syn
 
 ## The entrance and the "changes in progress" line
 
-The home page opens with the zipper (once per visit; links straight to a zone skip it).
+The home page opens with a wrapped present whose gift tag says the site is a beta, finished by 1/1/2027
+with a live countdown. Click, tap or Enter unwraps it (once per visit; links straight to a zone skip it).
+The tag text and date are at the top of `src/components/world/Present.astro`.
 The "changes are being made" line at the bottom is in **Site text → Under construction notice**.
 
 ## Run it on your computer (optional)

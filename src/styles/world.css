@@ -1178,67 +1178,321 @@ a.dir-row:focus-visible {
   font-size: 1.2rem;
 }
 
-/* ───────── the unzip ───────── */
-.zipper {
+/* ───────── the present (entrance) ─────────
+   The whole screen is wrapping paper with a ribbon, a bow and a gift tag.
+   Opening = .open: tag drops, bow pops off, ribbons slide away, paper tears apart.
+   Transforms and opacity only. */
+.present {
   display: none;
 }
-html.zip .zipper {
+html.wrapped .present {
   display: block;
   position: fixed;
   inset: 0;
   z-index: 20;
+  overflow: hidden;
   cursor: pointer;
+  --rw: clamp(44px, 8vmin, 86px); /* ribbon width */
+  --ry: 36%; /* where the ribbons cross, from the top */
 }
-.zipper svg {
+.paper {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  background-color: var(--rust);
+  background-image:
+    radial-gradient(circle at 25% 25%, var(--mustard) 0 5px, transparent 6px),
+    radial-gradient(circle at 75% 75%, var(--cream) 0 3.5px, transparent 4.5px),
+    repeating-linear-gradient(45deg, transparent 0 20px, rgba(0, 0, 0, 0.07) 20px 40px);
+  background-size: 64px 64px, 64px 64px, auto;
+  will-change: transform;
+  transition: transform 0.9s cubic-bezier(0.55, 0, 0.75, 0.4) 0.62s;
 }
-.half {
-  fill: #0b0b0b;
+.paper-l {
+  clip-path: polygon(0 0, 50% 0%, 51.3% 4.16667%, 48.7% 8.33333%, 51.3% 12.5%, 48.7% 16.6667%, 51.3% 20.8333%, 48.7% 25%, 51.3% 29.1667%, 48.7% 33.3333%, 51.3% 37.5%, 48.7% 41.6667%, 51.3% 45.8333%, 48.7% 50%, 51.3% 54.1667%, 48.7% 58.3333%, 51.3% 62.5%, 48.7% 66.6667%, 51.3% 70.8333%, 48.7% 75%, 51.3% 79.1667%, 48.7% 83.3333%, 51.3% 87.5%, 48.7% 91.6667%, 51.3% 95.8333%, 50% 100%, 0 100%);
+  transform-origin: 0 100%;
 }
-.seam {
-  fill: none;
-  stroke: #f4e9c8;
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
+.paper-r {
+  clip-path: polygon(100% 0, 50% 0%, 51.3% 4.16667%, 48.7% 8.33333%, 51.3% 12.5%, 48.7% 16.6667%, 51.3% 20.8333%, 48.7% 25%, 51.3% 29.1667%, 48.7% 33.3333%, 51.3% 37.5%, 48.7% 41.6667%, 51.3% 45.8333%, 48.7% 50%, 51.3% 54.1667%, 48.7% 58.3333%, 51.3% 62.5%, 48.7% 66.6667%, 51.3% 70.8333%, 48.7% 75%, 51.3% 79.1667%, 48.7% 83.3333%, 51.3% 87.5%, 48.7% 91.6667%, 51.3% 95.8333%, 50% 100%, 100% 100%);
+  transform-origin: 100% 100%;
 }
-.pull {
+.ribbon {
+  position: absolute;
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(var(--rib-dir), #b9862f 0 9%, var(--mustard) 9% 91%, #b9862f 91%);
+  color: var(--rust-dark);
+  font-family: var(--stencil);
+  font-size: calc(var(--rw) * 0.34);
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), 0 6px 14px rgba(0, 0, 0, 0.18);
+  transition: transform 0.55s cubic-bezier(0.6, 0, 0.8, 0.3);
+}
+.ribbon-v {
+  --rib-dir: 90deg;
+  left: 50%;
+  top: -2vh;
+  width: var(--rw);
+  height: 104vh;
+  translate: -50% 0;
+  writing-mode: vertical-rl;
+  transition-delay: 0.22s;
+}
+.ribbon-h {
+  --rib-dir: 180deg;
+  top: var(--ry);
+  left: -2vw;
+  height: var(--rw);
+  width: 104vw;
+  translate: 0 -50%;
+  transition-delay: 0.3s;
+}
+.bow {
   position: absolute;
   left: 50%;
-  top: 0;
-  translate: -50% 0;
-  width: 30px;
-  height: 54px;
-  border: 0;
-  padding: 0;
-  background: #f4e9c8;
-  color: #0b0b0b;
-  font-family: var(--mono);
-  font-size: 0.55rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  cursor: grab;
-  touch-action: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+  top: var(--ry);
+  width: clamp(150px, 26vmin, 290px);
+  translate: -50% -52%;
+  animation: bow-wiggle 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
 }
-.pull span {
-  writing-mode: vertical-rl;
+.bow svg {
   display: block;
-  margin: 6px auto 0;
+  width: 100%;
+  overflow: visible;
 }
-.zipper.ready .pull {
-  opacity: 1;
+.bow path,
+.bow rect {
+  stroke: var(--rust-dark);
+  stroke-width: 3;
+  stroke-linejoin: round;
 }
-.zipper.fade {
+.bow .loop,
+.bow .tail {
+  fill: var(--mustard);
+}
+.bow .loop-in {
+  fill: #b9862f;
+  stroke: none;
+}
+.bow .knot {
+  fill: #c9922f;
+}
+@keyframes bow-wiggle {
+  0%,
+  70%,
+  100% {
+    transform: none;
+  }
+  78% {
+    transform: rotate(-4deg) scale(1.04);
+  }
+  86% {
+    transform: rotate(3deg) scale(1.04);
+  }
+  93% {
+    transform: rotate(-1deg);
+  }
+}
+.gift-tag {
+  --tw: clamp(240px, 36vmin, 340px);
+  position: absolute;
+  top: calc(var(--ry) + var(--rw) * 0.2);
+  left: calc(50% + 3vmin);
+  width: var(--tw);
+  margin-left: calc(var(--tw) / -2);
+  transform-origin: 50% 0;
+  animation: tag-swing 4.5s ease-in-out infinite alternate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tag-string {
+  width: 2px;
+  height: clamp(46px, 9vmin, 84px);
+  background: var(--cream);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+}
+.tag-card {
+  position: relative;
+  width: 100%;
+  margin-top: -6px;
+  padding: 2.2rem 1.3rem 1.2rem;
+  background: var(--cream);
+  color: var(--gun);
+  font-family: var(--mono);
+  font-size: clamp(0.74rem, 1.5vmin, 0.88rem);
+  line-height: 1.45;
+  text-align: center;
+  clip-path: polygon(16% 0, 84% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+  box-shadow: inset 0 0 0 2px rgba(122, 60, 32, 0.25);
+}
+.tag-card p {
+  margin: 0;
+}
+.tag-hole {
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--rust);
+  box-shadow: 0 0 0 3px var(--mustard);
+}
+.tag-stamp {
+  position: absolute;
+  top: 1.2rem;
+  right: 0.9rem;
+  padding: 0.05rem 0.45rem;
+  border: 2px solid var(--rust);
+  color: var(--rust);
+  font-family: var(--stencil);
+  font-size: 1.05em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  rotate: 12deg;
+  opacity: 0.85;
+}
+.tag-to {
+  text-align: left;
+  margin-bottom: 0.7rem !important;
+  font-size: 0.92em;
+}
+.tag-to em {
+  font-style: normal;
+  border-bottom: 1px dashed var(--wood);
+}
+.tag-line {
+  font-size: 0.92em;
+}
+.tag-due {
+  margin-top: 0.8rem !important;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--wood);
+  font-size: 0.82em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tag-due strong {
+  display: block;
+  font-family: var(--stencil);
+  font-weight: 400;
+  font-size: 2.2em;
+  letter-spacing: 0.06em;
+  color: var(--rust-dark);
+  line-height: 1.15;
+}
+.tag-count {
+  font-size: 0.82em;
+  color: var(--wood-dark);
+}
+.tag-from {
+  text-align: right;
+  margin-top: 0.5rem !important;
+  font-style: italic;
+}
+@keyframes tag-swing {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+.unwrap {
+  position: absolute;
+  left: 50%;
+  bottom: max(4vh, 1.2rem);
+  translate: -50% 0;
+  border: 0;
+  padding: 0.55rem 1.1rem;
+  background: var(--gun);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+  animation: nudge 1.6s ease-in-out infinite;
+  transition: opacity 0.2s;
+}
+.unwrap:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+/* opening */
+.present.open {
+  pointer-events: none;
+}
+.present.open .unwrap {
+  opacity: 0;
+}
+.present.open .gift-tag {
+  animation: tag-fall 0.55s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+}
+.present.open .bow {
+  animation: bow-pop 0.5s cubic-bezier(0.3, 0, 0.7, 1) forwards;
+}
+.present.open .ribbon-v {
+  transform: translateY(-112vh);
+}
+.present.open .ribbon-h {
+  transform: translateX(112vw);
+}
+.present.open .paper-l {
+  transform: translate(-80vw, 8vh) rotate(-12deg);
+}
+.present.open .paper-r {
+  transform: translate(80vw, 8vh) rotate(12deg);
+}
+@keyframes tag-fall {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: translateY(110vh) rotate(28deg);
+  }
+}
+@keyframes bow-pop {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: translateY(-70vh) rotate(-25deg) scale(0.7);
+    opacity: 0;
+  }
+}
+.present.fade {
   animation: fade-out 0.45s forwards;
 }
 @keyframes fade-out {
   to {
     opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bow,
+  .gift-tag,
+  .unwrap {
+    animation: none;
   }
 }
 

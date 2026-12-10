@@ -1,0 +1,332 @@
+{
+ "sky/sky-day": {
+  "src": "/_art/sky/sky-day.webp?v=1dea2dc170",
+  "aspect": 0.5625,
+  "px": [
+   3840,
+   2160
+  ],
+  "from": "public/art/sky/sky-day.svg",
+  "hash": "1dea2dc170"
+ },
+ "sky/sky-dusk": {
+  "src": "/_art/sky/sky-dusk.webp?v=2b50f4360d",
+  "aspect": 0.5625,
+  "px": [
+   3840,
+   2160
+  ],
+  "from": "public/art/sky/sky-dusk.svg",
+  "hash": "2b50f4360d"
+ },
+ "sky/sky-night": {
+  "src": "/_art/sky/sky-night.webp?v=046a3a933e",
+  "aspect": 0.5625,
+  "px": [
+   3840,
+   2160
+  ],
+  "from": "public/art/sky/sky-night.svg",
+  "hash": "046a3a933e"
+ },
+ "sky/sun": {
+  "src": "/_art/sky/sun.webp?v=7d3a3bbad8",
+  "aspect": 1,
+  "px": [
+   660,
+   660
+  ],
+  "from": "public/art/sky/sun.svg",
+  "hash": "7d3a3bbad8"
+ },
+ "sky/moon": {
+  "src": "/_art/sky/moon.webp?v=7b7f09baa2",
+  "aspect": 1,
+  "px": [
+   480,
+   480
+  ],
+  "from": "public/art/sky/moon.svg",
+  "hash": "7b7f09baa2"
+ },
+ "sky/cloud-1": {
+  "src": "/_art/sky/cloud-1.webp?v=99deaa8815",
+  "aspect": 0.34375,
+  "px": [
+   960,
+   330
+  ],
+  "from": "public/art/sky/cloud-1.svg",
+  "hash": "99deaa8815"
+ },
+ "sky/cloud-2": {
+  "src": "/_art/sky/cloud-2.webp?v=9cdad1353c",
+  "aspect": 0.375,
+  "px": [
+   720,
+   270
+  ],
+  "from": "public/art/sky/cloud-2.svg",
+  "hash": "9cdad1353c"
+ },
+ "sky/cloud-3": {
+  "src": "/_art/sky/cloud-3.webp?v=28f75628c2",
+  "aspect": 0.33333,
+  "px": [
+   720,
+   240
+  ],
+  "from": "public/art/sky/cloud-3.svg",
+  "hash": "28f75628c2"
+ },
+ "sky/cloud-key": {
+  "src": "/_art/sky/cloud-key.webp?v=c86dbf8f51",
+  "aspect": 0.37333,
+  "px": [
+   450,
+   168
+  ],
+  "from": "public/art/sky/cloud-key.svg",
+  "hash": "c86dbf8f51"
+ },
+ "mountains/mountain-far": {
+  "src": "/_art/mountains/mountain-far.webp?v=d7ddd874d6",
+  "aspect": 0.19792,
+  "px": [
+   3840,
+   760
+  ],
+  "from": "public/art/mountains/mountain-far.svg",
+  "hash": "d7ddd874d6"
+ },
+ "mountains/mountain-near": {
+  "src": "/_art/mountains/mountain-near.webp?v=2e365bebfd",
+  "aspect": 0.20833,
+  "px": [
+   3840,
+   800
+  ],
+  "from": "public/art/mountains/mountain-near.svg",
+  "hash": "2e365bebfd"
+ },
+ "water/lake": {
+  "src": "/_art/water/lake.webp?v=9d8be3175c",
+  "aspect": 0.05208,
+  "px": [
+   3840,
+   200
+  ],
+  "from": "public/art/water/lake.svg",
+  "hash": "9d8be3175c"
+ },
+ "water/shimmer": {
+  "src": "/_art/water/shimmer.webp?v=144f509dda",
+  "aspect": 0.05208,
+  "px": [
+   3840,
+   200
+  ],
+  "from": "public/art/water/shimmer.svg",
+  "hash": "144f509dda"
+ },
+ "ground/ground-mid": {
+  "src": "/_art/ground/ground-mid.webp?v=daad30ce80",
+  "aspect": 0.125,
+  "px": [
+   3840,
+   480
+  ],
+  "from": "public/art/ground/ground-mid.svg",
+  "hash": "daad30ce80"
+ },
+ "cabin/cabin": {
+  "src": "/_art/cabin/cabin.webp?v=d67e0331c7",
+  "aspect": 0.80556,
+  "px": [
+   720,
+   580
+  ],
+  "from": "public/art/cabin/cabin.svg",
+  "hash": "d67e0331c7"
+ },
+ "cabin/cabin-windows-glow": {
+  "src": "/_art/cabin/cabin-windows-glow.webp?v=7fd0e5572c",
+  "aspect": 0.80556,
+  "px": [
+   720,
+   580
+  ],
+  "from": "public/art/cabin/cabin-windows-glow.svg",
+  "hash": "7fd0e5572c"
+ },
+ "objects/kayak": {
+  "src": "/_art/objects/kayak.webp?v=3728fc1fe1",
+  "aspect": 2.22222,
+  "px": [
+   270,
+   600
+  ],
+  "from": "public/art/objects/kayak.svg",
+  "hash": "3728fc1fe1"
+ },
+ "ground/ground-near": {
+  "src": "/_art/ground/ground-near.webp?v=57be4ac873",
+  "aspect": 0.16667,
+  "px": [
+   3840,
+   640
+  ],
+  "from": "public/art/ground/ground-near.svg",
+  "hash": "57be4ac873"
+ },
+ "objects/easel": {
+  "src": "/_art/objects/easel.webp?v=9c3268e6d9",
+  "aspect": 1.38889,
+  "px": [
+   540,
+   750
+  ],
+  "from": "public/art/objects/easel.svg",
+  "hash": "9c3268e6d9"
+ },
+ "objects/workbench": {
+  "src": "/_art/objects/workbench.webp?v=7ddf748e26",
+  "aspect": 0.63333,
+  "px": [
+   900,
+   570
+  ],
+  "from": "public/art/objects/workbench.svg",
+  "hash": "7ddf748e26"
+ },
+ "objects/crt-glow": {
+  "src": "/_art/objects/crt-glow.webp?v=6257fbb5c1",
+  "aspect": 0.63333,
+  "px": [
+   900,
+   570
+  ],
+  "from": "public/art/objects/crt-glow.svg",
+  "hash": "6257fbb5c1"
+ },
+ "objects/grill": {
+  "src": "/_art/objects/grill.webp?v=7fe4c66f18",
+  "aspect": 1.16667,
+  "px": [
+   540,
+   630
+  ],
+  "from": "public/art/objects/grill.svg",
+  "hash": "7fe4c66f18"
+ },
+ "objects/grill-glow": {
+  "src": "/_art/objects/grill-glow.webp?v=2399dd2c0a",
+  "aspect": 1.16667,
+  "px": [
+   540,
+   630
+  ],
+  "from": "public/art/objects/grill-glow.svg",
+  "hash": "2399dd2c0a"
+ },
+ "objects/smoke": {
+  "src": "/_art/objects/smoke.webp?v=38abf6a4f6",
+  "aspect": 1,
+  "px": [
+   138,
+   138
+  ],
+  "from": "public/art/objects/smoke.svg",
+  "hash": "38abf6a4f6"
+ },
+ "objects/ball": {
+  "src": "/_art/objects/ball.webp?v=ce384acb86",
+  "aspect": 1,
+  "px": [
+   168,
+   168
+  ],
+  "from": "public/art/objects/ball.svg",
+  "hash": "ce384acb86"
+ },
+ "objects/radio": {
+  "src": "/_art/objects/radio.webp?v=3a9505ed27",
+  "aspect": 0.88235,
+  "px": [
+   510,
+   450
+  ],
+  "from": "public/art/objects/radio.svg",
+  "hash": "3a9505ed27"
+ },
+ "objects/radio-glow": {
+  "src": "/_art/objects/radio-glow.webp?v=db774eba75",
+  "aspect": 0.88235,
+  "px": [
+   510,
+   450
+  ],
+  "from": "public/art/objects/radio-glow.svg",
+  "hash": "db774eba75"
+ },
+ "objects/tv": {
+  "src": "/_art/objects/tv.webp?v=3859823271",
+  "aspect": 0.95238,
+  "px": [
+   630,
+   600
+  ],
+  "from": "public/art/objects/tv.svg",
+  "hash": "3859823271"
+ },
+ "objects/tv-glow": {
+  "src": "/_art/objects/tv-glow.webp?v=808054d6f7",
+  "aspect": 0.95238,
+  "px": [
+   630,
+   600
+  ],
+  "from": "public/art/objects/tv-glow.svg",
+  "hash": "808054d6f7"
+ },
+ "intro/box-flap-left": {
+  "src": "/_art/intro/box-flap-left.webp?v=9da1dccfdb",
+  "aspect": 1.125,
+  "px": [
+   1440,
+   1620
+  ],
+  "from": "public/art/intro/box-flap-left.svg",
+  "hash": "9da1dccfdb"
+ },
+ "intro/box-flap-right": {
+  "src": "/_art/intro/box-flap-right.webp?v=eadc55a691",
+  "aspect": 1.125,
+  "px": [
+   1440,
+   1620
+  ],
+  "from": "public/art/intro/box-flap-right.svg",
+  "hash": "eadc55a691"
+ },
+ "intro/box-tear-strip": {
+  "src": "/_art/intro/box-tear-strip.webp?v=9fe06f7eb5",
+  "aspect": 0.02917,
+  "px": [
+   2880,
+   84
+  ],
+  "from": "public/art/intro/box-tear-strip.svg",
+  "hash": "9fe06f7eb5"
+ },
+ "intro/box-tab": {
+  "src": "/_art/intro/box-tab.webp?v=0c3ba732a5",
+  "aspect": 0.77778,
+  "px": [
+   216,
+   168
+  ],
+  "from": "public/art/intro/box-tab.svg",
+  "hash": "0c3ba732a5"
+ }
+}

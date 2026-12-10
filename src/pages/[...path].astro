@@ -5,6 +5,7 @@
 import '../styles/world.css';
 import Scene from '../components/world/Scene.astro';
 import Terminal from '../components/world/Terminal.astro';
+import Present from '../components/world/Present.astro';
 import { site, categories } from '../data/site.js';
 import { getAllStacks } from '../lib/gallery.js';
 import { getMedia } from '../lib/media.js';
@@ -77,12 +78,12 @@ const config = {
       rel="stylesheet"
     />
     <script is:inline define:vars={{ route }}>
-      // Before anything paints: time of day in Stamford, and whether to play the unzip.
+      // Before anything paints: time of day in Stamford, and whether to show the present.
       const h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
       document.documentElement.dataset.tod = h >= 20 || h < 5 ? 'night' : h >= 17 || h < 7 ? 'dusk' : 'day';
       document.documentElement.classList.add('js');
       try {
-        if (!route && !sessionStorage.getItem('mbv-unzipped')) document.documentElement.classList.add('zip');
+        if (!route && !sessionStorage.getItem('mbv-unwrapped')) document.documentElement.classList.add('wrapped');
       } catch {}
     </script>
   </head>
@@ -120,16 +121,8 @@ const config = {
       </style>
     </noscript>
 
-    <!-- the entrance: something sealed, unzipped -->
-    <div class="zipper" data-zipper aria-hidden="true">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-        <polygon class="half" data-half-l points="0,0 50,0 50,100 0,100" />
-        <polygon class="half" data-half-r points="50,0 100,0 100,100 50,100" />
-        <polyline class="seam" data-seam-l points="50,0 50,100" />
-        <polyline class="seam" data-seam-r points="50,0 50,100" />
-      </svg>
-      <button type="button" class="pull" data-pull tabindex="-1"><span>PULL</span></button>
-    </div>
+    <!-- the entrance: a wrapped present that says the site is still a work in progress -->
+    <Present />
 
     <script type="application/json" id="world-config" set:html={JSON.stringify(config)} />
     <script src="../scripts/world.js"></script>
