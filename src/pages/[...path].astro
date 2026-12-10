@@ -6,7 +6,7 @@ import '../styles/world.css';
 import Scene from '../components/world/Scene.astro';
 import Terminal from '../components/world/Terminal.astro';
 import Present from '../components/world/Present.astro';
-import { site, categories } from '../data/site.js';
+import { site, categories, screen, world } from '../data/site.js';
 import { getAllStacks } from '../lib/gallery.js';
 import { getMedia } from '../lib/media.js';
 import { u } from '../lib/url.js';
@@ -55,9 +55,22 @@ const config = {
   base: u('/'),
   zones: categories.map(({ slug, name, object, status }) => ({ slug, name, object, status })),
   latest: latest ? categories.find((c) => c.slug === latest.category).object : null,
-  cabin: site.world?.cabinMessage || 'Still building…',
+  cabin: world.cabinMessage || 'Still building…',
   status: site.construction?.enabled ? site.construction.message : '',
+  // the words the script puts on screen (editor: Front page)
+  text: {
+    hintTouch: screen.hintTouch,
+    clockLabel: screen.clockLabel,
+    goIn: screen.goIn,
+    goInTouch: screen.goInTouch,
+    comingSoonLabel: screen.comingSoonLabel,
+    comingSoonMessage: screen.comingSoonMessage,
+    lockedName: screen.lockedName,
+    lockedTitle: screen.lockedTitle,
+    siteName: site.name,
+  },
 };
+const presentOn = !!screen.present.enabled;
 ---
 
 <!doctype html>
@@ -77,13 +90,13 @@ const config = {
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=VT323&family=Saira+Stencil+One&display=swap"
       rel="stylesheet"
     />
-    <script is:inline define:vars={{ route }}>
+    <script is:inline define:vars={{ route, presentOn }}>
       // Before anything paints: time of day in Stamford, and whether to show the present.
       const h = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' }).format(new Date());
       document.documentElement.dataset.tod = h >= 20 || h < 5 ? 'night' : h >= 17 || h < 7 ? 'dusk' : 'day';
       document.documentElement.classList.add('js');
       try {
-        if (!route && !sessionStorage.getItem('mbv-unwrapped')) document.documentElement.classList.add('wrapped');
+        if (presentOn && !route && (/[?&]present\b/.test(location.search) || !sessionStorage.getItem('mbv-unwrapped'))) document.documentElement.classList.add('wrapped');
       } catch {}
     </script>
   </head>
@@ -95,22 +108,22 @@ const config = {
     <div class="blip" data-blip hidden role="status" aria-live="polite"></div>
 
     <!-- corner chrome -->
-    <a href={u('/')} class="emblem" data-go data-home aria-label="Made by Vinny — back to the whole view">
+    <a href={u('/')} class="emblem" data-go data-home aria-label={`${site.name} — back to the whole view`}>
       <svg viewBox="0 0 48 48" aria-hidden="true">
         <circle cx="24" cy="24" r="22" class="em-ring" />
         <path d="M6 32 L17 19 L24 26 L31 15 L42 32 Z" class="em-mtn" />
         <path d="M24 4 V10 M10 10 l4 4 M38 10 l-4 4 M4 22 h5 M39 22 h5" class="em-rays" />
       </svg>
-      <span>made by <b>vinny</b></span>
+      <span>{screen.brand.small} <b>{screen.brand.big}</b></span>
     </a>
     <a href={u('/list/')} class="chip list-btn" data-go>
-      <span aria-hidden="true">▤</span> List view
+      <span aria-hidden="true">▤</span> {screen.listButton}
     </a>
     <p class="hud-status" aria-hidden="true">
-      <span data-clock>STAMFORD —</span>
+      <span data-clock>{screen.clockLabel.toUpperCase()} —</span>
       {config.status && <span class="warn">· {config.status}</span>}
     </p>
-    <p class="hud-hint" aria-hidden="true" data-hint>Click something to look closer</p>
+    <p class="hud-hint" aria-hidden="true" data-hint>{screen.hint}</p>
     <div class="dimmer" data-dimmer></div>
 
     <Terminal stacks={stacks} media={media} active={route} />

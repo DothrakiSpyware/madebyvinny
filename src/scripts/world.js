@@ -5,6 +5,7 @@
 //  Focus     → click: the camera flies to the object and the terminal powers on
 //  Back      → Esc, the browser back button, or "step back": zoom out one level
 const cfg = JSON.parse(document.getElementById('world-config').textContent);
+const T = cfg.text;
 const W = 1920;
 const H = 1080;
 const root = document.documentElement;
@@ -18,9 +19,22 @@ const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2); // ca
 // SVG file, or else the whole drawing), on the object's own layer, and how close to zoom.
 const ZOOM = { mountains: 1.75, dock: 2.5, cabin: 2.2, workbench: 3, easel: 3, grill: 2.8, radio: 3.3 };
 const areaOf = (el) => el.querySelector('.w-hit') || el;
+// a box on the world, after any move / resize from the editor (see src/lib/placement.js)
+const worldBox = (el) => {
+  let { x, y, width, height } = areaOf(el).getBBox();
+  const p = el.querySelector('.placed') || el.closest('.placed');
+  if (p) {
+    const [dx, dy, k, ox, oy] = p.dataset.place.split(',').map(Number);
+    x = ox + (x - ox) * k + dx;
+    y = oy + (y - oy) * k + dy;
+    width *= k;
+    height *= k;
+  }
+  return { x, y, width, height };
+};
 const OBJ = Object.fromEntries(
   $$('[data-object]').map((el) => {
-    const b = areaOf(el).getBBox();
+    const b = worldBox(el);
     const o = el.dataset.object;
     return [o, { x: b.x + b.width / 2, y: b.y + b.height / 2, z: ZOOM[o] || 2.6, d: Number(el.closest('.layer').dataset.depth) }];
   }),
@@ -148,7 +162,7 @@ function go(r, { push = true, instant = false } = {}) {
   document.body.dataset.route = r;
   if (push && location.pathname !== cfg.base + (r ? r + '/' : '')) history.pushState({ r }, '', cfg.base + (r ? r + '/' : ''));
   const z = zoneOf(r);
-  document.title = r ? `${panelFor(r).querySelector('.t-title')?.textContent} · Made by Vinny` : 'Made by Vinny';
+  document.title = r ? `${panelFor(r).querySelector('.t-title')?.textContent} · ${T.siteName}` : T.siteName;
   setHover(null);
   const to = targetFor(r);
   // Moving between panels of the same zone doesn't need the camera to move again
@@ -185,14 +199,14 @@ function setHover(el) {
   document.body.classList.add(`hov-${el.dataset.object}`);
   if (route) return;
   const z = cfg.zones.find((x) => x.slug === el.dataset.zone);
-  $('[data-zlabel-name]').textContent = el.dataset.object === 'cabin' ? 'Cabin' : z?.name || '';
+  $('[data-zlabel-name]').textContent = el.dataset.object === 'cabin' ? T.lockedName : z?.name || '';
   $('[data-zlabel-sub]').textContent = el.classList.contains('locked')
     ? cfg.cabin
     : el.classList.contains('soon')
-      ? 'Coming soon'
+      ? T.comingSoonLabel
       : mobile()
-        ? 'Tap again to go in'
-        : 'Click to go in';
+        ? T.goInTouch
+        : T.goIn;
   label.hidden = false;
   placeLabel();
 }
@@ -222,7 +236,7 @@ for (const el of zoneEls) {
       const r = areaOf(el).getBoundingClientRect();
       const z = cfg.zones.find((x) => x.slug === el.dataset.zone);
       say(
-        el.classList.contains('locked') ? `ACCESS DENIED\n> ${cfg.cabin}` : `${(z?.name || '').toUpperCase()}\n> COMING SOON. STILL TUNING IT.`,
+        el.classList.contains('locked') ? `${T.lockedTitle.toUpperCase()}\n> ${cfg.cabin}` : `${(z?.name || '').toUpperCase()}\n> ${T.comingSoonMessage.toUpperCase()}`,
         r.left + r.width / 2,
         r.top + r.height / 2,
         el.classList.contains('locked'),
@@ -423,7 +437,7 @@ addEventListener('keydown', (e) => {
 const beacon = $('[data-beacon]');
 const latestEl = cfg.latest && $(`[data-object="${cfg.latest}"]`);
 if (latestEl && beacon) {
-  const b = areaOf(latestEl).getBBox();
+  const b = worldBox(latestEl);
   latestEl.ownerSVGElement.appendChild(beacon);
   beacon.setAttribute('transform', `translate(${b.x + b.width / 2} ${b.y + (cfg.latest === 'mountains' ? 60 : 6)})`);
   beacon.classList.add('on');
@@ -433,11 +447,11 @@ if (latestEl && beacon) {
 const clock = $('[data-clock]');
 const tick = () => {
   const t = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).format(new Date());
-  clock.textContent = `STAMFORD ${t} · ${root.dataset.tod.toUpperCase()}`;
+  clock.textContent = `${T.clockLabel.toUpperCase()} ${t} · ${root.dataset.tod.toUpperCase()}`;
 };
 tick();
 setInterval(tick, 30000);
-if (matchMedia('(hover: none)').matches) $('[data-hint]').textContent = 'Tap twice to go in · swipe to look around';
+if (matchMedia('(hover: none)').matches) $('[data-hint]').textContent = T.hintTouch;
 
 /* ───────────── start ───────────── */
 go(route, { push: false, instant: true });
@@ -446,7 +460,10 @@ requestAnimationFrame(frame);
 
 /* ───────────── the present ───────────── */
 const present = $('[data-present]');
-if (!root.classList.contains('wrapped')) present.remove();
+if (!present || !root.classList.contains('wrapped')) {
+  present?.remove();
+  root.classList.remove('wrapped');
+}
 else unwrap();
 
 function unwrap() {
@@ -455,7 +472,7 @@ function unwrap() {
   const days = Math.ceil((new Date(`${present.dataset.finish}T00:00:00-05:00`) - Date.now()) / 864e5);
   count.textContent =
     days > 1 ? `${days} days to go` : days === 1 ? '1 day to go!' : days === 0 ? 'Any minute now…' : 'Almost there…';
-  if (matchMedia('(hover: none)').matches) $('.unwrap-key', present).textContent = 'Tap to unwrap';
+  if (matchMedia('(hover: none)').matches) $('.unwrap-key', present).textContent = present.dataset.touch;
 
   const btn = $('[data-unwrap]', present);
   btn.focus({ preventScroll: true });

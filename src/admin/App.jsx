@@ -15,6 +15,7 @@ import PhotosPanel from './PhotosPanel.jsx';
 import InboxPanel, { inboxPhotos } from './InboxPanel.jsx';
 import { SiteTextPanel, HobbiesPanel } from './SitePanels.jsx';
 import MediaPanel from './MediaPanel.jsx';
+import { FrontPagePanel, ScenePanel } from './FrontPanels.jsx';
 
 export default function App({ siteUrl }) {
   const [gh, setGh] = useState(null);
@@ -189,6 +190,8 @@ function Login({ onToken, siteUrl, expired }) {
 const TABS = [
   ['inbox', 'Unsorted'],
   ['photos', 'Photo stacks'],
+  ['front', 'Front page'],
+  ['scene', 'Scene layout'],
   ['text', 'Site text'],
   ['hobbies', 'World & zones'],
   ['media', 'Media ratings'],
@@ -275,6 +278,10 @@ function Editor({ gh, siteUrl, onLock }) {
           <InboxPanel {...ctx} />
         ) : tab === 'photos' ? (
           <PhotosPanel {...ctx} />
+        ) : tab === 'front' ? (
+          <FrontPagePanel {...ctx} siteUrl={siteUrl} />
+        ) : tab === 'scene' ? (
+          <ScenePanel {...ctx} />
         ) : tab === 'text' ? (
           <SiteTextPanel {...ctx} />
         ) : tab === 'hobbies' ? (

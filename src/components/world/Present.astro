@@ -4,20 +4,19 @@
 // paper tears open onto the world. Once per visit, home page only (links to a zone skip it).
 // Animated with transforms + opacity only; the opening is in unwrap() in src/scripts/world.js.
 
-// ── Edit these to change the tag ──
-const FINISH = '2027-01-01'; // the "finished by" date (YYYY-MM-DD); the countdown counts to it
-const tag = {
-  to: 'whoever found this early',
-  lines: ['Still wrapping this one.', 'Things will move, break and change while I build it.'],
-  from: 'Vinny',
-};
+// The words, date and on/off switch come from the editor: Front page → Opening present
+// (saved in site.json → screen.present; defaults in src/data/screen.js).
+import { screen } from '../../data/site.js';
 
-const [y, m, d] = FINISH.split('-').map(Number);
+const p = screen.present;
+const [y, m, d] = String(p.finish).split('-').map(Number);
 const pretty = `${m}/${d}/${y}`;
-const ribbon = Array.from({ length: 14 }, () => 'WORK IN PROGRESS ✦ BETA ✦ ').join('');
+const message = (Array.isArray(p.message) ? p.message : [p.message]).filter(Boolean);
+const ribbon = Array.from({ length: 14 }, () => `${p.ribbon} ✦ `).join('');
 ---
 
-<div class="present" data-present data-finish={FINISH} role="dialog" aria-label={`A present: this site is a beta, finished by ${pretty}`}>
+{p.enabled && (
+<div class="present" data-present data-finish={p.finish} data-touch={p.buttonTouch} role="dialog" aria-label={`A present. ${p.stamp}: ${message.join(' ')} ${p.finishLabel} ${pretty}.`}>
   <div class="paper paper-l" data-paper-l></div>
   <div class="paper paper-r" data-paper-r></div>
 
@@ -40,18 +39,19 @@ const ribbon = Array.from({ length: 14 }, () => 'WORK IN PROGRESS ✦ BETA ✦ '
     <span class="tag-string" aria-hidden="true"></span>
     <div class="tag-card">
       <span class="tag-hole" aria-hidden="true"></span>
-      <p class="tag-stamp">Beta</p>
-      <p class="tag-to">To: <em>{tag.to}</em></p>
-      {tag.lines.map((l) => <p class="tag-line">{l}</p>)}
+      <p class="tag-stamp">{p.stamp}</p>
+      <p class="tag-to">To: <em>{p.to}</em></p>
+      {message.map((l) => <p class="tag-line">{l}</p>)}
       <p class="tag-due">
-        Finished by <strong>{pretty}</strong>
+        {p.finishLabel} <strong>{pretty}</strong>
       </p>
       <p class="tag-count" data-countdown></p>
-      <p class="tag-from">— {tag.from}</p>
+      <p class="tag-from">— {p.from}</p>
     </div>
   </div>
 
   <button type="button" class="unwrap" data-unwrap>
-    <span class="unwrap-key">Click to unwrap</span>
+    <span class="unwrap-key">{p.button}</span>
   </button>
 </div>
+)}

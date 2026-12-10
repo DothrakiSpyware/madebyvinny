@@ -5,6 +5,8 @@
 // grill.svg…) becomes clickable: a link if that hobby is live, otherwise a "coming soon" button.
 import { u } from '../../lib/url.js';
 import { getWorldArt } from '../../lib/world-art.js';
+import { world } from '../../data/site.js';
+import { resolve, isMoved, nums, transformOf } from '../../lib/placement.js';
 
 interface Zone {
   slug: string;
@@ -29,7 +31,18 @@ const wrapFor = (name: string) => {
     attrs: { 'data-object': name, 'data-zone': z.slug, class: 'zone soon', role: 'button', tabindex: '0', 'aria-label': `${z.name} — coming soon` },
   };
 };
-const layers = art.map((l) => ({ ...l, pieces: l.pieces.map((p) => ({ ...p, ...wrapFor(p.name) })) }));
+// Moved / resized / hidden in the editor (Scene layout); see src/lib/placement.js
+const all = art.flatMap((l) => l.pieces);
+const items = resolve(world.items, all);
+const place = (p) => {
+  const it = items[p.file];
+  if (!isMoved(it)) return p.svg;
+  return `<g class="placed" data-place="${nums(it).join(',')}" transform="${transformOf(it)}">${p.svg}</g>`;
+};
+const layers = art.map((l) => ({
+  ...l,
+  pieces: l.pieces.filter((p) => !items[p.file].hidden).map((p) => ({ ...p, svg: place(p), ...wrapFor(p.name) })),
+}));
 const below = layers.filter((l) => !l.aboveShade);
 const above = layers.filter((l) => l.aboveShade);
 ---

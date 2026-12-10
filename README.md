@@ -26,6 +26,14 @@ It's hidden in the sky: click the **small cloud just above the sun**. (Or go str
   title/date/note, fill in the zone's filter boxes (e.g. State, Difficulty), move or delete it.
   iPhone **HEIC** photos work: they're converted to JPG in your browser before uploading.
   Photos are resized to 2400px, and their location is kept only roughly (~100 m) for the map.
+- **Front page** — every word on the main screen: the opening present (gift tag, date, ribbon,
+  on/off), the corner badge, List view button, hints, clock label, and the "coming soon" /
+  cabin pop-ups. Saved in `site.json` → `screen`; an empty box falls back to the default in
+  `src/data/screen.js`.
+- **Scene layout** — a live picture of the world: drag things to move them, resize or hide
+  them, or nudge with the arrow keys. Glows (radio dial, grill fire, CRT screen, bulbs) move with
+  their object. Saved in `site.json` → `world.items`. Swapping the drawings themselves is still
+  done with the files in `src/world/`.
 - **Site text** — the "changes in progress" line, About text, contact links, résumé PDF.
 - **World & zones** — where each hobby sits in the world, Live vs Coming soon, its tabs
   (on/off switches) and filters (dials), and what the locked cabin says.
@@ -74,7 +82,8 @@ If the sheet can't be read, the site keeps the last ratings it had (`scripts/syn
 
 The home page opens with a wrapped present whose gift tag says the site is a beta, finished by 1/1/2027
 with a live countdown. Click, tap or Enter unwraps it (once per visit; links straight to a zone skip it).
-The tag text and date are at the top of `src/components/world/Present.astro`.
+Its words, date and on/off switch are in the editor under **Front page**.
+Add `?present` to the address (madebyvinny.com/?present) to see it again.
 The "changes are being made" line at the bottom is in **Site text → Under construction notice**.
 
 ## Run it on your computer (optional)

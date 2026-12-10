@@ -3,9 +3,10 @@
 // Every "page" of the site is a panel in here; only the one for the current URL is shown.
 // (They're all in the HTML so moving around never reloads the world behind it.)
 import { getImage } from 'astro:assets';
-import { site, categories } from '../../data/site.js';
+import { site, categories, screen } from '../../data/site.js';
 import { stackUrl, mapEmbed, pointLink } from '../../lib/gallery.js';
 import { u } from '../../lib/url.js';
+const back = screen.backButton.toUpperCase();
 
 const { stacks, media, active } = Astro.props;
 
@@ -93,7 +94,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
                   MBV://{c.slug}
                   <span class="cursor">_</span>
                 </span>
-                <button type="button" class="t-btn" data-back>[ESC] STEP BACK</button>
+                <button type="button" class="t-btn" data-back>{back}</button>
               </header>
               <h1 class="t-title">{c.name}</h1>
               {c.blurb && <p class="t-line">&gt; {c.blurb}</p>}
@@ -260,7 +261,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
                   MBV://{key}
                   <span class="cursor">_</span>
                 </span>
-                <button type="button" class="t-btn" data-back>[ESC] STEP BACK</button>
+                <button type="button" class="t-btn" data-back>{back}</button>
               </header>
               <h1 class="t-title">{e.s.title}</h1>
               <dl class="facts">
@@ -328,7 +329,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
                         MBV://{key}
                         <span class="cursor">_</span>
                       </span>
-                      <button type="button" class="t-btn" data-back>[ESC] STEP BACK</button>
+                      <button type="button" class="t-btn" data-back>{back}</button>
                     </header>
                     <div class="album-top">
                       {m.photo ? <img src={m.photo} alt={`${m.title} cover`} class="album-cover" /> : <span class="vinyl big" aria-hidden="true" />}
@@ -378,7 +379,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
       <section class="panel" data-panel="about" {...show('about')}>
         <header class="t-head">
           <span class="t-path">MBV://about.txt<span class="cursor">_</span></span>
-          <button type="button" class="t-btn" data-back>[ESC] STEP BACK</button>
+          <button type="button" class="t-btn" data-back>{back}</button>
         </header>
         <h1 class="t-title">{site.welcome}</h1>
         {site.intro.map((p) => <p class="t-line">{p}</p>)}
@@ -407,7 +408,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
       <section class="panel" data-panel="list" {...show('list')}>
         <header class="t-head">
           <span class="t-path">MBV://&gt; DIR /ALL<span class="cursor">_</span></span>
-          <button type="button" class="t-btn" data-back>[ESC] STEP BACK</button>
+          <button type="button" class="t-btn" data-back>{back}</button>
         </header>
         <h1 class="t-title">Directory</h1>
         {site.construction?.enabled && <p class="t-line warn">! {site.construction.message}</p>}
