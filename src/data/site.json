@@ -1,27 +1,20 @@
 {
   "site": {
     "name": "Made by Vinny",
-    "owner": "Vinny",
-    "welcome": "Hey, welcome to my page.",
-    "tagline": "Soccer, the outdoors, good food, and whatever I’m making next.",
+    "owner": "Vincenzo",
+    "welcome": "Hello There",
+    "tagline": "Soccer - The Grand Outdoors - Good Food - And whatever else I made to distract me from Microsoft Excel",
     "intro": [
-      "I’m Vinny — 25, and this is my digital scrapbook.",
-      "It’s where I keep the days on the water, miles on the trail, meals I’ve cooked, paintings I’ve started (and sometimes finished), and the albums, books and films that stuck with me and what I think about them."
+      "I am Vinny. I like to make things. I don't like to forget things.",
+      "It’s where I keep track of my days.",
+      "Otherwise they leave me. "
     ],
     "sticky": "this is my digital scrapbook — flip through.",
     "thingsHeading": "These are things I like and like to do.",
     "about": [
       {
-        "title": "What drives me",
-        "text": "Soccer has been a constant my whole life, it taught me how to show up for a team, take feedback, and keep going after a bad half."
-      },
-      {
-        "title": "How I recharge",
-        "text": "Outside. Running, hiking, kayaking, lifting. Anything that gets me moving and somewhere new."
-      },
-      {
-        "title": "What I make",
-        "text": "Food, oil paintings, and whatever project I’m into at the moment. This site is one of them."
+        "title": "What I try to consistently make",
+        "text": "Food (i like to eat), Painting (specifically of the oil variety) , Whatever project I’m into at the moment (this site). "
       }
     ],
     "contact": {
