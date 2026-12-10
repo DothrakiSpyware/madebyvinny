@@ -35,11 +35,11 @@
   "categories": [
     {
       "slug": "hikes",
-      "name": "Hikes & Climbs",
+      "name": "Tall Places I've Been",
       "type": "photos",
       "object": "mountains",
       "status": "soon",
-      "blurb": "Trails, ridgelines and summits.",
+      "blurb": "Ridgelines, Summits, and other flatter areas",
       "accent": "#d9a441",
       "subs": [
         {
@@ -68,14 +68,18 @@
     },
     {
       "slug": "paddles",
-      "name": "Paddles",
+      "name": "Kayak",
       "type": "photos",
       "object": "dock",
       "status": "soon",
-      "blurb": "Kayaking",
+      "blurb": "Small boat on the water",
       "accent": "#4f8a8b",
       "subs": [],
       "filters": [
+        {
+          "key": "state",
+          "label": "State"
+        },
         {
           "key": "water",
           "label": "Water"
@@ -92,7 +96,7 @@
       "type": "photos",
       "object": "workbench",
       "status": "soon",
-      "blurb": "Software",
+      "blurb": "Software & Physcial",
       "accent": "#7dfc9a",
       "subs": [
         {
@@ -105,6 +109,10 @@
         }
       ],
       "filters": [
+        {
+          "key": "type",
+          "label": "Type"
+        },
         {
           "key": "stack",
           "label": "Stack"
@@ -121,7 +129,7 @@
       "type": "photos",
       "object": "easel",
       "status": "live",
-      "blurb": "Oil paintings and other experiments.",
+      "blurb": "Oil paintings and some unknown experiments.",
       "accent": "#c2475a",
       "subs": [
         {
@@ -146,11 +154,11 @@
     },
     {
       "slug": "cooking",
-      "name": "Cooking",
+      "name": "Da Grill",
       "type": "photos",
       "object": "grill",
       "status": "soon",
-      "blurb": "Menus and recipes.",
+      "blurb": "Recipes, Meals, Mis Favoritos",
       "accent": "#e07a3f",
       "subs": [
         {
@@ -179,7 +187,7 @@
       "type": "media",
       "object": "radio",
       "status": "live",
-      "blurb": "Albums, playlists, books and films — rated.",
+      "blurb": "Albums, playlists, books and films and my necessary thoughts on them.",
       "accent": "#e2b04a",
       "subs": [
         {
@@ -215,14 +223,14 @@
       "type": "photos",
       "object": "",
       "status": "live",
-      "blurb": "The game I grew up on.",
+      "blurb": "The game I conquered and left.",
       "accent": "#2b6cb0",
       "subs": [],
       "filters": []
     }
   ],
   "world": {
-    "cabinMessage": "Still building… check back soon.",
+    "cabinMessage": "Still building… i will never afford a house in this economy anyway",
     "items": {
       "5-ground/radio.svg": {
         "x": -10,
