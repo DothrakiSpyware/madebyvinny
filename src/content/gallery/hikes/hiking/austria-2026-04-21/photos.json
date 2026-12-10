@@ -10,5 +10,9 @@
       "orig": "IMG_0156.jpeg"
     }
   },
-  "facts": {}
+  "facts": {
+    "state": "Austria",
+    "difficulty": "7/10",
+    "distance": "4.2"
+  }
 }
