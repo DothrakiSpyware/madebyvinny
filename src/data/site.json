@@ -229,7 +229,53 @@
     }
   ],
   "world": {
-    "cabinMessage": "Still building… check back soon."
+    "cabinMessage": "Still building… check back soon.",
+    "items": {
+      "5-ground/radio.svg": {
+        "x": -10,
+        "y": -110
+      },
+      "5-ground/scrap.svg": {
+        "x": 24,
+        "y": -14
+      },
+      "3-mountains/mountains.svg": {
+        "x": -24,
+        "y": -38
+      },
+      "4-water/dock.svg": {
+        "x": 16,
+        "y": -18
+      },
+      "5-ground/easel.svg": {
+        "x": 650,
+        "y": -150,
+        "scale": 0.85,
+        "ox": 288,
+        "oy": 1090
+      },
+      "5-ground/workbench.svg": {
+        "x": -566,
+        "y": -14,
+        "scale": 0.75,
+        "ox": 715,
+        "oy": 952
+      },
+      "5-ground/cabin.svg": {
+        "x": 18,
+        "y": -136,
+        "scale": 0.9,
+        "ox": 330,
+        "oy": 940
+      },
+      "5-ground/02-string-lights.svg": {
+        "hidden": true
+      },
+      "5-ground/grill.svg": {
+        "x": -476,
+        "y": -72
+      }
+    }
   },
   "screen": {
     "brand": {
