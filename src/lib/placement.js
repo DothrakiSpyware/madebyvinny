@@ -39,3 +39,27 @@ export function transformOf(it) {
   if (k === 1) return `translate(${r(x)} ${r(y)})`;
   return `translate(${r(x + ox * (1 - k))} ${r(y + oy * (1 - k))}) scale(${r(k)})`;
 }
+
+/* ───────── your own pictures ─────────
+   A piece can show an uploaded picture instead of its drawing:
+     "5-ground/radio.svg": { "image": "/world-uploads/radio-ab12.png", "ix": 1300, "iy": 810, "iw": 250, "ih": 260, "fit": "contain" }
+   ix / iy / iw / ih: the box it fills (where the drawing was); fit "cover" fills the whole box
+   (skies, ground), "contain" fits inside it.
+   A picture you add yourself is a new piece:
+     "added/bike": { "added": true, "name": "bike", "layer": "5-ground", "image": "…", "ix": 800, "iy": 700, "iw": 300, "ih": 200 }
+   It can be moved / resized / hidden like any other piece, and picked as a hobby's spot by its name. */
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/** the SVG for an uploaded picture; href is the picture's address */
+export function imageTag(it, href) {
+  const fit = it.fit === 'cover' ? 'xMidYMid slice' : 'xMidYMax meet'; // objects sit on the bottom of their box
+  return `<image href="${esc(href)}" x="${+it.ix || 0}" y="${+it.iy || 0}" width="${+it.iw || 0}" height="${+it.ih || 0}" preserveAspectRatio="${fit}" />`;
+}
+
+/** pictures added in the editor: [{ file, name, layer, item }] */
+export function addedPieces(items = {}) {
+  return Object.entries(items)
+    .filter(([, it]) => it && it.added && it.image && it.layer)
+    .map(([file, it]) => ({ file, name: it.name || file.split('/').pop(), layer: it.layer, item: it }));
+}

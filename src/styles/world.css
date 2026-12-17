@@ -1813,3 +1813,9 @@ html.wrapped .present {
     font-size: 0.85rem;
   }
 }
+
+/* extra columns from the Google Sheet, shown when a row is opened */
+.m-fields {
+  margin: 0.2rem 0.2rem 0.7rem;
+  font-size: 0.78rem;
+}

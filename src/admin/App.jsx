@@ -281,7 +281,7 @@ function Editor({ gh, siteUrl, onLock }) {
         ) : tab === 'front' ? (
           <FrontPagePanel {...ctx} siteUrl={siteUrl} />
         ) : tab === 'scene' ? (
-          <ScenePanel {...ctx} />
+          <ScenePanel {...ctx} siteUrl={siteUrl} />
         ) : tab === 'text' ? (
           <SiteTextPanel {...ctx} />
         ) : tab === 'hobbies' ? (

@@ -8,7 +8,7 @@ import Terminal from '../components/world/Terminal.astro';
 import Present from '../components/world/Present.astro';
 import { site, categories, screen, world } from '../data/site.js';
 import { getAllStacks } from '../lib/gallery.js';
-import { getMedia } from '../lib/media.js';
+import { getMedia, allAlbums } from '../lib/media.js';
 import { u } from '../lib/url.js';
 
 export async function getStaticPaths() {
@@ -25,7 +25,7 @@ export async function getStaticPaths() {
     // each album gets its own page in the Music zone
     ...live
       .filter((c) => c.type === 'media')
-      .flatMap((c) => (getMedia().albums || []).map((m) => ({ params: { path: `${c.slug}/${m.slug}` } }))),
+      .flatMap((c) => allAlbums(getMedia()).map((m) => ({ params: { path: `${c.slug}/${m.slug}` } }))),
   ];
 }
 
@@ -35,7 +35,7 @@ const media = getMedia();
 const zone = categories.find((c) => c.slug === route.split('/')[0]);
 const entry = route.includes('/')
   ? stacks.find((s) => `${s.category}/${s.slug}` === route) ||
-    (zone?.type === 'media' ? (media.albums || []).find((m) => `${zone.slug}/${m.slug}` === route) && { title: (media.albums || []).find((m) => `${zone.slug}/${m.slug}` === route).title, summary: '' } : null)
+    (zone?.type === 'media' ? allAlbums(media).find((m) => `${zone.slug}/${m.slug}` === route) && { title: allAlbums(media).find((m) => `${zone.slug}/${m.slug}` === route).title, summary: '' } : null)
   : null;
 const title = entry
   ? `${entry.title} · ${zone.name}`

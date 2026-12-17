@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { toBase64 } from './github.js';
 import { slugify } from './photos.js';
+import { addedPieces } from '../lib/placement.js';
 
 const SITE_JSON = 'src/data/site.json';
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -180,7 +181,7 @@ const ART_NAMES = (() => {
     return Object.keys(KNOWN);
   }
 })();
-const OBJECTS = [
+const BASE_OBJECTS = [
   ['', 'Not on the map (List view only)'],
   ...ART_NAMES.map((n) => [n, KNOWN[n] || n.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())]),
 ];
@@ -193,6 +194,13 @@ const parseFilters = (t) =>
     .map((label) => ({ key: slugify(label), label }));
 
 export function HobbiesPanel({ gh, siteData, tree, saved, notify }) {
+  // plus pictures added in Scene layout, by their name
+  const OBJECTS = [
+    ...BASE_OBJECTS,
+    ...addedPieces(siteData.world?.items)
+      .filter((a) => !BASE_OBJECTS.some(([v]) => v === a.name))
+      .map((a) => [a.name, `${a.name.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase())} (added picture)`]),
+  ];
   const [cats, setCats] = useState(() => clone(siteData.categories));
   const [cabin, setCabin] = useState(siteData.world?.cabinMessage || '');
   const [busy, setBusy] = useState(false);

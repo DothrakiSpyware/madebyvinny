@@ -2,17 +2,29 @@
 //
 // The sheet link lives in src/data/site.json → site.mediaSheet (set it in the editor's
 // Media ratings tab). The sheet must be shared "Anyone with the link → Viewer".
-// It reads two tabs by name:
-//   Total  — Type | Artist / By | Title | Rating | Date | Status | Photo | Note | Link (| Released, optional)
-//   Tracks — Artist | Album | # | Track | Rating | Tag | Note
+//
+// Every tab becomes a tab on the site (Albums, TV, Movies, Books… and any tab you add later),
+// except "How it works" and tabs whose name starts with _ or #. Two layouts:
+//   Album blocks — a cell starting "Released" with "Listened" under it starts an album:
+//       B: Artist          C: Released 11/7/2025
+//       B: Album           C: Listened 11/11/2025   D: score   E: note
+//       B: extra (opt.)                             D: 1st listen
+//                          C: Song name             D: 8.4     E: note     (until an empty C)
+//   One row per item — row 1 is headers. A: name, B: creator (shown under it), C: rating (0–10).
+//       Every other column is shown under the item by its header (blanks hidden). Columns
+//       named Notes, Link, Status or Photo are used for those; a Watched / Finished / Date Read
+//       column is the date it sorts by, Year / Released the release date.
+// Older sheets with a "Total" + "Tracks" tab still work the old way.
 // Photo links are downloaded and resized into public/media-covers/.
 // If anything goes wrong (no internet, sheet not shared…) the existing media.json is kept.
 import fs from 'node:fs';
 import path from 'node:path';
+import { readXlsx } from './sheet-reader.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'src/data/site.json');
 const OUT = path.join(ROOT, 'src/data/media.json');
+const TABS = path.join(ROOT, 'src/data/media-tabs.json');
 const COVERS = path.join(ROOT, 'public/media-covers');
 
 const TYPES = { album: 'albums', albums: 'albums', book: 'books', books: 'books', movie: 'movies', movies: 'movies', film: 'movies', tv: 'tv', show: 'tv', artist: 'music', music: 'music', art: 'art' };
@@ -77,7 +89,96 @@ export function build(totalRows, trackRows) {
   return out;
 }
 
-const csvUrl = (id, tab) => `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`;
+/* ───────── the one-sheet layout: every tab is a section ───────── */
+
+const SKIP_TAB = (name) => /^(how it works|read ?me|notes?)$/i.test(name.trim()) || /^[_#]/.test(name.trim());
+const DATE_COLS = ['date read', 'finished', 'watched', 'listened', 'completed', 'date'];
+const RELEASE_COLS = ['year', 'released', 'release date', 'release'];
+const cut = (v, word) => String(v || '').replace(new RegExp(`^\\s*${word}\\s*:?\\s*`, 'i'), '').trim();
+const isExample = (s) => /m\/d\/y/i.test(s) || /^(album name|artist|song \d+)$/i.test(s.trim());
+
+/** album blocks anywhere on a tab (see the top of this file) */
+export function albumBlocks(rows) {
+  const out = [];
+  for (let r = 0; r < rows.length; r++)
+    for (let c = 1; c < (rows[r] || []).length; c++) {
+      const cell = rows[r][c] || '';
+      if (!/^released\b/i.test(cell) || !/^listened\b/i.test(rows[r + 1]?.[c] || '')) continue;
+      const by = rows[r][c - 1] || '';
+      const title = rows[r + 1][c - 1] || '';
+      if (!title || isExample(cell) || isExample(title)) continue;
+      const tracks = [];
+      for (let i = r + 3; i < rows.length; i++) {
+        const name = rows[i]?.[c] || '';
+        if (!name || /^released\b/i.test(name)) break;
+        if (isExample(name)) continue;
+        tracks.push(clean({ name, rating: num(rows[i][c + 1]), note: rows[i][c + 2] || undefined }));
+      }
+      out.push(
+        clean({
+          title,
+          by: by || undefined,
+          released: cut(cell, 'released') || undefined,
+          date: cut(rows[r + 1][c], 'listened') || undefined,
+          rating: num(rows[r + 1][c + 1]),
+          note: rows[r + 1][c + 2] || undefined,
+          extra: rows[r + 2]?.[c - 1] || undefined,
+          tracks,
+        }),
+      );
+    }
+  return out;
+}
+
+/** one row per item: A name, B creator, C rating, the rest by header */
+export function rowItems(rows) {
+  const head = (rows[0] || []).map((h) => String(h || '').trim());
+  const items = [];
+  for (const r of rows.slice(1)) {
+    const title = (r[0] || '').trim();
+    if (!title) continue;
+    const it = { title, by: (r[1] || '').trim() || undefined, rating: num(r[2]) };
+    const fields = [];
+    for (let i = 3; i < head.length; i++) {
+      const v = (r[i] || '').trim();
+      const h = head[i].toLowerCase();
+      if (!v || !h) continue;
+      if (/^notes?$/.test(h)) it.note = v;
+      else if (h === 'link' || h === 'url') it.link = v;
+      else if (h === 'status') it.status = v;
+      else if (/^(photo|cover|image|poster)$/.test(h)) it.photo = v;
+      else {
+        fields.push({ label: head[i], value: v });
+        if (!it.date && DATE_COLS.includes(h)) (it.date = v), (it.dateCol = head[i]);
+        if (!it.released && RELEASE_COLS.includes(h)) it.released = v;
+      }
+    }
+    if (fields.length) it.fields = fields;
+    items.push(clean(it));
+  }
+  return { items, byLabel: head[1] || '' };
+}
+
+/** all tabs → { media: { key: items }, tabs: [{ key, name, byLabel, layout }] } */
+export function buildTabs(sheets) {
+  const media = {};
+  const tabs = [];
+  for (const { name, hidden, rows } of sheets) {
+    if (hidden || SKIP_TAB(name)) continue;
+    const key = slug(name);
+    if (!key || media[key]) continue;
+    const albums = albumBlocks(rows);
+    if (albums.length) {
+      media[key] = albums;
+      tabs.push({ key, name: name.trim(), byLabel: 'Artist', layout: 'albums' });
+    } else {
+      const { items, byLabel } = rowItems(rows);
+      media[key] = items;
+      tabs.push({ key, name: name.trim(), byLabel, layout: 'rows' });
+    }
+  }
+  return { media, tabs };
+}
 
 /** Google Drive share links → a direct image link */
 const directImage = (url) => {
@@ -114,20 +215,24 @@ async function main() {
   const id = sheetId(link);
   if (!id) return console.log('[media] no Google Sheet linked — using src/data/media.json as is');
   try {
-    const get = async (tab) => {
-      const res = await fetch(csvUrl(id, tab));
-      const text = await res.text();
-      if (!res.ok || /^\s*</.test(text)) throw new Error(`couldn't read the "${tab}" tab (HTTP ${res.status}). Is the sheet shared "Anyone with the link"?`);
-      return parseCsv(text);
-    };
-    const total = await get('Total');
-    const trackRows = await get('Tracks').catch(() => null);
-    const data = build(total, trackRows);
+    const res = await fetch(`https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx`, { redirect: 'follow' });
+    const type = res.headers.get('content-type') || '';
+    if (!res.ok || /text\/html/.test(type)) throw new Error(`couldn't download the sheet (HTTP ${res.status}). Is it shared "Anyone with the link → Viewer"?`);
+    const sheets = readXlsx(new Uint8Array(await res.arrayBuffer()));
+    const byName = (n) => sheets.find((s) => s.name.trim().toLowerCase() === n)?.rows.filter((r) => r.some((x) => x));
+    let data, tabs;
+    if (byName('total')) {
+      data = build(byName('total'), byName('tracks') || null); // the older two-tab sheet
+      tabs = null;
+    } else ({ media: data, tabs } = buildTabs(sheets));
     const n = Object.values(data).reduce((a, l) => a + l.length, 0);
-    if (!n) throw new Error('the Total tab is empty');
+    if (!n) throw new Error('found no items in the sheet');
     await covers(data);
     fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
-    console.log(`[media] synced ${n} items (${data.albums.length} albums) from Google Sheets`);
+    if (tabs) fs.writeFileSync(TABS, JSON.stringify(tabs, null, 2) + '\n');
+    else fs.rmSync(TABS, { force: true });
+    const counts = Object.entries(data).map(([k, l]) => `${l.length} ${k}`).join(', ');
+    console.log(`[media] synced from Google Sheets: ${counts}`);
   } catch (e) {
     console.warn(`[media] Google Sheet sync failed — keeping the last media.json. ${e.message}`);
   }

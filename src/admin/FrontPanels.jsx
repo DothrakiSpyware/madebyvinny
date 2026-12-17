@@ -4,7 +4,8 @@
 // Both save into src/data/site.json; the site rebuilds in about a minute.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { SCREEN_DEFAULTS, withDefaults } from '../data/screen.js';
-import { leaders, transformOf, isMoved } from '../lib/placement.js';
+import { leaders, transformOf, isMoved, imageTag, addedPieces } from '../lib/placement.js';
+import { toBase64 } from './github.js';
 
 const SITE_JSON = 'src/data/site.json';
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -138,20 +139,51 @@ export function FrontPagePanel({ gh, siteData, saved, notify, siteUrl }) {
 
 /* ───────────────────────── Scene layout ───────────────────────── */
 
-const pretty = (n) => n.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
-const LAYER_NAMES = { '1-sky': 'Sky', '2-far': 'Far away', '3-mountains': 'Mountains', '4-water': 'Water', '5-ground': 'Ground', '6-lights': 'Lights' };
+const pretty = (n) => String(n).replace(/[-_]/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const slugOf = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'picture';
+const LAYER_NAMES = { '1-sky': 'Sky', '2-far': 'Far away', '3-mountains': 'Mountains', '4-water': 'Water', '5-ground': 'Ground', '6-lights': 'Lights (glow at night)' };
+const SVGNS = 'http://www.w3.org/2000/svg';
 
-export function ScenePanel({ gh, siteData, saved, notify }) {
+/** a picture from the computer → what we upload, plus its size (huge ones are shrunk to 3840px) */
+async function prepareImage(file) {
+  if (file.size > 20e6) throw new Error(`${file.name} is over 20 MB.`);
+  const ext0 = (file.name.match(/\.(png|jpe?g|webp|svg|gif)$/i)?.[1] || '').toLowerCase().replace('jpeg', 'jpg');
+  if (!ext0) throw new Error('Pick a PNG, JPG, WebP or SVG picture.');
+  const url0 = URL.createObjectURL(file);
+  const img = new Image();
+  img.src = url0;
+  await img.decode().catch(() => {
+    throw new Error(`Couldn't open ${file.name}.`);
+  });
+  let w = img.naturalWidth || 1000;
+  let h = img.naturalHeight || 1000;
+  let blob = file;
+  let ext = ext0;
+  if (ext !== 'svg' && Math.max(w, h) > 3840) {
+    const k = 3840 / Math.max(w, h);
+    const c = Object.assign(document.createElement('canvas'), { width: Math.round(w * k), height: Math.round(h * k) });
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    blob = await new Promise((r) => c.toBlob(r, 'image/webp', 0.9));
+    ext = 'webp';
+  }
+  return { blob, ext, w, h, url: ext === ext0 ? url0 : URL.createObjectURL(blob) };
+}
+
+export function ScenePanel({ gh, siteData, saved, notify, siteUrl = '/' }) {
   const startItems = () => clone(siteData.world?.items || {});
   const [items, setItems] = useState(startItems);
+  const [uploads, setUploads] = useState({}); // site path → { blob, url } waiting for Save
   const [sel, setSel] = useState(null);
-  const [pieces, setPieces] = useState([]);
+  const [drawn, setDrawn] = useState([]); // the pieces drawn in src/world
   const [busy, setBusy] = useState(false);
   const [showBg, setShowBg] = useState(false);
+  const [addLayer, setAddLayer] = useState('5-ground');
   const stage = useRef();
   const nodes = useRef({});
   const drag = useRef(null);
-  const dirty = JSON.stringify(clean(items)) !== JSON.stringify(clean(startItems()));
+  const dirty = Object.keys(uploads).length > 0 || JSON.stringify(clean(items)) !== JSON.stringify(clean(startItems()));
+  const base = siteUrl.replace(/\/$/, '');
+  const hrefOf = (path) => uploads[path]?.url || (/^https?:/.test(path) ? path : base + path);
 
   // build the preview from the art copy on this page
   useEffect(() => {
@@ -163,40 +195,122 @@ export function ScenePanel({ gh, siteData, saved, notify }) {
     const list = [];
     for (const g of svg.querySelectorAll('[data-piece]')) {
       const file = g.dataset.piece;
-      nodes.current[file] = { wrap: g, placed: g.firstElementChild };
+      nodes.current[file] = { wrap: g, placed: g.firstElementChild, orig: g.firstElementChild.innerHTML };
       list.push({ file, name: g.dataset.name, layer: g.parentNode.dataset.layer, bg: /^\d/.test(file.split('/').pop()) });
     }
-    setPieces(list);
+    setDrawn(list);
   }, []);
 
+  // pictures added in the editor, as pieces
+  const added = addedPieces(items);
+  const pieces = [...drawn, ...added.map((a) => ({ file: a.file, name: a.name, layer: a.layer, bg: false, added: true }))];
   const lead = leaders(pieces);
   const followers = (f) => pieces.filter((p) => lead[p.file] === f && p.file !== f);
+  const layerIds = drawn.length ? [...new Set(drawn.map((p) => p.layer))] : Object.keys(LAYER_NAMES);
 
   // show every change in the preview straight away
   useEffect(() => {
+    const svg = stage.current?.querySelector('svg');
+    if (!svg) return;
+    // make / remove the added pictures' nodes
+    for (const [file, n] of Object.entries(nodes.current))
+      if (n.added && !items[file]?.added) {
+        n.wrap.remove();
+        delete nodes.current[file];
+      }
+    for (const a of added) {
+      if (nodes.current[a.file] && nodes.current[a.file].layer === a.layer) continue;
+      nodes.current[a.file]?.wrap.remove();
+      const wrap = document.createElementNS(SVGNS, 'g');
+      wrap.dataset.piece = a.file;
+      const placed = document.createElementNS(SVGNS, 'g');
+      wrap.appendChild(placed);
+      svg.querySelector(`[data-layer="${a.layer}"]`)?.appendChild(wrap);
+      nodes.current[a.file] = { wrap, placed, orig: '', added: true, layer: a.layer };
+    }
     for (const p of pieces) {
       const n = nodes.current[p.file];
+      if (!n) continue;
+      const own = items[p.file] || {};
       const it = items[lead[p.file]] || {};
+      const body = own.image ? imageTag(own, hrefOf(own.image)) : n.orig;
+      if (n.shown !== body) n.placed.innerHTML = n.shown = body;
       if (isMoved(it)) n.placed.setAttribute('transform', transformOf(it));
       else n.placed.removeAttribute('transform');
       n.wrap.classList.toggle('is-hidden', !!it.hidden);
       n.wrap.classList.toggle('is-sel', lead[p.file] === sel);
       n.wrap.classList.toggle('is-bg', p.bg && !showBg);
     }
-  }, [items, sel, pieces, showBg]);
+  }, [items, uploads, sel, drawn, showBg]);
 
   // where a piece grows from when resized: the bottom middle of its drawing
+  const boxOf = (file) => nodes.current[file].placed.getBBox();
   const originOf = (file) => {
-    const b = nodes.current[file].placed.getBBox();
+    const b = boxOf(file);
     return { ox: Math.round(b.x + b.width / 2), oy: Math.round(b.y + b.height) };
   };
   const upd = (file, patch) => setItems((o) => ({ ...o, [file]: { ...o[file], ...patch } }));
   const setScale = (file, k) => upd(file, { scale: Math.round(k * 100) / 100, ...originOf(file) });
 
+  const stash = (path, pic) => setUploads((u) => ({ ...u, [path]: { blob: pic.blob, url: pic.url } }));
+  const pathFor = (name, ext) => `/world-uploads/${slugOf(name)}-${Date.now().toString(36)}.${ext}`;
+
+  // swap a piece's drawing for your own picture, filling the same spot
+  const replace = async (file, f) => {
+    try {
+      const pic = await prepareImage(f);
+      const p = pieces.find((x) => x.file === file);
+      const own = items[file] || {};
+      const b = own.image ? { x: own.ix, y: own.iy, width: own.iw, height: own.ih } : boxOf(file);
+      const path = pathFor(p.name, pic.ext);
+      stash(path, pic);
+      upd(file, { image: path, ix: Math.round(b.x), iy: Math.round(b.y), iw: Math.round(b.width), ih: Math.round(b.height), fit: p.bg ? 'cover' : 'contain' });
+    } catch (e) {
+      notify(e.message, 'bad');
+    }
+  };
+  const useDrawing = (file) =>
+    setItems((o) => {
+      const { image, ix, iy, iw, ih, fit, ...rest } = o[file] || {};
+      return { ...o, [file]: rest };
+    });
+
+  // a brand-new picture, dropped in the middle of the chosen layer
+  const addPicture = async (f) => {
+    try {
+      const pic = await prepareImage(f);
+      const name = slugOf(f.name.replace(/\.[^.]+$/, ''));
+      let key = `added/${name}`;
+      for (let n = 2; items[key] || pieces.some((p) => p.name === key.slice(6)); n++) key = `added/${name}-${n}`;
+      const k = Math.min(1, 480 / pic.w, 360 / pic.h);
+      const iw = Math.round(pic.w * k);
+      const ih = Math.round(pic.h * k);
+      const path = pathFor(name, pic.ext);
+      stash(path, pic);
+      upd(key, { added: true, name: key.slice(6), layer: addLayer, image: path, ix: 960 - (iw >> 1), iy: 700 - ih, iw, ih, fit: 'contain' });
+      setSel(key);
+    } catch (e) {
+      notify(e.message, 'bad');
+    }
+  };
+  const removeAdded = (file) => {
+    setItems((o) => {
+      const { [file]: _, ...rest } = o;
+      return rest;
+    });
+    setSel(null);
+  };
+  const setAll = (hidden) =>
+    setItems((o) => {
+      const n = { ...o };
+      for (const p of pieces) if (lead[p.file] === p.file) n[p.file] = { ...n[p.file], hidden };
+      return n;
+    });
+
   const onDown = (e) => {
     const g = e.target.closest('[data-piece]');
     if (!g || g.classList.contains('is-bg')) return;
-    const file = lead[g.dataset.piece];
+    const file = lead[g.dataset.piece] || g.dataset.piece;
     setSel(file);
     const it = items[file] || {};
     const k = 1920 / stage.current.getBoundingClientRect().width;
@@ -230,7 +344,13 @@ export function ScenePanel({ gh, siteData, saved, notify }) {
   const save = async () => {
     setBusy(true);
     try {
-      const sha = await gh.commit([saveSiteJson({ ...siteData, world: { ...siteData.world, items: clean(items) } })], 'Update scene layout');
+      const final = clean(items);
+      const used = new Set(Object.values(final).map((it) => it.image).filter(Boolean));
+      const changes = [];
+      for (const [path, up] of Object.entries(uploads)) if (used.has(path)) changes.push({ path: `public${path}`, base64: await toBase64(up.blob) });
+      changes.push(saveSiteJson({ ...siteData, world: { ...siteData.world, items: final } }));
+      const sha = await gh.commit(changes, 'Update scene layout');
+      setUploads({});
       await saved(sha, 'Scene saved!');
     } catch (e) {
       notify(e.message, 'bad');
@@ -241,28 +361,31 @@ export function ScenePanel({ gh, siteData, saved, notify }) {
 
   const it = (sel && items[sel]) || {};
   const selPiece = pieces.find((p) => p.file === sel);
-  const groups = Object.entries(Object.groupBy ? Object.groupBy(pieces, (p) => p.layer) : groupBy(pieces, (p) => p.layer));
+  const groups = layerIds.map((l) => [l, pieces.filter((p) => p.layer === l)]);
 
   return (
     <section class="scene-panel">
       <h2>Scene layout</h2>
       <p class="muted">
-        Drag things in the picture to move them, or pick one from the list. Arrow keys nudge the picked one (hold Shift for bigger steps). Glows,
-        like the radio's dial, move with their object. The picture is the whole world; on a wide screen visitors see all of it, on a phone the
-        middle.
+        The whole picture is yours to change. Drag things to move them, or pick one from the list to resize it, hide it, or <strong>swap it for
+        your own picture</strong> (sky, water and ground too). Add new pictures at the bottom. Arrow keys nudge the picked one (Shift for bigger
+        steps). On a wide screen visitors see all of this; on a phone, the middle.
       </p>
-      <div
-        class="scene-stage"
-        ref={stage}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-      />
-      <label class="check">
-        <input type="checkbox" checked={showBg} onChange={(e) => setShowBg(e.target.checked)} />
-        Let me drag the backgrounds too (sky, ground, lake…)
-      </label>
+      <div class="scene-stage" ref={stage} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
+      <div class="row between">
+        <label class="check">
+          <input type="checkbox" checked={showBg} onChange={(e) => setShowBg(e.target.checked)} />
+          Let me drag the backgrounds too (sky, ground, lake…)
+        </label>
+        <div class="row">
+          <button class="btn tiny" onClick={() => setAll(true)}>
+            Hide everything
+          </button>
+          <button class="btn tiny" onClick={() => setAll(false)}>
+            Show everything
+          </button>
+        </div>
+      </div>
 
       {selPiece ? (
         <fieldset class="scene-edit">
@@ -278,22 +401,59 @@ export function ScenePanel({ gh, siteData, saved, notify }) {
             </label>
             <label>
               Size <em>{Math.round((it.scale ?? 1) * 100)}%</em>
-              <input type="range" min="0.25" max="3" step="0.05" value={it.scale ?? 1} onInput={(e) => setScale(sel, +e.target.value)} />
+              <input type="range" min="0.1" max="4" step="0.05" value={it.scale ?? 1} onInput={(e) => setScale(sel, +e.target.value)} />
             </label>
           </div>
-          <div class="row">
+          {selPiece.added && (
+            <div class="grid2">
+              <label>
+                Name <em>pick it in World & zones to put a hobby here</em>
+                <input value={it.name || ''} onChange={(e) => upd(sel, { name: slugOf(e.target.value) })} />
+              </label>
+              <label>
+                Layer
+                <select value={it.layer} onChange={(e) => upd(sel, { layer: e.target.value })}>
+                  {layerIds.map((l) => (
+                    <option value={l}>{LAYER_NAMES[l] || l}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+          <div class="row wrap">
+            <label class="btn tiny file-btn">
+              {it.image ? 'Swap for another picture…' : 'Swap for my own picture…'}
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" hidden onChange={(e) => e.target.files[0] && replace(sel, e.target.files[0])} />
+            </label>
+            {it.image && !selPiece.added && (
+              <button class="btn tiny" onClick={() => useDrawing(sel)}>
+                Use the original drawing
+              </button>
+            )}
             <label class="check">
               <input type="checkbox" checked={!!it.hidden} onChange={(e) => upd(sel, { hidden: e.target.checked })} />
               Hide it on the site
             </label>
-            <button class="btn tiny" onClick={() => setItems((o) => ({ ...o, [sel]: {} }))}>
-              Put it back where it was drawn
-            </button>
+            {selPiece.added ? (
+              <button class="btn tiny danger" onClick={() => removeAdded(sel)}>
+                Delete this picture
+              </button>
+            ) : (
+              <button class="btn tiny" onClick={() => setItems((o) => ({ ...o, [sel]: {} }))}>
+                Reset to the original
+              </button>
+            )}
           </div>
+          {it.image && (
+            <label class="check">
+              <input type="checkbox" checked={it.fit === 'cover'} onChange={(e) => upd(sel, { fit: e.target.checked ? 'cover' : 'contain' })} />
+              Fill the whole spot (crop the edges) instead of fitting inside it
+            </label>
+          )}
           {followers(sel).length > 0 && <p class="muted">Moves with it: {followers(sel).map((f) => pretty(f.name)).join(', ')}.</p>}
         </fieldset>
       ) : (
-        <p class="muted">Nothing picked yet.</p>
+        <p class="muted">Nothing picked yet: click something in the picture.</p>
       )}
 
       <div class="scene-list">
@@ -307,6 +467,8 @@ export function ScenePanel({ gh, siteData, saved, notify }) {
                 return (
                   <button class={`scene-chip${sel === p.file ? ' on' : ''}${x.hidden ? ' off' : ''}`} onClick={() => setSel(p.file)}>
                     {pretty(p.name)}
+                    {p.added && <small> · added</small>}
+                    {x.image && !p.added && <small> · my picture</small>}
                     {isMoved(x) && <small> · moved</small>}
                     {x.hidden && <small> · hidden</small>}
                   </button>
@@ -315,13 +477,39 @@ export function ScenePanel({ gh, siteData, saved, notify }) {
           </div>
         ))}
       </div>
+
+      <fieldset>
+        <legend>Add a new picture</legend>
+        <p class="muted">PNG with a see-through background works best for objects. It lands in the middle; drag it where you want it.</p>
+        <div class="row wrap">
+          <label>
+            Layer{' '}
+            <select value={addLayer} onChange={(e) => setAddLayer(e.target.value)}>
+              {layerIds.map((l) => (
+                <option value={l}>{LAYER_NAMES[l] || l}</option>
+              ))}
+            </select>
+          </label>
+          <label class="btn file-btn">
+            + Choose a picture…
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" hidden onChange={(e) => e.target.files[0] && addPicture(e.target.files[0])} />
+          </label>
+        </div>
+      </fieldset>
+
       <SaveBar
         busy={busy}
         dirty={dirty}
         onSave={save}
         extra={
           dirty && (
-            <button class="btn ghost" onClick={() => setItems(startItems())}>
+            <button
+              class="btn ghost"
+              onClick={() => {
+                setItems(startItems());
+                setUploads({});
+              }}
+            >
               Undo changes
             </button>
           )
@@ -331,23 +519,19 @@ export function ScenePanel({ gh, siteData, saved, notify }) {
   );
 }
 
-function groupBy(list, fn) {
-  const o = {};
-  for (const x of list) (o[fn(x)] ||= []).push(x);
-  return o;
-}
-
 /** only keep pieces that are actually changed */
 function clean(items) {
   const out = {};
   for (const [f, it] of Object.entries(items)) {
-    if (!it || (!isMoved(it) && !it.hidden)) continue;
+    if (!it) continue;
     const o = {};
+    if (it.added) Object.assign(o, { added: true, name: it.name, layer: it.layer });
+    if (it.image) Object.assign(o, { image: it.image, ix: it.ix, iy: it.iy, iw: it.iw, ih: it.ih, fit: it.fit || 'contain' });
     if (+it.x) o.x = +it.x;
     if (+it.y) o.y = +it.y;
     if ((+(it.scale ?? 1) || 1) !== 1) Object.assign(o, { scale: +it.scale, ox: it.ox, oy: it.oy });
     if (it.hidden) o.hidden = true;
-    out[f] = o;
+    if (Object.keys(o).length) out[f] = o;
   }
   return out;
 }

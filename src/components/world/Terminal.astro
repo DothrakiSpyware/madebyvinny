@@ -6,6 +6,7 @@ import { getImage } from 'astro:assets';
 import { site, categories, screen } from '../../data/site.js';
 import { stackUrl, mapEmbed, pointLink } from '../../lib/gallery.js';
 import { u } from '../../lib/url.js';
+import { isAlbumTab } from '../../lib/media.js';
 const back = screen.backButton.toUpperCase();
 
 const { stacks, media, active } = Astro.props;
@@ -191,7 +192,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
               {isMedia && (
                 <ol class="media" data-rows>
                   {list.map((m) => {
-                    const meta = [m.by, m.status, m.dateLabel && `Listened ${m.dateLabel}`, m.releasedLabel && `Released ${m.releasedLabel}`, m.tracks.length ? `${m.tracks.length} tracks` : '']
+                    const meta = [m.by, m.extra, m.status, m.dateLabel && `${m.dateCol || 'Listened'} ${m.dateLabel}`, m.releasedLabel && `Released ${m.releasedLabel}`, m.tracks.length ? `${m.tracks.length} tracks` : '']
                       .filter(Boolean)
                       .join(' · ');
                     const attrs = {
@@ -202,7 +203,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
                       'data-by': m.by || (m.sub === 'music' ? m.title : ''),
                       'data-title': m.title.toLowerCase(),
                     };
-                    return m.sub === 'albums' ? (
+                    return isAlbumTab(m.sub) ? (
                       <li {...attrs}>
                         <a href={u(`/${c.slug}/${m.slug}/`)} data-go class="album-row">
                           {m.photo ? <img src={m.photo} alt="" loading="lazy" /> : <span class="vinyl" aria-hidden="true" />}
@@ -230,6 +231,16 @@ const show = (key) => (active === key ? {} : { hidden: true });
                             )}
                           </summary>
                           {m.noteHtml && <p class="m-note" set:html={m.noteHtml} />}
+                          {m.fields.length > 0 && (
+                            <dl class="facts m-fields">
+                              {m.fields.map((f) => (
+                                <>
+                                  <dt>{f.label}</dt>
+                                  <dd>{f.value}</dd>
+                                </>
+                              ))}
+                            </dl>
+                          )}
                           {m.link && (
                             <a href={m.link} class="t-link">
                               LINK ↗
@@ -319,7 +330,7 @@ const show = (key) => (active === key ? {} : { hidden: true });
           .filter((z) => z.media)
           .flatMap(({ c }) =>
             items
-              .filter((m) => m.sub === 'albums')
+              .filter((m) => isAlbumTab(m.sub))
               .map((m) => {
                 const key = `${c.slug}/${m.slug}`;
                 return (
@@ -338,8 +349,10 @@ const show = (key) => (active === key ? {} : { hidden: true });
                         <dl class="facts">
                           {m.by && (<><dt>ARTIST</dt><dd>{m.by}</dd></>)}
                           {m.rating != null && (<><dt>RATING</dt><dd><span aria-hidden="true">{bar(m.rating)}</span> {m.rating}/10</dd></>)}
-                          {m.dateLabel && (<><dt>DATE</dt><dd>{m.dateLabel}</dd></>)}
+                          {m.releasedLabel && (<><dt>RELEASED</dt><dd>{m.releasedLabel}</dd></>)}
+                          {m.dateLabel && (<><dt>LISTENED</dt><dd>{m.dateLabel}</dd></>)}
                           {m.status && (<><dt>STATUS</dt><dd>{m.status}</dd></>)}
+                          {m.extra && (<><dt>INFO</dt><dd>{m.extra}</dd></>)}
                         </dl>
                       </div>
                     </div>

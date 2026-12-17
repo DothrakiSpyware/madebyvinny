@@ -4,6 +4,12 @@ import { marked } from 'marked';
 import data from '../data/media.json';
 import { parseLooseDate, formatDate } from './gallery.js';
 import { u } from './url.js';
+import { mediaTabs } from '../data/site.js';
+
+/** tabs laid out as albums (with songs and their own page) */
+export const isAlbumTab = (key) => (mediaTabs ? mediaTabs.some((t) => t.key === key && t.layout === 'albums') : key === 'albums');
+/** every album, from every album tab */
+export const allAlbums = (media) => Object.entries(media).flatMap(([k, l]) => (isAlbumTab(k) ? l : []));
 
 const slugify = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
 
@@ -33,6 +39,7 @@ export function getMedia() {
         released,
         releasedLabel: /^\d{4}$/.test(String(it.released || '').trim()) ? String(it.released).trim() : formatDate(released),
         tracks,
+        fields: (it.fields || []).filter((f) => f && f.value),
         ratedTracks: tracks.filter((t) => t.rating != null).length,
       };
     });

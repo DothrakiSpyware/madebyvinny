@@ -173,3 +173,6 @@ legend { font-family: Archivo, Arial, sans-serif; font-stretch: 115%; font-size:
 .scene-chip { display: inline-block; margin: 0 0.3rem 0.3rem 0; padding: 0.2rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; font: inherit; font-size: 0.85rem; }
 .scene-chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .scene-chip.off { opacity: 0.55; text-decoration: line-through; }
+.row.wrap { flex-wrap: wrap; gap: 0.5rem 0.8rem; align-items: center; }
+.file-btn { display: inline-flex; align-items: center; cursor: pointer; }
+.scene-edit .row { margin: 0.4rem 0; }

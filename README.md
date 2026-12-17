@@ -31,9 +31,11 @@ It's hidden in the sky: click the **small cloud just above the sun**. (Or go str
   cabin pop-ups. Saved in `site.json` → `screen`; an empty box falls back to the default in
   `src/data/screen.js`.
 - **Scene layout** — a live picture of the world: drag things to move them, resize or hide
-  them, or nudge with the arrow keys. Glows (radio dial, grill fire, CRT screen, bulbs) move with
-  their object. Saved in `site.json` → `world.items`. Swapping the drawings themselves is still
-  done with the files in `src/world/`.
+  them, or nudge with the arrow keys. **Swap any piece for your own picture** (sky, water and
+  ground included), **add new pictures**, or hide everything and start from scratch. An added
+  picture can be a hobby's spot: give it a name, then pick it in World & zones. Uploads go to
+  `public/world-uploads/`. Glows (radio dial, grill fire, CRT screen, bulbs) move with
+  their object. Saved in `site.json` → `world.items`.
 - **Site text** — the "changes in progress" line, About text, contact links, résumé PDF.
 - **World & zones** — where each hobby sits in the world, Live vs Coming soon, its tabs
   (on/off switches) and filters (dials), and what the locked cabin says.
@@ -66,10 +68,18 @@ Forgot the password? Click "Change password / new GitHub token" and paste the to
 
 ## Media ratings from Google Sheets
 
-Ratings can live in a Google Sheet instead of the editor. The starter sheet ("Made by Vinny — Media
-ratings" in Google Drive) has tabs **Albums, Books, Movies, TV, Music, Art** (you type here),
-**Tracks** (one row per song; Album must match the album's Title), and **Total** (fills itself
-with formulas; the site reads this one). Keep the tab names and row-1 headers as they are.
+Ratings live in one Google Sheet ("Made by Vinny - Media"). **Every tab is a tab on the site**:
+add a tab (say "Songs") and it shows up by itself; add a column and it shows when someone opens
+that item. The sheet's own "How it works" tab has the details. In short:
+
+- **Album blocks** (Albums tab): a cell starting "Released" with "Listened" under it starts an album;
+  artist and album to its left, the score and a note to its right, songs underneath with their
+  rating and note, until an empty cell.
+- **One row per item** (TV, Movies, Books, anything new): row 1 is headers; column A is the name,
+  B the creator, C the rating (0-10). Every other column is shown by its header (blanks hidden).
+  Columns called Notes, Link, Status or Photo are used for those.
+- Tabs called "How it works", or starting with `_` or `#`, are skipped: use them for scribbles.
+- An older sheet with a "Total" tab still works the old way.
 
 1. In the sheet: **Share → General access → Anyone with the link → Viewer**. Copy the link.
 2. Editor → **Media ratings → Google Sheet** → paste the link → **Link sheet**.
